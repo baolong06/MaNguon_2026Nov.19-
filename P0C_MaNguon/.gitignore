@@ -1,0 +1,16 @@
+# Môi trường và bộ nhớ đệm cục bộ
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dữ liệu thật và đầu ra sinh lại; giữ fixture data/toy20 đã có trong Git
+/code_C/data/raw/
+/code_C/data/prepared/
+/code_C/out/
+/code_C/runs/
+
+# Khóa truy cập dữ liệu không thuộc gói mã nguồn
+.env
+.env.*
+kaggle.json
