@@ -44,6 +44,7 @@ Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả 
   - Chọn theo HR@20; nếu hòa thì xét MRR@20, rồi epoch nhỏ hơn.
   - Chạy tiếp được khi bị ngắt. Đầu ra: `runs/<ds>/tune/<model>_{curves.csv,selected.json}`.
 - [ ] Chạy tinh chỉnh trong tmux (skill gpu-run), theo thứ tự Diginetica SR-GNN (khoảng 13 giờ), Diginetica BERT4Rec (khoảng 7 giờ), rồi Yoochoose. Báo `vantien` trước khi chạy.
+  - 05/12 09:08: bắt đầu Diginetica SR-GNN, tmux `p0b_dg_srgnn_tune`, log `runs/logs/diginetica_SRGNN_tune.log`. Epoch 1 trùng đến từng chữ số với lần chạy thử (tái lập được). Mỗi epoch khoảng 115 s; GPU chỉ chạy khoảng 8% vì nút thắt ở CPU (dựng đồ thị SR-GNN).
 - [ ] Viết nháp đăng ký trước (file 06, theo D01–D32).
 
 ## Lịch nén
