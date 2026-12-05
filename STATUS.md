@@ -2,7 +2,7 @@
 
 Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
-**Đang ở G1:** chạy trên dữ liệu thật và ra bảng K0–K3.
+**G1 xong** (trừ 2 việc San cần gửi nhóm). **Đang làm G2 sớm:** adapter RecBole và chạy thử.
 
 ## Đã xong
 - code_B chạy được trên server: 21/21 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
@@ -29,9 +29,17 @@ Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả 
 - [x] Sửa tên tệp nguyên tử: trước đây đặt cứng `toy20_*`, nay lấy theo tên tập.
 
 ## Việc tiếp theo (G2, 19/12–10/01; có thể làm sớm)
-- [ ] `recbole_adapter/train_eval.py`: huấn luyện với E* cố định, sau đó lấy `full_sort_predict`, rồi tính (b, τ) trên I \ I_cold và ghi `runs/run_*.json` (D27).
-- [ ] So (b, τ) với bộ đánh giá của RecBole trên 20 tình huống strip (từ vựng strip = I \ I_cold).
-- [ ] Chạy thử SR-GNN và BERT4Rec, mỗi mô hình 1 epoch trên Diginetica, để đo thời gian GPU.
+- [x] `recbole_adapter/train_eval.py`:
+  - Huấn luyện với số epoch cố định, chấm (b, τ) trên I \ I_cold.
+  - Ghi `runs/<ds>/bt/*.csv` và `run_*.json`; `--curve` chấm valid sau mỗi epoch, dùng cho D19.
+  - `make_atomic` ghi `rows_<fold>.txt` để nối mỗi dòng `.inter` với tình huống, và có kiểm tra khớp đích.
+- [x] Đối chiếu với RecBole trên **toàn bộ** valid và test của strip, thay vì chỉ 20 tình huống: HR@20 và MRR@20 trùng tới 4 chữ số (RecBole làm tròn 4 chữ số). Phép so tự động chạy ở mọi lần chạy strip.
+- [x] Chạy thử trên Diginetica, strip, 1 epoch (RESULTS §5):
+  - SR-GNN: 106 s/epoch; BERT4Rec: 56 s/epoch. RAM khoảng 2 GB.
+  - Ước tính tinh chỉnh D19 (8 cấu hình × 50 epoch, chấm valid mỗi epoch): SR-GNN khoảng 13 giờ, BERT4Rec khoảng 7 giờ trên Diginetica; Yoochoose khoảng 40% số đó. Tổng khoảng 28 giờ GPU.
+  - BERT4Rec sau 1 epoch mới đạt HR@20 = 0,022, so với 0,14 của SR-GNN. Cần xem đường cong khi tinh chỉnh.
+- [ ] Push nhánh P0B lên GitHub (`baolong06/MaNguon_2026Nov.19-`, repo công khai): chờ San cấp quyền xác thực. Repo không chứa `doc/` và `SERVER_CHECK.md`.
+- [ ] Viết `p0b/tune.py`: chạy lưới D19 trên strip, seed 1, `--curve`; chọn cấu hình và E* theo HR@20 valid; ghi RESULTS §4.
 - [ ] Viết nháp đăng ký trước (file 06, theo D01–D32).
 
 ## Lịch nén

@@ -1,0 +1,74 @@
+{
+ "time_utc": "2026-12-05T01:57:12Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "model": "SRGNN",
+  "cond": "strip",
+  "seed": 1,
+  "epochs": 1,
+  "lr": 0.001,
+  "hidden": 64,
+  "reg": 1e-05,
+  "dataset": "diginetica",
+  "max_len": 50,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "recbole": "1.2.1",
+  "torch": "2.5.1+cu124",
+  "p0base": "1.2.1",
+  "device": "cuda",
+  "bert4rec_class": null
+ },
+ "config_hash": "e52009bec2b4d778",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "9fc17903ac7e3831",
+ "summary": {
+  "valid": {
+   "HR@10": 0.10609575303043516,
+   "MRR@10": 0.05966734770999181,
+   "HR@20": 0.13182174936775093,
+   "MRR@20": 0.06142576832903577
+  },
+  "test": {
+   "HR@10": 0.11248119260501876,
+   "MRR@10": 0.06377714942343204,
+   "HR@20": 0.1406533732251872,
+   "MRR@20": 0.06570369290504291
+  }
+ },
+ "recbole_eval_strip": {
+  "valid": {
+   "hit@10": 0.1061,
+   "hit@20": 0.1318,
+   "mrr@10": 0.0597,
+   "mrr@20": 0.0614
+  },
+  "test": {
+   "hit@10": 0.1125,
+   "hit@20": 0.1407,
+   "mrr@10": 0.0638,
+   "mrr@20": 0.0657
+  }
+ },
+ "n_rows": {
+  "valid": 57335,
+  "test": 57823
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "loss": 2250.149666786194,
+   "sec": 106.3
+  }
+ ],
+ "sec_train": 106.3,
+ "sec_eval": 24.4,
+ "bt_files": "bt/SRGNN_strip_s1_e1_lr0.001_h64_r1e-05.{valid,test}.csv"
+}

@@ -56,3 +56,5 @@ Tập valid cho tỉ lệ gần như trùng (Diginetica 55,92 / 25,94 / 12,21 / 
 | Ngày | Tệp `runs/` | Mô hình | Tập | Điều kiện | Seed | HR@20 test | Thời gian GPU | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | 19/11/2026 | run_e32f84531567413b_64e9546eda26b099.json | M-last, M-all | toy20 | strip/keep/ref | — | — | — | Kiểm dây chuyền; trên Windows |
+| 05/12/2026 | diginetica/run_e52009bec2b4d778_9fc17903ac7e3831.json | SR-GNN | Diginetica | strip | 1 | 0,1407 | 106 s/epoch + 24 s chấm | Chạy thử 1 epoch, lr 1e-3, h64, l2 1e-5. RecBole cho cùng HR@20, MRR@20 (sai khác < 1e-4 do làm tròn 4 chữ số) |
+| 05/12/2026 | diginetica/run_5e4263761c1c1d65_b4dde3e686bea676.json | BERT4Rec (P0B) | Diginetica | strip | 1 | 0,0222 | 56 s/epoch + 3 s chấm | Chạy thử 1 epoch, lr 1e-3, h64, dropout 0,2. Đối chiếu RecBole như trên |
