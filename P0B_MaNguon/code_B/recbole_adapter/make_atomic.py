@@ -7,6 +7,7 @@ Token = id GỐC của item (item_raw) để RecBole tự ánh xạ; ánh xạ n
   keep : train = train P0; valid/test = tình huống đích không cold, tiền tố giữ nguyên (mã cold vào từ vựng, chưa từng là đích)
   ref  : train = train tham chiếu ρ = 0; valid/test như keep
 Tình huống đích cold KHÔNG vào tệp nào (thuộc bài A).
+rows_{valid,test}.txt: chỉ số dòng trong instances_<fold>.csv (= cột `row` của instances_strata) cho từng dòng .inter.
 D32: mọi item_id_list giữ MAX_LEN = 50 sản phẩm cuối (strip: cắt sau khi xóa cold); tầng vẫn tính trên tiền tố đầy đủ."""
 import ast, json, os, sys
 import pandas as pd
@@ -40,8 +41,8 @@ def build(udir_p0, udir_ref, out_root, name):
         files = {"train": train}
         dropped = {}
         for f in ("valid", "test"):
-            rows, n_drop = [], 0
-            for r in inst[f].itertuples(index=False):
+            rows, row_ids, n_drop = [], [], 0
+            for i, r in enumerate(inst[f].itertuples(index=False)):
                 tgt = int(r.target)
                 if tgt in cold:
                     continue                                    # đích cold: không thuộc bài B
@@ -52,8 +53,11 @@ def build(udir_p0, udir_ref, out_root, name):
                         n_drop += 1                             # K3 dưới Q-strip: không chấm được → N/A
                         continue
                 rows.append((int(r.session_idx), p[-MAX_LEN:], tgt))
+                row_ids.append(i)
             files[f] = rows
             dropped[f] = n_drop
+            with open(os.path.join(d, f"rows_{f}.txt"), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("\n".join(map(str, row_ids)) + "\n")   # dòng k của .inter ↔ cột `row` của instances_strata_<f>.csv
         vocab = set()
         for f, rows in files.items():
             with open(os.path.join(d, f"{name}_{cond}.{f}.inter"), "w", encoding="utf-8", newline="\n") as fh:

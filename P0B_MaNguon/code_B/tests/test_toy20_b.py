@@ -283,3 +283,25 @@ def test_d31_bert4rec_keeps_first_item(pair, tmp_path):
         assert not torch.allclose(f(fix, [[2, 3, 4, 0, 0]], [3]), f(orig, [[2, 3, 4, 0, 0]], [3]))
         it = Interaction({"item_id_list": torch.tensor([[2, 3, 4, 0, 0]]), "item_length": torch.tensor([3]), "item_id": torch.tensor([7])})
         assert torch.allclose(fix.predict(it), f(fix, [[2, 3, 4, 0, 0]], [3])[:, 7], atol=1e-5)
+
+
+@pytest.mark.parametrize("model,cond", [("SRGNN", "strip"), ("BERT4Rec", "keep"), ("SASRec", "ref")])
+def test_train_eval_toy20(pair, tmp_path, model, cond):
+    """G2: train_eval chạy trọn trên CPU; (b, τ) khớp đúng tình huống qua rows_<fold>.txt; mọi b + τ < |I \\ I_cold|."""
+    from recbole_adapter import train_eval
+    name = os.path.basename(pair["root"])
+    make_atomic.build(os.path.join(pair["root"], "unified"), os.path.join(pair["root"], "unified_rho0"), str(tmp_path / "atomic"), name)
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(json.dumps(dict(data_root=pair["root"], out_dir=str(tmp_path))))
+    path, rec = train_eval.run(str(cfg), model, cond, 1, 2, 1e-3, 16, 0.0 if model == "SRGNN" else 0.2, curve=True, cpu=True, ks=(3,))
+    n_cand = len(pair["cand"])
+    v = pd.read_csv(tmp_path / "bt" / f"{model}_{cond}_s1_e2_lr0.001_h16_r{0.0 if model == 'SRGNN' else 0.2}.valid.csv")
+    S_v = strata.build(pd.read_csv(os.path.join(pair["root"], "unified", "instances_valid.csv")), pair["cold"], pair["stats"])
+    expect = S_v[(S_v["K"] != strata.COLD_TARGET) & ~((S_v["K"] == "K3") & (cond == "strip"))]["row"].tolist()
+    assert v["row"].tolist() == expect
+    assert ((v["b"] + v["tau"]) < n_cand).all() and (v["b"] >= 0).all()
+    assert len(rec["curve"]) == 2 and "valid_HR@3" in rec["curve"][0] and os.path.exists(path)
+    if cond == "strip":                                    # từ vựng strip = I \ I_cold → RecBole cho cùng HR@3, MRR@3
+        for f in ("valid", "test"):
+            assert abs(rec["recbole_eval_strip"][f]["hit@3"] - rec["summary"][f]["HR@3"]) < 1e-4
+            assert abs(rec["recbole_eval_strip"][f]["mrr@3"] - rec["summary"][f]["MRR@3"]) < 1e-4
