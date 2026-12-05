@@ -24,5 +24,6 @@ if __name__ == "__main__":
     c0, cr = make_pair(cfg["raw"], cfg["data_root"], cfg["min_count"], cfg["theta_warm"], cfg["theta_near"], cfg["rho"], cfg["seed"],
                        cfg.get("format", "yoochoose"), cfg.get("cats"))
     keys = ("n_sessions", "n_items", "k_cold", "removed_train_events", "dropped_train_sessions", "hash_manifest", "hash_cold")
-    print("P0  :", json.dumps({k: c0[k] for k in keys}))
-    print("REF :", json.dumps({k: cr[k] for k in keys}))
+    show = lambda c: json.dumps({k: (len(c[k]) if isinstance(c[k], list) else c[k]) for k in keys})   # danh sách phiên bị bỏ → chỉ in số lượng
+    print("P0  :", show(c0))
+    print("REF :", show(cr))

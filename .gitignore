@@ -1,0 +1,21 @@
+# Dữ liệu thô và dữ liệu sinh lại được (D02): chỉ giữ README chứa sha256
+data_raw/*
+!data_raw/README.md
+P0B_MaNguon/code_B/data/*
+!P0B_MaNguon/code_B/data/toy20/
+# Repo GitHub công khai: không đưa tài liệu nội bộ chưa công bố và thông tin server
+doc/
+SERVER_CHECK.md
+# Tệp nguyên tử RecBole: sinh lại bằng recbole_adapter.make_atomic
+*.inter
+**/atomic/
+# Môi trường, bộ nhớ đệm
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# RecBole ghi log và checkpoint mặc định
+log/
+log_tensorboard/
+saved/
+.claude/settings.local.json

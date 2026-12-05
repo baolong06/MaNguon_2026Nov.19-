@@ -209,3 +209,77 @@ def test_atomic_vocab(pair, tmp_path):
     for c in ("strip", "keep", "ref"):
         assert rep[c]["cold_as_target_eval"] == []                                    # mã cold KHÔNG bao giờ là đích
     assert rep["strip"]["rows"]["test"] == 3 and rep["keep"]["rows"]["test"] == 4
+
+
+def test_p0base_v12_rounding_and_frozen_hashes(pair):
+    """D06/D07: làm tròn số nguyên nửa lên; toy20 giữ nguyên khóa băm so với v1.1 (19/11/2026)."""
+    from p0base.prep import round_half_up
+    assert [round_half_up(n, 0.1) for n in (5, 15, 19, 25, 12345)] == [1, 2, 2, 3, 1235]
+    assert [round_half_up(m, 0.2) for m in (12, 13)] == [2, 3]
+    cfg = json.load(open(os.path.join(pair["root"], "unified", "split_config.json")))
+    assert (cfg["p0base_version"], cfg["hash_manifest"], cfg["hash_cold"]) == ("1.2.1", "89b0c78b356598a7", "c839694344d35a5a")
+
+
+def test_d07a_sampled_without_train_is_natural():
+    """D07a: item bị rút nhưng không có lượt train cả khi ρ = 0 → nhãn natural; mọi item sampled có lượt train ở ρ = 0."""
+    from p0base.prep import split_and_cold
+    sess = [[1, 2], [2, 3], [3, 4], [1, 4], [2, 4], [1, 3], [3, 2], [4, 1], [1, 5], [5, 2]]   # item 5 chỉ ở 2 phiên cuối (valid/test)
+    inter = pd.DataFrame([(i + 1, it) for i, s_ in enumerate(sess) for it in s_], columns=["session_idx", "item_idx"])
+    smap = pd.DataFrame({"session_idx": range(1, 11)})
+    _, _, cold, cfg = split_and_cold(inter, smap, rho=1.0, seed=4)       # rút toàn bộ 5 item
+    org = dict(zip(cold["item_idx"], cold["origin"]))
+    assert org[5] == "natural" and all(org[i] == "sampled" for i in (1, 2, 3, 4))
+    assert (cfg["k_cold"], cfg["n_sampled"]) == (5, 4)
+
+
+def test_fingerprint_toy20(pair):
+    """D11(b): fingerprint theo id gốc khớp toy20 tính tay (I_cold = {D4, L3} sampled, N1 natural, A4 cascade)."""
+    from p0b.fingerprint import fingerprint
+    fp = fingerprint(os.path.join(pair["root"], "unified"))
+    assert fp["n_cold_by_origin"] == {"cascade": 1, "natural": 1, "sampled": 2}
+    assert fp["n_items"] == 12 and sum(fp["n_sessions_by_fold"].values()) == 19
+    assert all(len(fp[k]) == 64 for k in ("sha_items", "sha_sessions", "sha_cold"))
+
+
+def test_d32_truncate_keeps_tail(pair, tmp_path, monkeypatch):
+    """D32: item_id_list chỉ giữ MAX_LEN sản phẩm cuối; số dòng không đổi."""
+    full = make_atomic.build(os.path.join(pair["root"], "unified"), os.path.join(pair["root"], "unified_rho0"), str(tmp_path / "a"), "toy20")
+    monkeypatch.setattr(make_atomic, "MAX_LEN", 2)
+    cut = make_atomic.build(os.path.join(pair["root"], "unified"), os.path.join(pair["root"], "unified_rho0"), str(tmp_path / "b"), "toy20")
+    for c in ("strip", "keep", "ref"):
+        assert cut[c]["rows"] == full[c]["rows"] and cut[c]["at_max_len"]["train"] > 0
+        for f in ("train", "valid", "test"):
+            ra = [l.split("\t") for l in open(tmp_path / "a" / f"toy20_{c}" / f"toy20_{c}.{f}.inter")][1:]
+            rb = [l.split("\t") for l in open(tmp_path / "b" / f"toy20_{c}" / f"toy20_{c}.{f}.inter")][1:]
+            assert all(b[1].split() == a[1].split()[-2:] and b[2] == a[2] for a, b in zip(ra, rb))
+
+
+def test_d31_bert4rec_keeps_first_item(pair, tmp_path):
+    """D31: BERT4RecP0B không bỏ sản phẩm đầu. Trên [a,b,c] nó cho đúng điểm của bản gốc trên [x,a,b,c]
+    (bản gốc bỏ x); với chuỗi đầy, hai bản trùng nhau."""
+    import logging, torch
+    from recbole.config import Config
+    from recbole.data import create_dataset
+    from recbole.model.sequential_recommender.bert4rec import BERT4Rec
+    from recbole.data.interaction import Interaction
+    from recbole_adapter.models import BERT4RecP0B
+    make_atomic.build(os.path.join(pair["root"], "unified"), os.path.join(pair["root"], "unified_rho0"), str(tmp_path), "toy20")
+    cfg = Config(model="BERT4Rec", dataset="toy20_keep", config_dict=dict(
+        data_path=str(tmp_path), benchmark_filename=["train", "valid", "test"], alias_of_item_id=["item_id_list"],
+        USER_ID_FIELD="session_id", load_col={"inter": ["session_id", "item_id_list", "item_id"]},
+        MAX_ITEM_LIST_LENGTH=5, train_neg_sample_args=None, loss_type="CE", state="ERROR", seed=1, reproducibility=True))
+    logging.disable(logging.CRITICAL)
+    ds = create_dataset(cfg)
+    torch.manual_seed(1)
+    orig = BERT4Rec(cfg, ds).eval()
+    fix = BERT4RecP0B(cfg, ds).eval()
+    fix.load_state_dict(orig.state_dict())
+    seq, pos = fix.reconstruct_test_data(torch.tensor([[3, 0, 0, 0, 0]]), torch.tensor([1]))
+    assert seq.tolist() == [[3, fix.mask_token, 0, 0, 0]] and pos.tolist() == [1]
+    f = lambda m, s, n: m.full_sort_predict(Interaction({"item_id_list": torch.tensor(s), "item_length": torch.tensor(n)}))
+    with torch.no_grad():
+        assert torch.allclose(f(fix, [[2, 3, 4, 0, 0]], [3]), f(orig, [[9, 2, 3, 4, 0]], [4]), atol=1e-5)
+        assert torch.allclose(f(fix, [[1, 2, 3, 4, 5]], [5]), f(orig, [[1, 2, 3, 4, 5]], [5]), atol=1e-5)
+        assert not torch.allclose(f(fix, [[2, 3, 4, 0, 0]], [3]), f(orig, [[2, 3, 4, 0, 0]], [3]))
+        it = Interaction({"item_id_list": torch.tensor([[2, 3, 4, 0, 0]]), "item_length": torch.tensor([3]), "item_id": torch.tensor([7])})
+        assert torch.allclose(fix.predict(it), f(fix, [[2, 3, 4, 0, 0]], [3])[:, 7], atol=1e-5)

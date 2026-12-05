@@ -1,6 +1,6 @@
 ﻿# code_B — bộ đo phía đầu vào của bài B (cụm P0) · phiên bản 1.0-B (19/11/2026)
 
-Đi kèm bộ tài liệu P0B_01 … P0B_07 (19/11/2026). Gói `p0base/` là bản CHÉP NGUYÊN p0base v1.1 (chỉ đọc).
+Đi kèm bộ tài liệu P0B_01 … P0B_07 (19/11/2026). Gói `p0base/` là p0base v1.2.1 (v1.1 + làm tròn số nguyên nửa lên D06/D07, nhãn natural cho item rút không có lượt train D07a).
 
 Môi trường đã kiểm (19/11/2026): Python 3.13.17 · numpy 2.5.5 · pandas 3.1.1 · pytest 9.2.0.
 
@@ -22,7 +22,8 @@ python -m pytest -q tests/test_toy20_b.py         # 16 kiểm thử: tay ↔ má
 | p0b/stats_b.py, p0b/did.py | GĐ5 | D_k, Δ_k, H2, strip − keep, TOST, khoảng cách phổ biến − đuôi dài, phép thử giả, RQ-B4, ablation |
 | p0b/integrity.py | B-P3 (file 04) | Tám kiểm tra toàn vẹn; instances_strata_{valid,test}.csv; integrity_report.json |
 | p0b/run_toy.py | GĐ6 | Chạy trọn, xuất bảng và nhật ký (p0base.runlog) |
-| recbole_adapter/make_atomic.py | file 07 | Tệp .inter cho ba điều kiện + báo cáo từ vựng |
+| recbole_adapter/make_atomic.py | file 07, D32 | Tệp .inter cho ba điều kiện, giữ 50 sản phẩm cuối; báo cáo từ vựng |
+| recbole_adapter/models.py | D31 | BERT4RecP0B: sửa lỗi bỏ sản phẩm đầu khi chấm của RecBole 1.2.1 |
 
 Ghi chú: trên toy20 mỗi tầng chỉ có MỘT tình huống, nên khoảng tin cậy và p chỉ minh họa cơ chế, không mang ý nghĩa thống kê.
-Chi tiết API RecBole (định dạng benchmark, alias_of_item_id, full_sort_predict) phải kiểm trên RecBole 1.2.1 trước khi chạy thật.
+Cấu hình RecBole bắt buộc: `benchmark_filename: [train, valid, test]`, `alias_of_item_id: [item_id_list]`, `MAX_ITEM_LIST_LENGTH: 50`; BERT4Rec dùng `BERT4RecP0B`. (b, τ) tự tính từ `full_sort_predict` trên I \ I_cold.

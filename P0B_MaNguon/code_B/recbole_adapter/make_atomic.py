@@ -6,9 +6,12 @@ Token = id GỐC của item (item_raw) để RecBole tự ánh xạ; ánh xạ n
   strip: train = train P0; valid/test = tình huống đích không cold, tiền tố đã xóa item cold; tiền tố rỗng → bỏ (ghi số lượng)
   keep : train = train P0; valid/test = tình huống đích không cold, tiền tố giữ nguyên (mã cold vào từ vựng, chưa từng là đích)
   ref  : train = train tham chiếu ρ = 0; valid/test như keep
-Tình huống đích cold KHÔNG vào tệp nào (thuộc bài A)."""
+Tình huống đích cold KHÔNG vào tệp nào (thuộc bài A).
+D32: mọi item_id_list giữ MAX_LEN = 50 sản phẩm cuối (strip: cắt sau khi xóa cold); tầng vẫn tính trên tiền tố đầy đủ."""
 import ast, json, os, sys
 import pandas as pd
+
+MAX_LEN = 50                                                    # D32 = MAX_ITEM_LIST_LENGTH
 
 
 def _seqs(udir):
@@ -20,7 +23,7 @@ def _augment(seqs):
     rows = []
     for sid, s in seqs:
         for t in range(1, len(s)):
-            rows.append((sid, s[:t], s[t]))
+            rows.append((sid, s[max(0, t - MAX_LEN):t], s[t]))
     return rows
 
 
@@ -48,7 +51,7 @@ def build(udir_p0, udir_ref, out_root, name):
                     if not p:
                         n_drop += 1                             # K3 dưới Q-strip: không chấm được → N/A
                         continue
-                rows.append((int(r.session_idx), p, tgt))
+                rows.append((int(r.session_idx), p[-MAX_LEN:], tgt))
             files[f] = rows
             dropped[f] = n_drop
         vocab = set()
@@ -60,6 +63,7 @@ def build(udir_p0, udir_ref, out_root, name):
                     vocab.update(p); vocab.add(t)
         targets = {t for rows in files.values() for _, _, t in rows}
         report[cond] = dict(rows={f: len(r) for f, r in files.items()}, dropped_empty_prefix=dropped,
+                            at_max_len={f: sum(len(p) == MAX_LEN for _, p, _ in r) for f, r in files.items()},
                             vocab_size=len(vocab), vocab_cold=sorted(int(x) for x in vocab & cold),
                             cold_as_target_eval=sorted(int(x) for x in targets & cold
                                                        if any(t == x for f in ("valid", "test") for _, _, t in files[f])))
@@ -70,4 +74,4 @@ def build(udir_p0, udir_ref, out_root, name):
 if __name__ == "__main__":
     root = sys.argv[1] if len(sys.argv) > 1 else "data/toy20"
     out = sys.argv[2] if len(sys.argv) > 2 else "runs/atomic"
-    print(json.dumps(build(os.path.join(root, "unified"), os.path.join(root, "unified_rho0"), out, "toy20"), indent=1))
+    print(json.dumps(build(os.path.join(root, "unified"), os.path.join(root, "unified_rho0"), out, os.path.basename(os.path.normpath(root))), indent=1))

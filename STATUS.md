@@ -1,0 +1,49 @@
+# STATUS — P0B
+
+Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+
+**Đang ở G1:** chạy trên dữ liệu thật và ra bảng K0–K3.
+
+## Đã xong
+- code_B chạy được trên server: 21/21 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
+- Đã tải và kiểm dữ liệu thô Yoochoose và Diginetica (xem `data_raw/README.md`).
+- Đã chốt giao thức: D01–D30 trong `DECISIONS.md`.
+
+## Việc tiếp theo (G1, đến 18/12/2026)
+- [x] p0base v1.2 (D06, D07): `round_half_up` số nguyên cho chia fold và k_cold; thứ tự (`start_ts`, `session_raw`) và sắp ổn định đã có từ v1.1. toy20 giữ nguyên khóa băm; 17/17 kiểm thử đạt.
+- [x] `p0b/yc_subset.py` (D04): 144.527 phiên. Đã tạo `configs/diginetica.json`, `configs/yoochoose64.json`.
+- [x] p0base v1.2.1 (D07a). prepare và integrity chạy cho cả hai tập: đạt 8/8.
+- [x] `p0b/fingerprint.py` (D11b): đặc tả trong docstring; đã ghi RESULTS §2.
+- [x] Bảng K0–K3 cho cả hai tập (RESULTS §3): 42–45% tình huống test có sản phẩm mới trong tiền tố.
+- [ ] Gửi nhóm: p0base v1.2.1 và đặc tả fingerprint (D30, D11).
+- [ ] Đối chiếu sha256 tệp `train-item-views.csv` với bản ĐT1 của nhóm.
+- [x] Tạo `code_B/.venv` (D26): 16/16 kiểm thử toy20 đạt; SR-GNN, BERT4Rec, SASRec import được; nhận GPU 2080 Ti.
+- [x] Kiểm API của RecBole 1.2.1 trên toy20:
+  - `benchmark_filename: [train, valid, test]` giữ đúng thứ tự và số dòng, loader test không xáo.
+  - **Bắt buộc** đặt `alias_of_item_id: [item_id_list]`. Thiếu dòng này thì `item_id_list` có bảng mã riêng và mã bị lệch.
+  - `full_sort_predict` trả về [B, n_items], có cột 0 là PAD. Từ vựng của keep/ref chứa cả sản phẩm mới, nên (b, τ) phải tự tính trên I \ I_cold (D15), không dùng bộ đánh giá của RecBole.
+- [x] San chốt D31 và D32.
+  - D31: `recbole_adapter/models.py` có `BERT4RecP0B`. Kiểm thử xác nhận điểm của nó trên [a,b,c] trùng với bản gốc trên [x,a,b,c].
+  - D32: `make_atomic` giữ 50 sản phẩm cuối. Đã tạo lại `runs/<ds>/atomic/<ds>_{strip,keep,ref}`; cả hai tập vẫn đạt 8/8.
+- [x] `git init` (nhánh main), commit đầu f512747. `.gitignore` loại dữ liệu thô, `data/`, `.venv/`, `*.inter`.
+- [x] Sửa tên tệp nguyên tử: trước đây đặt cứng `toy20_*`, nay lấy theo tên tập.
+
+## Việc tiếp theo (G2, 19/12–10/01; có thể làm sớm)
+- [ ] `recbole_adapter/train_eval.py`: huấn luyện với E* cố định, sau đó lấy `full_sort_predict`, rồi tính (b, τ) trên I \ I_cold và ghi `runs/run_*.json` (D27).
+- [ ] So (b, τ) với bộ đánh giá của RecBole trên 20 tình huống strip (từ vựng strip = I \ I_cold).
+- [ ] Chạy thử SR-GNN và BERT4Rec, mỗi mô hình 1 epoch trên Diginetica, để đo thời gian GPU.
+- [ ] Viết nháp đăng ký trước (file 06, theo D01–D32).
+
+## Lịch nén
+| Giai đoạn | Thời gian | Kết quả đầu ra |
+|---|---|---|
+| G1 | 04–18/12 | Dữ liệu thật, fingerprint, bảng K0–K3, venv RecBole |
+| G2 | 19/12–10/01 | Adapter chạy trên dữ liệu thật; chạy thử và đo thời gian; (b, τ) khớp với RecBole trên 20 tình huống; nháp đăng ký trước |
+| G3 | 11–31/01 | Tinh chỉnh (D19), đóng băng cấu hình và E*, **ký đăng ký trước** |
+| G4 | 01–28/02 | 36 lần chạy: Diginetica trước, sau đó Yoochoose; chạy qua Tết trong tmux |
+| G5 | 01–31/03 | Δ_k, Holm, TOST, phép thử giả; khóa kết quả; SASRec nếu còn GPU |
+
+## Rủi ro và việc đang chờ
+- GPU 2080 Ti dùng chung với tài khoản `vantien`. Kiểm `nvidia-smi` trước khi chạy.
+- Nếu trễ: giữ RQ-B1 đến RQ-B3 trên Diginetica; chuyển Yoochoose ra sau.
+- Nhãn A/C: tài liệu ghi A là anh Thông (phía đích), C là nhóm Task 2 (dữ liệu), nhưng San gọi ngược lại. Luôn gọi nhánh theo nội dung.

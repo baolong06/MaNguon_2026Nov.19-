@@ -14,7 +14,8 @@ def _save_strata(S, path):
     S.to_csv(path, index=False)
 
 
-def check(data_root, out_dir, name="toy20"):
+def check(data_root, out_dir, name=None):
+    name = name or os.path.basename(os.path.normpath(data_root))
     u0, ur = os.path.join(data_root, "unified"), os.path.join(data_root, "unified_rho0")
     os.makedirs(out_dir, exist_ok=True)
     rep = []
@@ -60,6 +61,6 @@ if __name__ == "__main__":
     cfg = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "configs/toy20.json", encoding="utf-8"))
     r = check(cfg["data_root"], cfg["out_dir"])
     for x in r:
-        print(f"[{'ĐẠT' if x['passed'] else 'KHÔNG ĐẠT'}] {x['id']}. {x['check']}  {x['value']}")
+        v = x['value']; print(f"[{'ĐẠT' if x['passed'] else 'KHÔNG ĐẠT'}] {x['id']}. {x['check']}  {v if len(v) <= 120 else v[:120] + ' … (đủ trong integrity_report.json)'}")
     if not all(x["passed"] for x in r):
         sys.exit(1)

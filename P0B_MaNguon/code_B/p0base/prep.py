@@ -4,10 +4,12 @@ Mọi dataset -> cùng một bộ file "hợp đồng dữ liệu":
   item_stats_train.csv, instances_valid.csv, instances_test.csv, sessions_train.csv, split_config.json
 """
 import json, hashlib, os
+from fractions import Fraction
 import numpy as np
 import pandas as pd
 
-VALID_YC_CATS = {str(i) for i in range(1, 13)}   # Yoochoose: 1..12 = category thật (README RecSys Challenge 2015 — cần đối chiếu)
+P0BASE_VERSION = "1.2.1"   # 1.2: làm tròn số nguyên nửa lên (D06, D07); 1.2.1: item rút không có lượt train ở ρ = 0 → natural (D07a)
+VALID_YC_CATS ={str(i) for i in range(1, 13)}   # Yoochoose: 1..12 = category thật (README RecSys Challenge 2015 — cần đối chiếu)
 
 def _epoch_ms(dt):
     return (dt - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(milliseconds=1)
@@ -78,17 +80,23 @@ def _hash(df):
     return hashlib.sha256(pd.util.hash_pandas_object(df, index=False).values.tobytes()).hexdigest()[:16]
 
 # ---------- Bước 5: chia fold + chọn I_cold + đóng băng manifest ----------
+def round_half_up(n, p):
+    """[v1.2, D06/D07] floor(n·p + 1/2) tính bằng số nguyên: không làm tròn ngân hàng, không sai số float."""
+    f = Fraction(str(p)).limit_denominator(10**6)
+    return (2 * n * f.numerator + f.denominator) // (2 * f.denominator)
+
 def split_and_cold(inter, session_map, ratios=(0.8, 0.1, 0.1), rho=0.2, seed=4, min_len=2):
     n = len(session_map)
-    n_test = int(round(ratios[2] * n)); n_valid = int(round(ratios[1] * n)); n_train = n - n_valid - n_test
+    n_test = round_half_up(n, ratios[2]); n_valid = round_half_up(n, ratios[1]); n_train = n - n_valid - n_test
     sm = session_map.sort_values("session_idx")
     manifest = pd.DataFrame({"session_idx": sm["session_idx"].values,
                              "fold": ["train"] * n_train + ["valid"] * n_valid + ["test"] * n_test})
     items = np.sort(inter["item_idx"].unique())
-    k = int(round(rho * len(items)))
+    k = round_half_up(len(items), rho)
     cold = np.sort(np.random.default_rng(seed).choice(items, size=k, replace=False))
     d = inter.merge(manifest, on="session_idx")
     is_tr = d["fold"] == "train"
+    seen_train_rho0 = set(d.loc[is_tr, "item_idx"])            # [v1.2.1, D07a] có lượt train khi KHÔNG xóa (= tham chiếu ρ = 0)
     removed = int((is_tr & d["item_idx"].isin(cold)).sum())
     d = d[~(is_tr & d["item_idx"].isin(cold))]
     # [v1.1] Đếm độ dài SAU khi xóa trên TOÀN BỘ phiên train ban đầu (phiên bị xóa hết item có độ dài 0)
@@ -102,11 +110,15 @@ def split_and_cold(inter, session_map, ratios=(0.8, 0.1, 0.1), rho=0.2, seed=4, 
     assert set(cold.tolist()).isdisjoint(train_items), "RÒ RỈ: item cold còn trong train"
     # [v1.1] Tách nguồn: lan truyền (mất hết lượt train vì phiên bị loại) và tự nhiên (chỉ xuất hiện sau mốc chia)
     cascade = sorted(int(x) for x in (train_items_before_drop - train_items) - set(cold.tolist()))
-    natural = sorted(int(x) for x in set(d["item_idx"]) - train_items - set(cold.tolist()) - set(cascade))
-    cold_items = pd.DataFrame({"item_idx": [int(x) for x in cold] + natural + cascade,
-                               "origin": ["sampled"] * len(cold) + ["natural"] * len(natural) + ["cascade"] * len(cascade)})
+    # [v1.2.1, D07a] item rút nhưng không có lượt train cả khi ρ = 0 → bản chất là natural (nhãn natural ưu tiên hơn sampled)
+    sampled = [int(x) for x in cold if int(x) in seen_train_rho0]
+    natural = sorted(set(int(x) for x in set(d["item_idx"]) - train_items - set(cold.tolist()) - set(cascade))
+                     | set(int(x) for x in cold if int(x) not in seen_train_rho0))
+    cold_items = pd.DataFrame({"item_idx": sampled + natural + cascade,
+                               "origin": ["sampled"] * len(sampled) + ["natural"] * len(natural) + ["cascade"] * len(cascade)})
     manifest.loc[manifest["session_idx"].isin(dropped), "fold"] = "train_dropped"
-    cfg = dict(ratios=ratios, rho=rho, seed=seed, n_sessions=n, n_items=int(len(items)), k_cold=k,
+    cfg = dict(p0base_version=P0BASE_VERSION, rounding="half_up_int", ratios=ratios, rho=rho, seed=seed, n_sessions=n, n_items=int(len(items)), k_cold=k, n_sampled=len(sampled),
+               rho_effective=round(len(sampled) / max(len(items), 1), 6),
                removed_train_events=removed, dropped_train_sessions=dropped,
                hash_manifest=_hash(manifest), hash_cold=_hash(cold_items))
     return d.reset_index(drop=True), manifest, cold_items, cfg

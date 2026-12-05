@@ -1,0 +1,19 @@
+{
+ "n_sessions_by_fold": {
+  "test": 20406,
+  "train": 141585,
+  "train_dropped": 21664,
+  "valid": 20406
+ },
+ "n_items": 42171,
+ "n_cold_by_origin": {
+  "cascade": 13,
+  "natural": 251,
+  "sampled": 8380
+ },
+ "n_test_instances": 77592,
+ "n_test_old_target": 61471,
+ "sha_items": "35a86254f11d20cf943c9bc23072e541fcb662a37c746fb0a010817e4c8efdf7",
+ "sha_sessions": "c52a0e5a26aef8959ef77c948acabf47928eb07c2ec008a436dbf1d404fbf00b",
+ "sha_cold": "e44d1d81e6d5789b2542306bb507b5c94c94d37df906a016ee0fc6d460ee85d2"
+}
