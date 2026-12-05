@@ -15,13 +15,16 @@ description: Chạy một lần huấn luyện/chấm điểm RecBole của P0B 
 
 ## Chạy
 ```
-tmux new -d -s p0b_<ds>_<model>_<cond>_s<seed> 'cd P0B_MaNguon/code_B && <lệnh chạy> 2>&1 | tee runs/logs/<ds>_<model>_<cond>_s<seed>.log'
+mkdir -p P0B_MaNguon/code_B/runs/logs
+tmux new -d -s p0b_<ds>_<model>_<loại> 'cd P0B_MaNguon/code_B && <lệnh chạy> 2>&1 | tee -a runs/logs/<ds>_<model>_<loại>.log'
 ```
-- Lệnh chạy: script chấm điểm RecBole, theo khung `score_recbole` ở file 07.
-- `smoke`: 1 epoch. Ghi thời gian mỗi epoch để ước lượng tổng thời gian của G4.
+Lệnh chạy (với `PY=.venv/bin/python`):
+- `tune`: `$PY -W ignore -m p0b.tune configs/<ds>.json --model <model>`. Gồm 8 cấu hình × 50 epoch; nếu bị ngắt, chạy lại đúng lệnh này thì nó tiếp tục từ cấu hình chưa xong.
+- `smoke`: `$PY -W ignore -m recbole_adapter.train_eval configs/<ds>.json --model <model> --cond strip --epochs 1 --lr 1e-3 --hidden 64 --reg <1e-5 cho SRGNN | 0.2>`.
+- `main`: lấy lr, hidden, reg và E* từ `runs/<ds>/tune/<model>_selected.json`, rồi chạy `train_eval ... --cond <cond> --seed <seed> --epochs <E*>`.
 
 ## Sau khi chạy
-1. Có đúng một tệp `runs/run_<config_hash>_<result_hash>.json`, ghi khóa băm dữ liệu, tầng và tệp nguyên tử (R7).
+1. Có tệp `runs/<ds>/run_<config_hash>_<result_hash>.json` (với `tune`: mỗi cấu hình một tệp) chứa khóa băm dữ liệu. Với strip: `recbole_eval_strip` phải khớp `summary` tới khoảng 1e-4.
 2. Tệp (b, τ) có đúng số dòng bằng số tình huống valid/test có đích cũ. Với strip: không có mã mới nào trong từ vựng. Với keep: có đủ mã mới (R6).
 3. Ghi một dòng vào RESULTS §5 (gồm thời gian GPU). Nếu là `tune`: cập nhật RESULTS §4. Đánh dấu tiến độ trong STATUS.
 4. Lần chạy lỗi: không xóa log. Ghi nguyên nhân vào dòng "Ghi chú" rồi chạy lại.

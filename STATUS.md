@@ -5,7 +5,7 @@ Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả 
 **G1 xong** (trừ 2 việc San cần gửi nhóm). **Đang làm G2 sớm:** adapter RecBole và chạy thử.
 
 ## Đã xong
-- code_B chạy được trên server: 21/21 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
+- code_B chạy được trên server: 25/25 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
 - Đã tải và kiểm dữ liệu thô Yoochoose và Diginetica (xem `data_raw/README.md`).
 - Đã chốt giao thức: D01–D30 trong `DECISIONS.md`.
 
@@ -39,7 +39,11 @@ Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả 
   - Ước tính tinh chỉnh D19 (8 cấu hình × 50 epoch, chấm valid mỗi epoch): SR-GNN khoảng 13 giờ, BERT4Rec khoảng 7 giờ trên Diginetica; Yoochoose khoảng 40% số đó. Tổng khoảng 28 giờ GPU.
   - BERT4Rec sau 1 epoch mới đạt HR@20 = 0,022, so với 0,14 của SR-GNN. Cần xem đường cong khi tinh chỉnh.
 - [ ] Push nhánh P0B lên GitHub (`baolong06/MaNguon_2026Nov.19-`, repo công khai): chờ San cấp quyền xác thực. Repo không chứa `doc/` và `SERVER_CHECK.md`.
-- [ ] Viết `p0b/tune.py`: chạy lưới D19 trên strip, seed 1, `--curve`; chọn cấu hình và E* theo HR@20 valid; ghi RESULTS §4.
+- [x] `p0b/tune.py` (D19):
+  - Lưới 8 cấu hình × 50 epoch, chạy trên strip với seed 1; chỉ chấm valid, không chấm test.
+  - Chọn theo HR@20; nếu hòa thì xét MRR@20, rồi epoch nhỏ hơn.
+  - Chạy tiếp được khi bị ngắt. Đầu ra: `runs/<ds>/tune/<model>_{curves.csv,selected.json}`.
+- [ ] Chạy tinh chỉnh trong tmux (skill gpu-run), theo thứ tự Diginetica SR-GNN (khoảng 13 giờ), Diginetica BERT4Rec (khoảng 7 giờ), rồi Yoochoose. Báo `vantien` trước khi chạy.
 - [ ] Viết nháp đăng ký trước (file 06, theo D01–D32).
 
 ## Lịch nén

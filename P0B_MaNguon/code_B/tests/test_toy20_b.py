@@ -305,3 +305,21 @@ def test_train_eval_toy20(pair, tmp_path, model, cond):
         for f in ("valid", "test"):
             assert abs(rec["recbole_eval_strip"][f]["hit@3"] - rec["summary"][f]["HR@3"]) < 1e-4
             assert abs(rec["recbole_eval_strip"][f]["mrr@3"] - rec["summary"][f]["MRR@3"]) < 1e-4
+
+
+def test_tune_toy20(pair, tmp_path):
+    """D19: lưới 8 cấu hình, chấm valid mỗi epoch, không chấm test; chọn theo HR valid; chạy lại thì bỏ qua cấu hình đã xong."""
+    from p0b import tune
+    name = os.path.basename(pair["root"])
+    make_atomic.build(os.path.join(pair["root"], "unified"), os.path.join(pair["root"], "unified_rho0"), str(tmp_path / "atomic"), name)
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(json.dumps(dict(data_root=pair["root"], out_dir=str(tmp_path))))
+    out = tune.tune(str(cfg), "SRGNN", max_epochs=2, cpu=True, ks=(3,))
+    cur = pd.read_csv(tmp_path / "tune" / "SRGNN_curves.csv")
+    assert len(cur) == 16 and sorted(cur["cfg_id"].unique()) == list(range(8)) and out["complete"]
+    best = cur.sort_values(["valid_HR@3", "valid_MRR@3", "epoch", "cfg_id"], ascending=[False, False, True, True]).iloc[0]
+    assert (out["selected"]["cfg_id"], out["selected"]["E_star"]) == (best["cfg_id"], best["epoch"])
+    assert not list((tmp_path / "bt").glob("*.test.csv"))                         # không chấm test khi tinh chỉnh
+    n_runs = len(list(tmp_path.glob("run_*.json")))
+    tune.tune(str(cfg), "SRGNN", max_epochs=2, cpu=True, ks=(3,))                 # chạy tiếp: không huấn luyện lại
+    assert len(list(tmp_path.glob("run_*.json"))) == n_runs

@@ -85,7 +85,8 @@ def summary(b, t, ks=(10, 20)):
     return out
 
 
-def run(cfg_path, model, cond, seed, epochs, lr, hidden, reg, curve=False, cpu=False, ks=(10, 20)):
+def run(cfg_path, model, cond, seed, epochs, lr, hidden, reg, curve=False, cpu=False, ks=(10, 20), folds=("valid", "test")):
+    """folds = ("valid",) khi tinh chỉnh: không chấm test (D19)."""
     cfg = json.load(open(cfg_path, encoding="utf-8"))
     ds_name = os.path.basename(os.path.normpath(cfg["data_root"]))
     udir = os.path.join(cfg["data_root"], "unified")
@@ -125,15 +126,16 @@ def run(cfg_path, model, cond, seed, epochs, lr, hidden, reg, curve=False, cpu=F
         print(json.dumps(rec), flush=True)
 
     t0 = time.time()
-    res = {f: evaluate(f, ld) for f, ld in (("valid", valid), ("test", test))}
+    loaders = {f: ld for f, ld in (("valid", valid), ("test", test)) if f in folds}
+    res = {f: evaluate(f, ld) for f, ld in loaders.items()}
     t_eval = time.time() - t0
     # Đối chiếu: ở strip, từ vựng RecBole = I \ I_cold nên bộ đánh giá của RecBole phải cho cùng HR/MRR (trừ khi có hòa điểm)
     rb_eval = {f: {k: float(x) for k, x in trainer.evaluate(ld, load_best_model=False, show_progress=False).items()}
-               for f, ld in (("valid", valid), ("test", test))} if cond == "strip" else None
+               for f, ld in loaders.items()} if cond == "strip" else None
     run_cfg = dict(model=model, cond=cond, seed=seed, epochs=epochs, lr=lr, hidden=hidden, reg=reg, dataset=ds_name,
                    max_len=MAX_LEN, train_batch_size=config["train_batch_size"], eval_batch_size=config["eval_batch_size"],
                    recbole=recbole.__version__, torch=torch.__version__, p0base=P0BASE_VERSION,
-                   device=str(config["device"]), bert4rec_class="BERT4RecP0B" if model == "BERT4Rec" else None)
+                   device=str(config["device"]), folds=list(folds), bert4rec_class="BERT4RecP0B" if model == "BERT4Rec" else None)
     tag = f"{model}_{cond}_s{seed}_e{epochs}_lr{lr}_h{hidden}_r{reg}"
     bt_dir = os.path.join(cfg["out_dir"], "bt")
     os.makedirs(bt_dir, exist_ok=True)
@@ -144,7 +146,7 @@ def run(cfg_path, model, cond, seed, epochs, lr, hidden, reg, curve=False, cpu=F
     path, rec = runlog.write(cfg["out_dir"], run_cfg, split_cfg, table)
     rec.update(summary={f: summary(df["b"].to_numpy(), df["tau"].to_numpy(), ks) for f, df in res.items()},
                recbole_eval_strip=rb_eval, n_rows={f: len(df) for f, df in res.items()}, curve=log,
-               sec_train=round(t_train, 1), sec_eval=round(t_eval, 1), bt_files=f"bt/{tag}.{{valid,test}}.csv")
+               sec_train=round(t_train, 1), sec_eval=round(t_eval, 1), bt_files=[f"bt/{tag}.{f}.csv" for f in res])
     json.dump(rec, open(path, "w"), indent=1, default=str)
     return path, rec
 
