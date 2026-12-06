@@ -51,7 +51,7 @@ Cập nhật lần cuối 06/12/2026 (sáng). Hạn cứng: khóa kết quả l�
   - 05/12 10:15: nối sẵn Yoochoose (tmux `p0b_yc_{srgnn,bert4rec}_tune`, script `runs/logs/chain_yc.sh`). Mỗi mô hình tự bắt đầu trên Yoochoose khi job Diginetica của nó xong và `complete` = true.
   - Khi xong: ghi `runs/<ds>/tune/<model>_selected.json` vào RESULTS §4.
 - [ ] Đăng ký trước (D28) phải ký trước khi chạy chính (G4). San nói chưa cần viết bản nháp để gửi nhóm; cần chốt hình thức trước khi chạy 36 lần.
-- [ ] G4: 36 lần chạy chính bằng `train_eval` với E* đã đóng băng (2 mô hình × 2 tập × 3 seed × 3 điều kiện). Ước tính khoảng 25 giờ GPU. Chờ D28.
+- [ ] G4: 36 lần chạy chính bằng `train_eval` với E* đã đóng băng (2 mô hình × 2 tập × 3 seed × 3 điều kiện). Ước tính khoảng 12 giờ GPU nếu chạy tuần tự (theo s/epoch của cấu hình đã chọn × E*). Chờ D28.
 
 ## Lịch nén
 | Giai đoạn | Thời gian | Kết quả đầu ra |
