@@ -1,6 +1,6 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 06/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+Cập nhật lần cuối 06/12/2026 (sáng). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
 **G1 xong** (trừ 2 việc San cần gửi nhóm). **Đang làm G2 sớm:** adapter RecBole và chạy thử.
 
@@ -45,12 +45,13 @@ Cập nhật lần cuối 06/12/2026. Hạn cứng: khóa kết quả lõi trư�
   - Chạy tiếp được khi bị ngắt. Đầu ra: `runs/<ds>/tune/<model>_{curves.csv,selected.json}`.
 - [x] Chạy tinh chỉnh trong tmux (skill gpu-run), theo thứ tự Diginetica SR-GNN (khoảng 13 giờ), Diginetica BERT4Rec (khoảng 7 giờ), rồi Yoochoose. Báo `vantien` trước khi chạy.
   - **06/12 05:14: cả 4 job xong** (`complete: true`, 8×50 epoch). Kết quả ở RESULTS §4; GPU đã rảnh.
-  - **Cần San quyết định trước khi đóng băng E* (G3):** BERT4Rec vẫn đang tăng khi chạm epoch 50. Ở Yoochoose, E* = 48, và 6/8 cấu hình đạt đỉnh ở epoch ≥ 47. Hai lựa chọn: giữ trần 50 theo D19, hoặc nâng trần (nếu nâng, ghi vào Nhật ký DECISIONS).
+  - 06/12: San giữ trần 50 epoch. **Đã đóng băng** cấu hình và E* (RESULTS §4, Nhật ký DECISIONS).
   - 05/12 09:08: bắt đầu Diginetica SR-GNN, tmux `p0b_dg_srgnn_tune`, log `runs/logs/diginetica_SRGNN_tune.log`. Epoch 1 trùng đến từng chữ số với lần chạy thử (tái lập được). Mỗi epoch khoảng 115 s; GPU chỉ chạy khoảng 8% vì nút thắt ở CPU (dựng đồ thị SR-GNN).
   - 05/12 09:15: chạy song song Diginetica BERT4Rec, tmux `p0b_dg_bert4rec_tune`. Epoch 1 trùng với lần chạy thử.
   - 05/12 10:15: nối sẵn Yoochoose (tmux `p0b_yc_{srgnn,bert4rec}_tune`, script `runs/logs/chain_yc.sh`). Mỗi mô hình tự bắt đầu trên Yoochoose khi job Diginetica của nó xong và `complete` = true.
   - Khi xong: ghi `runs/<ds>/tune/<model>_selected.json` vào RESULTS §4.
-- [ ] Viết nháp đăng ký trước (file 06, theo D01–D32).
+- [ ] Đăng ký trước (D28) phải ký trước khi chạy chính (G4). San nói chưa cần viết bản nháp để gửi nhóm; cần chốt hình thức trước khi chạy 36 lần.
+- [ ] G4: 36 lần chạy chính bằng `train_eval` với E* đã đóng băng (2 mô hình × 2 tập × 3 seed × 3 điều kiện). Ước tính khoảng 25 giờ GPU. Chờ D28.
 
 ## Lịch nén
 | Giai đoạn | Thời gian | Kết quả đầu ra |

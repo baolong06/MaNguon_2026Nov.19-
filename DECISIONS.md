@@ -69,3 +69,4 @@ Quy tắc khi muốn đổi:
 - 04/12/2026: p0base v1.2 triển khai D06, D07 (`round_half_up`). toy20 không đổi khóa băm. Cần báo các nhánh dùng p0base (D30): với n tận cùng bằng 5, kích thước fold lệch 1 so với v1.1.
 - 05/12/2026: San chọn cách B cho lỗi kiểm tra 8 → thêm D07a; p0base v1.2.1. toy20 không đổi khóa băm. Diginetica: 54 item đổi sang natural, ρ thực tế 0,1987.
 - 05/12/2026: kiểm RecBole 1.2.1 trên toy20, San chốt D31 (sửa BERT4Rec bằng lớp con) và D32 (giữ 50 sản phẩm cuối).
+- 06/12/2026: tinh chỉnh D19 xong cho 4 cặp. San giữ trần 50 epoch (không nâng dù BERT4Rec chưa bão hòa hẳn; lợi ước tính ≤ 0,01 HR@20). Đóng băng cấu hình và E* theo `runs/<ds>/tune/<model>_selected.json` (RESULTS §4). Phần hạn chế của bài phải nêu điều này.
