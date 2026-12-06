@@ -344,3 +344,26 @@ def test_main_toy20(pair, tmp_path):
     n_runs = len(list(tmp_path.glob("run_*.json")))
     main.main(str(cfg), "SRGNN", seeds=(1, 2), cpu=True, ks=(3,))
     assert len(list(tmp_path.glob("run_*.json"))) == n_runs
+
+
+def test_g5_toy20(pair, tmp_path):
+    """G5 (D21, D23): φ từ (b, τ) trung bình qua seed khớp tóm tắt của G4; strip thiếu đúng K3; họ khẳng định đủ 5 phép
+    mỗi tập kèm Holm; bỏ seed (độ nhạy) đổi đúng điều kiện được chọn."""
+    from p0b import integrity, tune, main, g5
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(json.dumps(dict(data_root=pair["root"], out_dir=str(tmp_path), B=50, boot_seed=0, eps=0.01)))
+    integrity.check(pair["root"], str(tmp_path))
+    for m in g5.MODELS:
+        tune.tune(str(cfg), m, max_epochs=1, cpu=True, ks=(3,))
+        main.main(str(cfg), m, seeds=(1, 2), cpu=True, ks=(3,))
+    runs = pd.read_csv(tmp_path / "main" / "SRGNN_runs.csv")
+    W, seeds = g5.phi_wide(str(tmp_path), "SRGNN", "HR@3")
+    for c in g5.CONDS:
+        assert W[c].mean() == pytest.approx(runs[runs["cond"] == c]["test_HR@3"].mean())
+    assert W.loc[W["strip"].isna(), "K"].eq("K3").all() and seeds["strip"] == [1, 2]
+    W1, s1 = g5.phi_wide(str(tmp_path), "SRGNN", "HR@3", drop={"strip": (2,)})
+    assert s1["strip"] == [1] and W1["keep"].equals(W["keep"]) and W1["ref"].equals(W["ref"])
+    tabs, paths = g5.run([str(cfg)], B=50, od=str(tmp_path / "g5"))
+    c = tabs["confirmatory"]
+    assert len(c) == 5 and (c["p_holm"] >= c["p"]).all() and len(paths) == 1
+    assert set(tabs["h4"]["model"]) == set(g5.MODELS) and len(tabs["h3"]) == 4

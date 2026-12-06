@@ -1,0 +1,102 @@
+{
+ "time_utc": "2026-12-06T16:35:52Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "step": "G5",
+  "B": 10000,
+  "boot_seed": 0,
+  "eps": 0.01,
+  "metric_primary": "HR@20",
+  "seeds": {
+   "diginetica/SRGNN": {
+    "strip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "keep": [
+     1,
+     2,
+     3
+    ],
+    "ref": [
+     1,
+     2,
+     3
+    ]
+   },
+   "diginetica/BERT4Rec": {
+    "strip": [
+     1,
+     2,
+     3
+    ],
+    "keep": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ref": [
+     1,
+     2,
+     3
+    ]
+   },
+   "yoochoose64/SRGNN": {
+    "strip": [
+     1,
+     2,
+     3
+    ],
+    "keep": [
+     1,
+     2,
+     3
+    ],
+    "ref": [
+     1,
+     2,
+     3
+    ]
+   },
+   "yoochoose64/BERT4Rec": {
+    "strip": [
+     1,
+     2,
+     3
+    ],
+    "keep": [
+     1,
+     2,
+     3
+    ],
+    "ref": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "sensitivity": {
+   "diginetica/SRGNN/strip": [
+    2
+   ]
+  },
+  "sec": 666.1,
+  "dataset": "diginetica"
+ },
+ "config_hash": "36926607960bbcdf",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "3a3183e74f2b44aa"
+}

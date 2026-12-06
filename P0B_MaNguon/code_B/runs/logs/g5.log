@@ -1,0 +1,38 @@
+[xong] diginetica SRGNN HR@20 (70 s)
+[xong] diginetica SRGNN MRR@20 (140 s)
+[xong] diginetica SRGNN HR@10 (175 s)
+[xong] diginetica SRGNN MRR@10 (209 s)
+[xong] diginetica BERT4Rec HR@20 (315 s)
+[xong] diginetica BERT4Rec MRR@20 (386 s)
+[xong] diginetica BERT4Rec HR@10 (421 s)
+[xong] diginetica BERT4Rec MRR@10 (455 s)
+[xong] yoochoose64 SRGNN HR@20 (488 s)
+[xong] yoochoose64 SRGNN MRR@20 (519 s)
+[xong] yoochoose64 SRGNN HR@10 (535 s)
+[xong] yoochoose64 SRGNN MRR@10 (550 s)
+[xong] yoochoose64 BERT4Rec HR@20 (582 s)
+[xong] yoochoose64 BERT4Rec MRR@20 (614 s)
+[xong] yoochoose64 BERT4Rec HR@10 (630 s)
+[xong] yoochoose64 BERT4Rec MRR@10 (646 s)
+hyp     dataset    model          quantity  estimate      lo95      hi95        p   p_holm  supported
+ H1  diginetica    SRGNN          Delta_K1 -0.003963 -0.008858  0.000921 0.107389 0.322168      False
+ H1  diginetica    SRGNN          Delta_K2 -0.041171 -0.049308 -0.033106 0.000200 0.002000       True
+ H2  diginetica    SRGNN Delta_K2-Delta_K1 -0.037207 -0.045916 -0.028438 0.000200 0.002000       True
+ H1  diginetica BERT4Rec          Delta_K1  0.006904  0.001278  0.012565 0.015998 0.079992      False
+ H1  diginetica BERT4Rec          Delta_K2 -0.010225 -0.019883 -0.000819 0.034197 0.136786      False
+ H1 yoochoose64    SRGNN          Delta_K1  0.000011 -0.004816  0.004854 0.994301 1.000000      False
+ H1 yoochoose64    SRGNN          Delta_K2 -0.090412 -0.103283 -0.077629 0.000200 0.002000       True
+ H2 yoochoose64    SRGNN Delta_K2-Delta_K1 -0.090423 -0.103867 -0.077179 0.000200 0.002000       True
+ H1 yoochoose64 BERT4Rec          Delta_K1 -0.000057 -0.005173  0.005188 0.988701 1.000000      False
+ H1 yoochoose64 BERT4Rec          Delta_K2 -0.077651 -0.091035 -0.064379 0.000200 0.002000       True
+    dataset    model metric  gap_strip  gap_keep  gap_ref  gap_strip_lo  gap_strip_hi  gap_keep_lo  gap_keep_hi  gap_same_sign  gap_ci_excl_0      smk  smk_lo95  smk_hi95    smk_p  tost_lo90  tost_hi90  equivalent  n_K1K2   h2_keep  h2_keep_lo  h2_keep_hi  H4_supported
+ diginetica    SRGNN  HR@20   0.283123  0.255301 0.255172      0.274774      0.291283     0.245492     0.264819           True           True 0.008530  0.005107  0.012038 0.000100   0.005657   0.011441       False   23784 -0.184301   -0.194062   -0.174660         False
+ diginetica    SRGNN MRR@20   0.109760  0.107364 0.108028      0.104867      0.114586     0.101869     0.112899           True           True 0.001406 -0.000370  0.003170 0.117088  -0.000091   0.002880        True   23784 -0.047508   -0.052504   -0.042489          True
+ diginetica BERT4Rec  HR@20   0.293906  0.250781 0.273435      0.284563      0.303172     0.242054     0.259543           True           True 0.196025  0.190171  0.201952 0.000100   0.191017   0.200963       False   23784 -0.245067   -0.255985   -0.234226         False
+ diginetica BERT4Rec MRR@20   0.117423  0.095084 0.105479      0.112098      0.122796     0.090243     0.100068           True           True 0.072521  0.069361  0.075769 0.000100   0.069844   0.075270       False   23784 -0.068502   -0.074001   -0.062901         False
+yoochoose64    SRGNN  HR@20   0.269727  0.264789 0.264082      0.239385      0.300298     0.235172     0.294221           True           True 0.071458  0.066220  0.076847 0.000100   0.067082   0.075892       False   11438 -0.310298   -0.326281   -0.294226         False
+yoochoose64    SRGNN MRR@20   0.128350  0.132338 0.139605      0.106581      0.150457     0.111923     0.152777           True           True 0.025954  0.022897  0.029111 0.000100   0.023387   0.028617       False   11438 -0.157127   -0.167229   -0.146860         False
+yoochoose64 BERT4Rec  HR@20   0.371543  0.309288 0.341231      0.341323      0.401102     0.280969     0.337184           True           True 0.261992  0.252027  0.272131 0.000100   0.253560   0.270550       False   11438 -0.535579   -0.553179   -0.518136         False
+yoochoose64 BERT4Rec MRR@20   0.199709  0.178048 0.197933      0.182608      0.216510     0.162781     0.192883           True           True 0.107449  0.101674  0.113502 0.000100   0.102637   0.112499       False   11438 -0.214363   -0.227078   -0.201796         False
+runs/g5/run_36926607960bbcdf_3a3183e74f2b44aa.json
+runs/g5/run_aaa3c940bd507283_786fd9ce38582196.json

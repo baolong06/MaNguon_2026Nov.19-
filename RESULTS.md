@@ -7,16 +7,44 @@ HR@20 dưới Q-strip, giá trị kèm [CI 95%], p sau Holm.
 
 | Mô hình × tập | Δ_K1 | Δ_K2 | Δ_K2 − Δ_K1 (H2) | Kết luận H1/H2 | Nguồn |
 |---|---|---|---|---|---|
-| SR-GNN × Diginetica | — | — | — | — | — |
-| BERT4Rec × Diginetica | — | — | — | — | — |
-| SR-GNN × Yoochoose 1/64 | — | — | — | — | — |
-| BERT4Rec × Yoochoose 1/64 | — | — | — | — | — |
+| SR-GNN × Diginetica | −0,0040 [−0,0089; 0,0009], p 0,322 | −0,0412 [−0,0493; −0,0331], p 0,002 | −0,0372 [−0,0459; −0,0284], p 0,002 | Δ_K2 ✓, Δ_K1 ✗; H2 ✓ | `runs/g5/confirmatory.csv` |
+| BERT4Rec × Diginetica | +0,0069 [0,0013; 0,0126], p 0,080 | −0,0102 [−0,0199; −0,0008], p 0,137 | (không thuộc họ) | Δ_K1 ✗, Δ_K2 ✗ | như trên |
+| SR-GNN × Yoochoose 1/64 | +0,0000 [−0,0048; 0,0049], p 1,000 | −0,0904 [−0,1033; −0,0776], p 0,002 | −0,0904 [−0,1039; −0,0772], p 0,002 | Δ_K2 ✓, Δ_K1 ✗; H2 ✓ | như trên |
+| BERT4Rec × Yoochoose 1/64 | −0,0001 [−0,0052; 0,0052], p 1,000 | −0,0777 [−0,0910; −0,0644], p 0,002 | (không thuộc họ) | Δ_K2 ✓, Δ_K1 ✗ | như trên |
 
-H4 (Q-strip so với Q-keep):
+Họ 10 phép, Holm (D23); ✓ = ước lượng < 0 và p sau Holm < 0,05. p là p bootstrap hai phía theo phiên, B = 10.000 (nhỏ nhất 0,0002).
+- **H1** (cả Δ_K1 < 0 và Δ_K2 < 0) không được ủng hộ đầy đủ ở cặp nào. **Δ_K2 < 0** được ủng hộ ở 3/4 cặp (trừ BERT4Rec × Diginetica). **Δ_K1** không khác 0 ở cặp nào.
+- **H2** được ủng hộ trên cả hai tập: với SR-GNN, sản phẩm mới ở vị trí cuối làm giảm nhiều hơn rõ rệt so với khi nó nằm giữa tiền tố.
+- Phân tích chính giữ cả 5 seed của SR-GNN strip trên Diginetica, gồm seed 2 có HR@20 thấp. **Độ nhạy khi bỏ seed 2** (khám phá, `runs/g5/sensitivity.csv`):
+  - Δ_K1 = −0,0081 [−0,0128; −0,0035], p 0,001 (chưa hiệu chỉnh).
+  - Δ_K2 = −0,0495.
+  - H2 = −0,0414.
+  - Vậy kết luận về Δ_K1 của cặp này phụ thuộc vào seed 2.
 
-| Mô hình × tập | Dấu gap: strip / keep | CI 90% của strip − keep | Kết luận | Nguồn |
-|---|---|---|---|---|
-| — | — | — | — | — |
+H4 trên HR@20 (D24; `runs/g5/h4.csv`):
+
+| Mô hình × tập | Gap strip / keep [CI 95%] | strip − keep trên K1 ∪ K2, CI 90% | Kết luận |
+|---|---|---|---|
+| SR-GNN × Diginetica | 0,283 [0,275; 0,291] / 0,255 [0,245; 0,265] | +0,0085 [0,0057; 0,0114] | (a) ✓; (b) ✗ |
+| BERT4Rec × Diginetica | 0,294 [0,285; 0,303] / 0,251 [0,242; 0,260] | +0,1960 [0,1910; 0,2010] | (a) ✓; (b) ✗ |
+| SR-GNN × Yoochoose 1/64 | 0,270 [0,239; 0,300] / 0,265 [0,235; 0,294] | +0,0715 [0,0671; 0,0759] | (a) ✓; (b) ✗ |
+| BERT4Rec × Yoochoose 1/64 | 0,372 [0,341; 0,401] / 0,309 [0,281; 0,337] | +0,2620 [0,2536; 0,2706] | (a) ✓; (b) ✗ |
+
+- **H4 không được ủng hộ.** Dấu của gap giữ nguyên giữa hai quy ước (a), nhưng hai quy ước không tương đương. Ở mọi cặp, Q-strip tốt hơn Q-keep vượt biên ε = 0,01. Mức chênh lớn nhất ở BERT4Rec: +0,20 và +0,26 HR@20.
+
+Khám phá (D25; HR@20; nguồn `runs/g5/`):
+- **Q-keep** (`did.csv`):
+  - Δ_K2 từ −0,197 (SR-GNN × Diginetica) đến −0,665 (BERT4Rec × Yoochoose).
+  - Δ_K3 từ −0,43 đến −0,65.
+  - Mã mới không được học, nằm ở cuối tiền tố, làm hỏng gần như hoàn toàn dự đoán.
+- **RQ-B4** (`distance.csv`): tác động tập trung ở d = 1, tức sản phẩm cuối, với Δ từ −0,010 đến −0,090. Từ d ≥ 2, |Δ| ≤ 0,013 ở mọi cặp.
+- **H3** (`h3.csv`), dưới Q-strip:
+  - Δ_K2 của SR-GNN âm hơn của BERT4Rec: −0,031 [−0,041; −0,021] ở Diginetica, −0,013 [−0,024; −0,002] ở Yoochoose.
+  - Dưới Q-keep thì ngược lại: BERT4Rec tụt mạnh hơn nhiều.
+- **Phép thử giả trên K0** (`placebo.csv`, `ablation.json`):
+  - D_{K0} khác nhau theo nhóm đích: warm − long-tail = +0,037 [0,032; 0,043] ở SR-GNN × Diginetica; có ý nghĩa ở 3/4 cặp.
+  - Vì vậy giả định "phần mất dữ liệu huấn luyện như nhau giữa các tầng" yếu đi. Theo file 06, phải báo cả Δ*_k (chuẩn hóa theo nhóm đích).
+  - Δ*_K2 dưới strip: −0,040 / −0,010 / −0,090 / −0,077, gần bằng Δ_K2. Kết luận không đổi.
 
 ## 2. Dữ liệu và bộ chia
 Số liệu dữ liệu thô (nguồn: `data_raw/README.md`, kiểm ngày 04/12/2026):
@@ -81,5 +109,7 @@ Nhận xét từ `*_curves.csv`:
 | 06/12/2026 | diginetica/main/SRGNN_runs.csv (run_81efa33a7d2ee92c_04f79a3a9eec8c82.json, run_15c89cc8b55b622d_3c476de519d83d16.json) | SR-GNN | Diginetica | strip | 4, 5 | 0,5149 / 0,5147 | 2.399 s huấn luyện | D20. Trung bình 5 seed 0,4678, sd 22,6% tương đối (seed 2 vẫn là ngoại lệ duy nhất) (`SRGNN_seedcheck.json`) |
 | 06/12/2026 | diginetica/main/BERT4Rec_runs.csv (run_2759986240b3f54e_075fc75d966136a7.json, run_c8633873deaa14f0_9e77118356890930.json) | BERT4Rec (P0B) | Diginetica | keep | 4, 5 | 0,3687 / 0,3792 | 3.362 s huấn luyện | D20. Trung bình 5 seed 0,3739, sd 2,16% tương đối (`BERT4Rec_seedcheck.json`) |
 | 06/12/2026 | diginetica_diag/run_c45a13a7483d762e_5f452cf1949b56c5.json | SR-GNN | Diginetica | strip | 2 | 0,2786 | 1.165 s huấn luyện | Chỉ để chẩn đoán, không dùng trong phân tích. Chạy lại seed 2 của G4: HR@20 test trùng tới mọi chữ số (0,2785915639…), nên kết quả thấp là thật, không do lỗi phần cứng |
+
+| 06/12/2026 | g5/run_36926607960bbcdf_3a3183e74f2b44aa.json, g5/run_aaa3c940bd507283_786fd9ce38582196.json | SR-GNN, BERT4Rec | cả hai | strip/keep/ref | tất cả | — | CPU, khoảng 10 phút | G5 (`p0b/g5.py`): φ trung bình qua seed khớp số G4 tới 6 chữ số. B = 10.000, seed 0 |
 
 Ghi chú G4: trung bình HR@20 ở cột "HR@20 test" chỉ để tham khảo. Strip chấm trên số tình huống không gồm K3 (Diginetica 57.823, Yoochoose 28.806), còn keep và ref chấm trên đủ 61.471 và 30.164 tình huống, nên không so trực tiếp được. Δ_k tính ở G5 (D21). Kiểm tra sau chạy cho cả 36 lần: khóa băm dữ liệu, số dòng (b, τ), và khớp bộ chấm RecBole với strip (trong 1e-4); không có lỗi nào.
