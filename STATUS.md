@@ -61,10 +61,12 @@ Cập nhật lần cuối 06/12/2026 (23:00). Hạn cứng: khóa kết quả l�
   - **06/12 20:29: seed 4, 5 xong** (RESULTS §5). SR-GNN strip: seed 4, 5 cho 0,5149 và 0,5147, nên seed 2 là ngoại lệ duy nhất (trung bình 5 seed 0,4678, sd 22,6%). BERT4Rec keep: 5 seed, sd 2,16%. D20 dừng ở 5 seed.
 - [x] San chốt 2 điểm, ghi vào Nhật ký DECISIONS 06/12 và Deviations: (1) giữ nguyên các lần chạy BERT4Rec; (2) giữ cả 5 seed, thêm phân tích độ nhạy bỏ seed 2.
 - [x] G5 (`p0b/g5.py`, 27/27 kiểm thử): `runs/g5/`, kết quả ở RESULTS §1.
-  - H1 không được ủng hộ đầy đủ ở cặp nào: Δ_K2 < 0 ở 3/4 cặp, Δ_K1 ≈ 0 ở cả 4 cặp.
+  - H1 không được ủng hộ đầy đủ ở cặp nào: Δ_K2 < 0 ở 3/4 cặp; Δ_K1 không âm có ý nghĩa ở cặp nào (BERT4Rec × Diginetica dương).
   - H2 được ủng hộ trên cả hai tập.
-  - H4 không được ủng hộ: dấu gap giữ nguyên, nhưng Q-strip tốt hơn Q-keep vượt biên ε.
-- [ ] Chạy agent `p0b-auditor` kiểm G4, G5 và RESULTS §1 theo DECISIONS và R1–R8, rồi khóa kết quả.
+  - H4 không được ủng hộ: dấu gap giữ nguyên, nhưng không chứng minh được tương đương ở cặp nào.
+- [x] Kiểm toán `p0b-auditor` (06/12): số liệu đúng và không có rò rỉ, nhưng **chưa đạt**. Đã sửa câu chữ trong RESULTS §1 và ghi sha256 đầu vào (`runs/g5/inputs_sha256.txt`).
+- [ ] **Chặn khóa kết quả:** tín hiệu dừng của phép thử giả (file 06 mục 8) đã bị kích hoạt ở 3 cặp. San báo NCS Tiến, rồi ghi quyết định vào Nhật ký DECISIONS.
+- [ ] San chốt: (a) thêm dòng Nhật ký làm rõ D22: p bootstrap cho Δ_k và H2, p đổi dấu cho hiệu ghép cặp, như PREREG mục 7; (b) ghi vào Deviations rằng hai lần chạy thử 05/12 có chấm test (strip, 1 epoch, không dùng để chọn gì), trái câu "chưa chấm test" trong PREREG; (c) có thêm khóa băm vào runlog (cần nâng p0base, D30) hay chỉ giữ `inputs_sha256.txt`.
 - [ ] Mục Deviations cho bài có 4 dòng: BERT4Rec RNG (Nhật ký 06/12), seed 2 với phân tích độ nhạy, trần 50 epoch, hidden 128 nằm ở biên lưới.
 - [ ] Mở rộng nếu còn thời gian (G5): SASRec, các bảng B5 và A1–A6 đầy đủ.
 
