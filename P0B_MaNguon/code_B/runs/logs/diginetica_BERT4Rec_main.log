@@ -1,0 +1,6 @@
+[chạy] BERT4Rec strip seed 1: E* 22, lr 0.0003, hidden 128, reg 0.2
+command line args [configs/diginetica.json --model BERT4Rec] will not be used in RecBole
+{"epoch": 1, "loss": 2305.550579071045, "sec": 80.3}
+{"epoch": 2, "loss": 2181.519031524658, "sec": 80.7}
+{"epoch": 3, "loss": 2072.6949186325073, "sec": 80.8}
+{"epoch": 4, "loss": 1929.5694909095764, "sec": 80.4}

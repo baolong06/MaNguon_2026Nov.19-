@@ -1,11 +1,11 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 06/12/2026 (sáng). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+Cập nhật lần cuối 06/12/2026 (09:30). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
-**G1 xong** (trừ 2 việc San cần gửi nhóm). **Đang làm G2 sớm:** adapter RecBole và chạy thử.
+**G1–G3 xong** (trừ 2 việc San cần gửi nhóm). Đã ký đăng ký trước (`PREREG.md`). **Đang chạy G4.**
 
 ## Đã xong
-- code_B chạy được trên server: 25/25 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
+- code_B chạy được trên server: 26/26 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
 - Đã tải và kiểm dữ liệu thô Yoochoose và Diginetica (xem `data_raw/README.md`).
 - Đã chốt giao thức: D01–D30 trong `DECISIONS.md`.
 
@@ -50,8 +50,11 @@ Cập nhật lần cuối 06/12/2026 (sáng). Hạn cứng: khóa kết quả l�
   - 05/12 09:15: chạy song song Diginetica BERT4Rec, tmux `p0b_dg_bert4rec_tune`. Epoch 1 trùng với lần chạy thử.
   - 05/12 10:15: nối sẵn Yoochoose (tmux `p0b_yc_{srgnn,bert4rec}_tune`, script `runs/logs/chain_yc.sh`). Mỗi mô hình tự bắt đầu trên Yoochoose khi job Diginetica của nó xong và `complete` = true.
   - Khi xong: ghi `runs/<ds>/tune/<model>_selected.json` vào RESULTS §4.
-- [ ] Đăng ký trước (D28) phải ký trước khi chạy chính (G4). San nói chưa cần viết bản nháp để gửi nhóm; cần chốt hình thức trước khi chạy 36 lần.
-- [ ] G4: 36 lần chạy chính bằng `train_eval` với E* đã đóng băng (2 mô hình × 2 tập × 3 seed × 3 điều kiện). Ước tính khoảng 12 giờ GPU nếu chạy tuần tự (theo s/epoch của cấu hình đã chọn × E*). Chờ D28.
+- [x] Đăng ký trước (D28): bản ngắn lưu nội bộ `PREREG.md`, ký 06/12, mốc là commit 0243b64.
+- [ ] G4: 36 lần chạy chính (`p0b/main.py`): 2 mô hình × 2 tập × seed {1, 2, 3} × strip/keep/ref, với E* đã đóng băng.
+  - 06/12 09:23: chạy song song hai tmux `p0b_g4_srgnn` và `p0b_g4_bert4rec`, mỗi hàng đợi chạy Diginetica rồi Yoochoose. Log ở `runs/logs/<ds>_<model>_main.log`. Dự kiến xong khoảng 16–17 giờ cùng ngày.
+  - Tái lập: SR-GNN khớp loss của lần tinh chỉnh đến từng chữ số. BERT4Rec khớp ở epoch 1 nhưng lệch từ epoch 2, vì `MaskItemSequence` của RecBole gọi `random.random()` cả trên loader chấm. Việc chấm valid sau mỗi epoch khi tinh chỉnh đã làm lệch chuỗi mask huấn luyện. Điểm chấm không bị ảnh hưởng, các điều kiện trong G4 vẫn chạy cùng một đường mã. **Cần San xác nhận** giữ nguyên cách chạy và ghi điều này vào Deviations (hệ quả: E* của BERT4Rec được chọn trên một quỹ đạo ngẫu nhiên khác).
+  - Khi xong: xem `runs/<ds>/main/<model>_seedcheck.json` (D20: ô nào có độ lệch chuẩn > 2% thì chạy thêm seed 4, 5), ghi RESULTS §5, rồi sang G5.
 
 ## Lịch nén
 | Giai đoạn | Thời gian | Kết quả đầu ra |
