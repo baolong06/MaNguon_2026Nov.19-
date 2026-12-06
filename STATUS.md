@@ -1,6 +1,6 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+Cập nhật lần cuối 06/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
 **G1 xong** (trừ 2 việc San cần gửi nhóm). **Đang làm G2 sớm:** adapter RecBole và chạy thử.
 
@@ -43,7 +43,9 @@ Cập nhật lần cuối 05/12/2026 (chiều). Hạn cứng: khóa kết quả 
   - Lưới 8 cấu hình × 50 epoch, chạy trên strip với seed 1; chỉ chấm valid, không chấm test.
   - Chọn theo HR@20; nếu hòa thì xét MRR@20, rồi epoch nhỏ hơn.
   - Chạy tiếp được khi bị ngắt. Đầu ra: `runs/<ds>/tune/<model>_{curves.csv,selected.json}`.
-- [ ] Chạy tinh chỉnh trong tmux (skill gpu-run), theo thứ tự Diginetica SR-GNN (khoảng 13 giờ), Diginetica BERT4Rec (khoảng 7 giờ), rồi Yoochoose. Báo `vantien` trước khi chạy.
+- [x] Chạy tinh chỉnh trong tmux (skill gpu-run), theo thứ tự Diginetica SR-GNN (khoảng 13 giờ), Diginetica BERT4Rec (khoảng 7 giờ), rồi Yoochoose. Báo `vantien` trước khi chạy.
+  - **06/12 05:14: cả 4 job xong** (`complete: true`, 8×50 epoch). Kết quả ở RESULTS §4; GPU đã rảnh.
+  - **Cần San quyết định trước khi đóng băng E* (G3):** BERT4Rec vẫn đang tăng khi chạm epoch 50. Ở Yoochoose, E* = 48, và 6/8 cấu hình đạt đỉnh ở epoch ≥ 47. Hai lựa chọn: giữ trần 50 theo D19, hoặc nâng trần (nếu nâng, ghi vào Nhật ký DECISIONS).
   - 05/12 09:08: bắt đầu Diginetica SR-GNN, tmux `p0b_dg_srgnn_tune`, log `runs/logs/diginetica_SRGNN_tune.log`. Epoch 1 trùng đến từng chữ số với lần chạy thử (tái lập được). Mỗi epoch khoảng 115 s; GPU chỉ chạy khoảng 8% vì nút thắt ở CPU (dựng đồ thị SR-GNN).
   - 05/12 09:15: chạy song song Diginetica BERT4Rec, tmux `p0b_dg_bert4rec_tune`. Epoch 1 trùng với lần chạy thử.
   - 05/12 10:15: nối sẵn Yoochoose (tmux `p0b_yc_{srgnn,bert4rec}_tune`, script `runs/logs/chain_yc.sh`). Mỗi mô hình tự bắt đầu trên Yoochoose khi job Diginetica của nó xong và `complete` = true.

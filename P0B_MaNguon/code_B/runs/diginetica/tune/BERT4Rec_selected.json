@@ -1,0 +1,72 @@
+{
+ "model": "BERT4Rec",
+ "dataset": "diginetica",
+ "complete": true,
+ "rule": "max valid HR@20; h\u00f2a: MRR@20, epoch nh\u1ecf, cfg_id nh\u1ecf",
+ "cond": "strip",
+ "seed": 1,
+ "max_epochs": 50,
+ "grid": [
+  {
+   "cfg_id": 0,
+   "lr": 0.001,
+   "hidden": 64,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 1,
+   "lr": 0.001,
+   "hidden": 64,
+   "reg": 0.5
+  },
+  {
+   "cfg_id": 2,
+   "lr": 0.001,
+   "hidden": 128,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 3,
+   "lr": 0.001,
+   "hidden": 128,
+   "reg": 0.5
+  },
+  {
+   "cfg_id": 4,
+   "lr": 0.0003,
+   "hidden": 64,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 5,
+   "lr": 0.0003,
+   "hidden": 64,
+   "reg": 0.5
+  },
+  {
+   "cfg_id": 6,
+   "lr": 0.0003,
+   "hidden": 128,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 7,
+   "lr": 0.0003,
+   "hidden": 128,
+   "reg": 0.5
+  }
+ ],
+ "selected": {
+  "cfg_id": 6,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.2,
+  "E_star": 22
+ },
+ "valid": {
+  "HR@20": 0.4800034882706898,
+  "MRR@20": 0.17053684716446027
+ },
+ "run": "run_b10d69c4e3fd4cb5_a35f53223c292793.json",
+ "sec_train_total": 28985.9
+}

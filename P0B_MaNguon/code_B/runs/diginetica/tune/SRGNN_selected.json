@@ -1,0 +1,72 @@
+{
+ "model": "SRGNN",
+ "dataset": "diginetica",
+ "complete": true,
+ "rule": "max valid HR@20; h\u00f2a: MRR@20, epoch nh\u1ecf, cfg_id nh\u1ecf",
+ "cond": "strip",
+ "seed": 1,
+ "max_epochs": 50,
+ "grid": [
+  {
+   "cfg_id": 0,
+   "lr": 0.001,
+   "hidden": 64,
+   "reg": 1e-05
+  },
+  {
+   "cfg_id": 1,
+   "lr": 0.001,
+   "hidden": 64,
+   "reg": 0.0001
+  },
+  {
+   "cfg_id": 2,
+   "lr": 0.001,
+   "hidden": 128,
+   "reg": 1e-05
+  },
+  {
+   "cfg_id": 3,
+   "lr": 0.001,
+   "hidden": 128,
+   "reg": 0.0001
+  },
+  {
+   "cfg_id": 4,
+   "lr": 0.0003,
+   "hidden": 64,
+   "reg": 1e-05
+  },
+  {
+   "cfg_id": 5,
+   "lr": 0.0003,
+   "hidden": 64,
+   "reg": 0.0001
+  },
+  {
+   "cfg_id": 6,
+   "lr": 0.0003,
+   "hidden": 128,
+   "reg": 1e-05
+  },
+  {
+   "cfg_id": 7,
+   "lr": 0.0003,
+   "hidden": 128,
+   "reg": 0.0001
+  }
+ ],
+ "selected": {
+  "cfg_id": 7,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.0001,
+  "E_star": 11
+ },
+ "valid": {
+  "HR@20": 0.5193686230051452,
+  "MRR@20": 0.1874213104570813
+ },
+ "run": "run_9478c89078f4478b_3bb13db0bd894ba7.json",
+ "sec_train_total": 48284.6
+}

@@ -48,9 +48,21 @@ Tính trên các tình huống test có đích cũ.
 Tập valid cho tỉ lệ gần như trùng (Diginetica 55,92 / 25,94 / 12,21 / 5,93; Yoochoose 59,04 / 25,98 / 10,56 / 4,43). Tỉ lệ K3 của Yoochoose **thấp hơn** Diginetica, ngược với dự đoán trong file 04: sau khi lọc, độ dài phiên của hai tập tương đương nhau.
 
 ## 4. Tinh chỉnh (D19)
-| Mô hình × tập | Cấu hình chọn | E* | HR@20 valid | Nguồn |
-|---|---|---|---|---|
-| — | — | — | — | — |
+Q-strip, seed 1, 8 cấu hình × 50 epoch, chấm valid mỗi epoch; cả 4 cặp `complete: true`.
+
+| Mô hình × tập | Cấu hình chọn | E* | HR@20 valid | MRR@20 valid | Nguồn |
+|---|---|---|---|---|---|
+| SR-GNN × Diginetica | cfg7: lr 3e-4, h128, l2 1e-4 | 11 | 0,5194 | 0,1874 | `runs/diginetica/tune/SRGNN_selected.json` |
+| BERT4Rec × Diginetica | cfg6: lr 3e-4, h128, dropout 0,2 | 22 | 0,4800 | 0,1705 | `runs/diginetica/tune/BERT4Rec_selected.json` |
+| SR-GNN × Yoochoose 1/64 | cfg2: lr 1e-3, h128, l2 1e-5 | 9 | 0,7349 | 0,3283 | `runs/yoochoose64/tune/SRGNN_selected.json` |
+| BERT4Rec × Yoochoose 1/64 | cfg6: lr 3e-4, h128, dropout 0,2 | 48 | 0,7249 | 0,3194 | `runs/yoochoose64/tune/BERT4Rec_selected.json` |
+
+Nhận xét từ `*_curves.csv`:
+- SR-GNN: đạt đỉnh sớm (epoch 4–18 ở Diginetica) rồi tụt mạnh; ở epoch 50, HR@20 chỉ còn 0,31–0,41. Tám cấu hình chênh nhau rất ít (Diginetica 0,4954–0,5194; Yoochoose 0,7255–0,7349).
+- BERT4Rec: nhiều cấu hình vẫn đang tăng khi chạm epoch 50. Đỉnh rơi vào epoch ≥ 47 ở 4/8 cấu hình của Diginetica và 6/8 cấu hình của Yoochoose. Tuy vậy, các cấu hình còn tăng mạnh nhất lại là cấu hình yếu: dropout 0,5 (cfg5) tăng +0,030 ở Diginetica và +0,023 ở Yoochoose trong 10 epoch cuối, nhưng vẫn thấp hơn cấu hình được chọn 0,07–0,08.
+  - Cấu hình được chọn ở Diginetica (cfg6) đạt đỉnh ở epoch 22 rồi giảm.
+  - Cấu hình được chọn ở Yoochoose (cfg6) gần như đã bão hòa: 0,7202 ở epoch 30, cao nhất 0,7249 ở epoch 48.
+  - Các cấu hình còn tăng có thể vượt cấu hình được chọn nếu chạy thêm: Diginetica cfg4 (0,4725, tăng +0,006 mỗi 10 epoch, kém cấu hình chọn 0,0075) và Yoochoose cfg7 (0,7082, +0,011, kém 0,017). Mức lợi ước tính khoảng 0,01 HR@20 hoặc thấp hơn.
 
 ## 5. Nhật ký lần chạy
 | Ngày | Tệp `runs/` | Mô hình | Tập | Điều kiện | Seed | HR@20 test | Thời gian GPU | Ghi chú |
@@ -58,3 +70,7 @@ Tập valid cho tỉ lệ gần như trùng (Diginetica 55,92 / 25,94 / 12,21 / 
 | 19/11/2026 | run_e32f84531567413b_64e9546eda26b099.json | M-last, M-all | toy20 | strip/keep/ref | — | — | — | Kiểm dây chuyền; trên Windows |
 | 05/12/2026 | diginetica/run_e52009bec2b4d778_9fc17903ac7e3831.json | SR-GNN | Diginetica | strip | 1 | 0,1407 | 106 s/epoch + 24 s chấm | Chạy thử 1 epoch, lr 1e-3, h64, l2 1e-5. RecBole cho cùng HR@20, MRR@20 (sai khác < 1e-4 do làm tròn 4 chữ số) |
 | 05/12/2026 | diginetica/run_5e4263761c1c1d65_b4dde3e686bea676.json | BERT4Rec (P0B) | Diginetica | strip | 1 | 0,0222 | 56 s/epoch + 3 s chấm | Chạy thử 1 epoch, lr 1e-3, h64, dropout 0,2. Đối chiếu RecBole như trên |
+| 05/12/2026 | diginetica/tune/SRGNN_curves.csv | SR-GNN | Diginetica | strip | 1 | — (chỉ valid) | 48.285 s huấn luyện | Tinh chỉnh D19, 8×50 epoch; xong 05/12 23:59 |
+| 05/12/2026 | diginetica/tune/BERT4Rec_curves.csv | BERT4Rec (P0B) | Diginetica | strip | 1 | — (chỉ valid) | 28.986 s huấn luyện | Tinh chỉnh D19; xong 05/12 17:34 |
+| 05/12/2026 | yoochoose64/tune/BERT4Rec_curves.csv | BERT4Rec (P0B) | Yoochoose 1/64 | strip | 1 | — (chỉ valid) | 6.591 s huấn luyện | Tinh chỉnh D19; xong 05/12 19:30 |
+| 06/12/2026 | yoochoose64/tune/SRGNN_curves.csv | SR-GNN | Yoochoose 1/64 | strip | 1 | — (chỉ valid) | 16.459 s huấn luyện | Tinh chỉnh D19; xong 06/12 05:14 |
