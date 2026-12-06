@@ -9,7 +9,7 @@ python -m p0b.prepare configs/toy20.json          # tạo data/toy20/unified (ρ
 python -m p0b.run_toy configs/toy20.json          # chạy trọn dây chuyền với M-last, M-all; ghi runs/*.csv, runs/run_*.json
 python -m recbole_adapter.make_atomic data/toy20 runs/atomic   # tệp nguyên tử RecBole cho strip / keep / ref
 python -m p0b.integrity configs/toy20.json        # 8 kiểm tra toàn vẹn (dừng nếu có mục KHÔNG ĐẠT)
-python -m pytest -q tests/test_toy20_b.py         # 16 kiểm thử: tay ↔ máy, quy tắc tầng, thống kê, toàn vẹn, ràng buộc từ vựng
+python -m pytest -q tests/test_toy20_b.py         # 26 kiểm thử: tay ↔ máy, quy tắc tầng, thống kê, toàn vẹn, ràng buộc từ vựng, adapter RecBole
 ```
 
 | Mô-đun | Giai đoạn (file 05) | Việc |
@@ -24,6 +24,9 @@ python -m pytest -q tests/test_toy20_b.py         # 16 kiểm thử: tay ↔ má
 | p0b/run_toy.py | GĐ6 | Chạy trọn, xuất bảng và nhật ký (p0base.runlog) |
 | recbole_adapter/make_atomic.py | file 07, D32 | Tệp .inter cho ba điều kiện, giữ 50 sản phẩm cuối; báo cáo từ vựng |
 | recbole_adapter/models.py | D31 | BERT4RecP0B: sửa lỗi bỏ sản phẩm đầu khi chấm của RecBole 1.2.1 |
+| recbole_adapter/train_eval.py | G2, D15, D20 | Huấn luyện RecBole số epoch cố định; (b, τ) trên I \ I_cold; đối chiếu bộ đánh giá RecBole ở strip |
+| p0b/tune.py | G3, D19 | Lưới 8 cấu hình × 50 epoch trên valid strip; chọn và đóng băng cấu hình, E* |
+| p0b/main.py | G4, D20 | Chạy chính seed × strip/keep/ref với cấu hình đóng băng; kiểm độ lệch chuẩn qua seed |
 
 Ghi chú: trên toy20 mỗi tầng chỉ có MỘT tình huống, nên khoảng tin cậy và p chỉ minh họa cơ chế, không mang ý nghĩa thống kê.
 Cấu hình RecBole bắt buộc: `benchmark_filename: [train, valid, test]`, `alias_of_item_id: [item_id_list]`, `MAX_ITEM_LIST_LENGTH: 50`; BERT4Rec dùng `BERT4RecP0B`. (b, τ) tự tính từ `full_sort_predict` trên I \ I_cold.

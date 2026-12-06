@@ -323,3 +323,24 @@ def test_tune_toy20(pair, tmp_path):
     n_runs = len(list(tmp_path.glob("run_*.json")))
     tune.tune(str(cfg), "SRGNN", max_epochs=2, cpu=True, ks=(3,))                 # chạy tiếp: không huấn luyện lại
     assert len(list(tmp_path.glob("run_*.json"))) == n_runs
+
+
+def test_main_toy20(pair, tmp_path):
+    """G4 (D20): chạy chính với cấu hình và E* đóng băng, đủ seed × điều kiện, chấm valid và test; chạy tiếp được.
+    strip seed 1 tái lập đúng HR valid của lần tinh chỉnh tại E*."""
+    from p0b import tune, main
+    name = os.path.basename(pair["root"])
+    make_atomic.build(os.path.join(pair["root"], "unified"), os.path.join(pair["root"], "unified_rho0"), str(tmp_path / "atomic"), name)
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(json.dumps(dict(data_root=pair["root"], out_dir=str(tmp_path))))
+    sel = tune.tune(str(cfg), "SRGNN", max_epochs=2, cpu=True, ks=(3,))
+    chk = main.main(str(cfg), "SRGNN", seeds=(1, 2), cpu=True, ks=(3,))
+    runs = pd.read_csv(tmp_path / "main" / "SRGNN_runs.csv")
+    assert len(runs) == 6 and set(runs["cond"]) == {"strip", "keep", "ref"} and (runs["epochs"] == sel["selected"]["E_star"]).all()
+    assert all((tmp_path / b).exists() for b in runs["bt_test"])
+    s1 = runs[(runs["cond"] == "strip") & (runs["seed"] == 1)].iloc[0]
+    assert s1["valid_HR@3"] == pytest.approx(sel["valid"]["HR@3"], abs=1e-12)
+    assert set(chk["cells"]) == {"strip", "keep", "ref"} and chk["cells"]["strip"]["seeds"] == [1, 2]
+    n_runs = len(list(tmp_path.glob("run_*.json")))
+    main.main(str(cfg), "SRGNN", seeds=(1, 2), cpu=True, ks=(3,))
+    assert len(list(tmp_path.glob("run_*.json"))) == n_runs
