@@ -1,0 +1,46 @@
+{
+ "model": "SRGNN",
+ "frozen": {
+  "cfg_id": 2,
+  "lr": 0.001,
+  "hidden": 128,
+  "reg": 1e-05,
+  "E_star": 9
+ },
+ "rule": "sd mẫu (n−1) của test HR@20 qua seed > 2% trung bình → 5 seed",
+ "cells": {
+  "keep": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.6747889316182646,
+   "sd": 0.0017988897853560366,
+   "sd_rel": 0.0026658555009815843,
+   "needs_5_seeds": false
+  },
+  "ref": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7431485656190602,
+   "sd": 0.00238172722955369,
+   "sd_rel": 0.0032049139832082637,
+   "needs_5_seeds": false
+  },
+  "strip": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7322548543127589,
+   "sd": 0.0029477776040280784,
+   "sd_rel": 0.004025617019356802,
+   "needs_5_seeds": false
+  }
+ }
+}

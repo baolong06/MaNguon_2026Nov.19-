@@ -1,0 +1,121 @@
+{
+ "time_utc": "2026-12-06T06:59:34Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "model": "SRGNN",
+  "cond": "strip",
+  "seed": 1,
+  "epochs": 9,
+  "lr": 0.001,
+  "hidden": 128,
+  "reg": 1e-05,
+  "dataset": "yoochoose64",
+  "max_len": 50,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "recbole": "1.2.1",
+  "torch": "2.5.1+cu124",
+  "p0base": "1.2.1",
+  "device": "cuda",
+  "folds": [
+   "valid",
+   "test"
+  ],
+  "bert4rec_class": null
+ },
+ "config_hash": "84f69ce7e66cbb9e",
+ "data": {
+  "hash_manifest": "4bfa2f73570e6d5a",
+  "hash_cold": "7da2e5455b0dcbbf",
+  "seed_cold": 4
+ },
+ "result_hash": "4fc93b5e5b575346",
+ "summary": {
+  "valid": {
+   "HR@10": 0.6307488310419429,
+   "MRR@10": 0.3209611266750634,
+   "HR@20": 0.7349082280689511,
+   "MRR@20": 0.3283457756392686
+  },
+  "test": {
+   "HR@10": 0.6366034853849892,
+   "MRR@10": 0.3335242657779629,
+   "HR@20": 0.7350204818440602,
+   "MRR@20": 0.3404751445630281
+  }
+ },
+ "recbole_eval_strip": {
+  "valid": {
+   "hit@10": 0.6307,
+   "hit@20": 0.7349,
+   "mrr@10": 0.321,
+   "mrr@20": 0.3283
+  },
+  "test": {
+   "hit@10": 0.6366,
+   "hit@20": 0.735,
+   "mrr@10": 0.3335,
+   "mrr@20": 0.3405
+  }
+ },
+ "n_rows": {
+  "valid": 28658,
+  "test": 28806
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "loss": 708.7458715438843,
+   "sec": 59.5
+  },
+  {
+   "epoch": 2,
+   "loss": 610.6989960670471,
+   "sec": 58.5
+  },
+  {
+   "epoch": 3,
+   "loss": 492.4175486564636,
+   "sec": 58.5
+  },
+  {
+   "epoch": 4,
+   "loss": 414.2333068847656,
+   "sec": 58.3
+  },
+  {
+   "epoch": 5,
+   "loss": 381.9822030067444,
+   "sec": 58.7
+  },
+  {
+   "epoch": 6,
+   "loss": 366.4813084602356,
+   "sec": 58.4
+  },
+  {
+   "epoch": 7,
+   "loss": 356.55291080474854,
+   "sec": 58.7
+  },
+  {
+   "epoch": 8,
+   "loss": 349.0208537578583,
+   "sec": 53.4
+  },
+  {
+   "epoch": 9,
+   "loss": 342.6067612171173,
+   "sec": 58.6
+  }
+ ],
+ "sec_train": 522.6,
+ "sec_eval": 12.9,
+ "bt_files": [
+  "bt/SRGNN_strip_s1_e9_lr0.001_h128_r1e-05.valid.csv",
+  "bt/SRGNN_strip_s1_e9_lr0.001_h128_r1e-05.test.csv"
+ ]
+}

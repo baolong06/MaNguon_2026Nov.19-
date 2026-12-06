@@ -1,0 +1,131 @@
+{
+ "time_utc": "2026-12-06T04:19:01Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "model": "SRGNN",
+  "cond": "strip",
+  "seed": 2,
+  "epochs": 11,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.0001,
+  "dataset": "diginetica",
+  "max_len": 50,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "recbole": "1.2.1",
+  "torch": "2.5.1+cu124",
+  "p0base": "1.2.1",
+  "device": "cuda",
+  "folds": [
+   "valid",
+   "test"
+  ],
+  "bert4rec_class": null
+ },
+ "config_hash": "c45a13a7483d762e",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "abb2d2b59cf4da09",
+ "summary": {
+  "valid": {
+   "HR@10": 0.20277317519839538,
+   "MRR@10": 0.08588791715633959,
+   "HR@20": 0.28457312287433506,
+   "MRR@20": 0.09152349789378822
+  },
+  "test": {
+   "HR@10": 0.19895197412794216,
+   "MRR@10": 0.08511997066032657,
+   "HR@20": 0.2785915639105546,
+   "MRR@20": 0.09061453063829152
+  }
+ },
+ "recbole_eval_strip": {
+  "valid": {
+   "hit@10": 0.2028,
+   "hit@20": 0.2846,
+   "mrr@10": 0.0859,
+   "mrr@20": 0.0915
+  },
+  "test": {
+   "hit@10": 0.199,
+   "hit@20": 0.2786,
+   "mrr@10": 0.0851,
+   "mrr@20": 0.0906
+  }
+ },
+ "n_rows": {
+  "valid": 57335,
+  "test": 57823
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "loss": 2332.852547645569,
+   "sec": 137.2
+  },
+  {
+   "epoch": 2,
+   "loss": 2222.8372917175293,
+   "sec": 138.2
+  },
+  {
+   "epoch": 3,
+   "loss": 2125.7202253341675,
+   "sec": 137.7
+  },
+  {
+   "epoch": 4,
+   "loss": 2045.4475545883179,
+   "sec": 137.8
+  },
+  {
+   "epoch": 5,
+   "loss": 1966.3748455047607,
+   "sec": 137.9
+  },
+  {
+   "epoch": 6,
+   "loss": 1883.1075930595398,
+   "sec": 138.0
+  },
+  {
+   "epoch": 7,
+   "loss": 1801.3935389518738,
+   "sec": 137.1
+  },
+  {
+   "epoch": 8,
+   "loss": 1723.3989114761353,
+   "sec": 136.1
+  },
+  {
+   "epoch": 9,
+   "loss": 1643.969467639923,
+   "sec": 150.6
+  },
+  {
+   "epoch": 10,
+   "loss": 1563.0513138771057,
+   "sec": 149.2
+  },
+  {
+   "epoch": 11,
+   "loss": 1485.563723564148,
+   "sec": 150.0
+  }
+ ],
+ "sec_train": 1549.7,
+ "sec_eval": 25.2,
+ "bt_files": [
+  "bt/SRGNN_strip_s2_e11_lr0.0003_h128_r0.0001.valid.csv",
+  "bt/SRGNN_strip_s2_e11_lr0.0003_h128_r0.0001.test.csv"
+ ]
+}

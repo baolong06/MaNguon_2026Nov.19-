@@ -1,0 +1,118 @@
+{
+ "time_utc": "2026-12-06T06:14:33Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "model": "SRGNN",
+  "cond": "keep",
+  "seed": 3,
+  "epochs": 11,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.0001,
+  "dataset": "diginetica",
+  "max_len": 50,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "recbole": "1.2.1",
+  "torch": "2.5.1+cu124",
+  "p0base": "1.2.1",
+  "device": "cuda",
+  "folds": [
+   "valid",
+   "test"
+  ],
+  "bert4rec_class": null
+ },
+ "config_hash": "1fc3481aede8e573",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "7771fe6f359f34f2",
+ "summary": {
+  "valid": {
+   "HR@10": 0.3547217482609266,
+   "MRR@10": 0.16037848934472507,
+   "HR@20": 0.4681224570153563,
+   "MRR@20": 0.16824886859907628
+  },
+  "test": {
+   "HR@10": 0.3526215613866701,
+   "MRR@10": 0.159487949279477,
+   "HR@20": 0.46652893234208,
+   "MRR@20": 0.16735718164318136
+  }
+ },
+ "recbole_eval_strip": null,
+ "n_rows": {
+  "valid": 60952,
+  "test": 61471
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "loss": 2345.235221862793,
+   "sec": 136.1
+  },
+  {
+   "epoch": 2,
+   "loss": 2161.1439781188965,
+   "sec": 135.4
+  },
+  {
+   "epoch": 3,
+   "loss": 1814.4752311706543,
+   "sec": 136.6
+  },
+  {
+   "epoch": 4,
+   "loss": 1495.2520933151245,
+   "sec": 135.5
+  },
+  {
+   "epoch": 5,
+   "loss": 1261.6807146072388,
+   "sec": 148.2
+  },
+  {
+   "epoch": 6,
+   "loss": 1154.650915145874,
+   "sec": 149.4
+  },
+  {
+   "epoch": 7,
+   "loss": 1100.3648614883423,
+   "sec": 150.8
+  },
+  {
+   "epoch": 8,
+   "loss": 1064.2620458602905,
+   "sec": 149.7
+  },
+  {
+   "epoch": 9,
+   "loss": 1036.8461089134216,
+   "sec": 151.9
+  },
+  {
+   "epoch": 10,
+   "loss": 1013.4966592788696,
+   "sec": 151.0
+  },
+  {
+   "epoch": 11,
+   "loss": 992.3799312114716,
+   "sec": 149.4
+  }
+ ],
+ "sec_train": 1593.9,
+ "sec_eval": 27.0,
+ "bt_files": [
+  "bt/SRGNN_keep_s3_e11_lr0.0003_h128_r0.0001.valid.csv",
+  "bt/SRGNN_keep_s3_e11_lr0.0003_h128_r0.0001.test.csv"
+ ]
+}

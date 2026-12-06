@@ -1,0 +1,20 @@
+{
+ "raw": "/home/sannguyen/projects/P0_Input/data_raw/diginetica/raw/train-item-views.csv",
+ "cats": "/home/sannguyen/projects/P0_Input/data_raw/diginetica/raw/product-categories.csv",
+ "format": "diginetica",
+ "data_root": "data/diginetica",
+ "out_dir": "runs/diginetica_diag",
+ "min_count": 5,
+ "theta_warm": 10,
+ "theta_near": 2,
+ "rho": 0.2,
+ "seed": 4,
+ "K": [
+  10,
+  20
+ ],
+ "tie": "expected",
+ "B": 10000,
+ "boot_seed": 0,
+ "eps": 0.01
+}

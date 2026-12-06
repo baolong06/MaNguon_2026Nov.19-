@@ -1,0 +1,46 @@
+{
+ "model": "BERT4Rec",
+ "frozen": {
+  "cfg_id": 6,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.2,
+  "E_star": 48
+ },
+ "rule": "sd mẫu (n−1) của test HR@20 qua seed > 2% trung bình → 5 seed",
+ "cells": {
+  "keep": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.5845047075984617,
+   "sd": 0.005844932741388271,
+   "sd_rel": 0.00999980439063217,
+   "needs_5_seeds": false
+  },
+  "ref": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7250254166114131,
+   "sd": 0.0017227400752410182,
+   "sd_rel": 0.0023761099070052924,
+   "needs_5_seeds": false
+  },
+  "strip": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7144807794672406,
+   "sd": 0.0010757913436901315,
+   "sd_rel": 0.0015056966885691528,
+   "needs_5_seeds": false
+  }
+ }
+}

@@ -1,8 +1,8 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 06/12/2026 (09:30). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+Cập nhật lần cuối 06/12/2026 (21:40). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
-**G1–G3 xong** (trừ 2 việc San cần gửi nhóm). Đã ký đăng ký trước (`PREREG.md`). **Đang chạy G4.**
+**G1–G4 xong** (trừ 2 việc San cần gửi nhóm). Đã ký đăng ký trước (`PREREG.md`). **Tiếp theo: G5** (chờ San quyết 2 điểm dưới G4).
 
 ## Đã xong
 - code_B chạy được trên server: 26/26 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
@@ -51,10 +51,18 @@ Cập nhật lần cuối 06/12/2026 (09:30). Hạn cứng: khóa kết quả l�
   - 05/12 10:15: nối sẵn Yoochoose (tmux `p0b_yc_{srgnn,bert4rec}_tune`, script `runs/logs/chain_yc.sh`). Mỗi mô hình tự bắt đầu trên Yoochoose khi job Diginetica của nó xong và `complete` = true.
   - Khi xong: ghi `runs/<ds>/tune/<model>_selected.json` vào RESULTS §4.
 - [x] Đăng ký trước (D28): bản ngắn lưu nội bộ `PREREG.md`, ký 06/12, mốc là commit 0243b64.
-- [ ] G4: 36 lần chạy chính (`p0b/main.py`): 2 mô hình × 2 tập × seed {1, 2, 3} × strip/keep/ref, với E* đã đóng băng.
+- [x] G4: 36 lần chạy chính (`p0b/main.py`): 2 mô hình × 2 tập × seed {1, 2, 3} × strip/keep/ref, với E* đã đóng băng.
   - 06/12 09:23: chạy song song hai tmux `p0b_g4_srgnn` và `p0b_g4_bert4rec`, mỗi hàng đợi chạy Diginetica rồi Yoochoose. Log ở `runs/logs/<ds>_<model>_main.log`. Dự kiến xong khoảng 16–17 giờ cùng ngày.
   - Tái lập: SR-GNN khớp loss của lần tinh chỉnh đến từng chữ số. BERT4Rec khớp ở epoch 1 nhưng lệch từ epoch 2, vì `MaskItemSequence` của RecBole gọi `random.random()` cả trên loader chấm. Việc chấm valid sau mỗi epoch khi tinh chỉnh đã làm lệch chuỗi mask huấn luyện. Điểm chấm không bị ảnh hưởng, các điều kiện trong G4 vẫn chạy cùng một đường mã. **Cần San xác nhận** giữ nguyên cách chạy và ghi điều này vào Deviations (hệ quả: E* của BERT4Rec được chọn trên một quỹ đạo ngẫu nhiên khác).
   - Khi xong: xem `runs/<ds>/main/<model>_seedcheck.json` (D20: ô nào có độ lệch chuẩn > 2% thì chạy thêm seed 4, 5), ghi RESULTS §5, rồi sang G5.
+  - **06/12 18:49: đủ 36/36 lần chạy lõi** (RESULTS §5); kiểm tra sau chạy đạt hết. Yoochoose: mọi ô có sd ≤ 2%.
+  - Diginetica, theo D20: đang chạy thêm seed 4, 5 cho SR-GNN strip và BERT4Rec keep (tmux `p0b_g4_d20`, `runs/logs/chain_g4_d20.sh`).
+    - SR-GNN strip seed 2 chỉ đạt HR@20 test 0,2786 (seed 1, 3: 0,51–0,52). Loss giảm đều, không có NaN; mô hình thoát vùng phẳng chậm nên đến E* = 11 vẫn chưa hội tụ. Chạy lại (`runs/diginetica_diag/`) cho đúng 0,2786, nên đây là kết quả thật. **Cần San quyết định** có ghi điều này vào Deviations hoặc phần hạn chế hay không; D20 không cho loại seed.
+  - **06/12 20:29: seed 4, 5 xong** (RESULTS §5). SR-GNN strip: seed 4, 5 cho 0,5149 và 0,5147, nên seed 2 là ngoại lệ duy nhất (trung bình 5 seed 0,4678, sd 22,6%). BERT4Rec keep: 5 seed, sd 2,16%. D20 dừng ở 5 seed.
+- [ ] San quyết 2 điểm trước G5, cả hai đều thuộc mục Deviations hoặc phần hạn chế:
+  1. Quỹ đạo ngẫu nhiên của BERT4Rec khi tinh chỉnh khác khi chạy chính (ghi chú ở trên).
+  2. SR-GNN strip seed 2 trên Diginetica: giữ theo D20 (dùng cả 5 seed) và báo thêm phân tích độ nhạy khi bỏ seed 2?
+- [ ] G5: tính φ từ `bt/*.test.csv`, trung bình qua seed (D21), rồi Δ_k, H1/H2 với Holm, H4 TOST, phép thử giả; điền RESULTS §1.
 
 ## Lịch nén
 | Giai đoạn | Thời gian | Kết quả đầu ra |

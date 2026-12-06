@@ -1,0 +1,192 @@
+[cảnh báo] GPU đang có tiến trình khác:
+183537, 14150 MiB
+[chạy] SRGNN strip seed 1: E* 9, lr 0.001, hidden 128, reg 1e-05
+command line args [configs/yoochoose64.json --model SRGNN] will not be used in RecBole
+{"epoch": 1, "loss": 708.7458715438843, "sec": 59.5}
+{"epoch": 2, "loss": 610.6989960670471, "sec": 58.5}
+{"epoch": 3, "loss": 492.4175486564636, "sec": 58.5}
+{"epoch": 4, "loss": 414.2333068847656, "sec": 58.3}
+{"epoch": 5, "loss": 381.9822030067444, "sec": 58.7}
+{"epoch": 6, "loss": 366.4813084602356, "sec": 58.4}
+{"epoch": 7, "loss": 356.55291080474854, "sec": 58.7}
+{"epoch": 8, "loss": 349.0208537578583, "sec": 53.4}
+{"epoch": 9, "loss": 342.6067612171173, "sec": 58.6}
+[cảnh báo] GPU đang có tiến trình khác:
+183537, 14150 MiB
+[chạy] SRGNN keep seed 1: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 712.7246947288513, "sec": 58.0}
+{"epoch": 2, "loss": 620.3774156570435, "sec": 58.8}
+{"epoch": 3, "loss": 513.0625109672546, "sec": 59.1}
+{"epoch": 4, "loss": 431.19082164764404, "sec": 59.0}
+{"epoch": 5, "loss": 391.4629662036896, "sec": 58.7}
+{"epoch": 6, "loss": 372.50837445259094, "sec": 58.5}
+{"epoch": 7, "loss": 361.26784777641296, "sec": 58.6}
+{"epoch": 8, "loss": 353.1370975971222, "sec": 58.5}
+{"epoch": 9, "loss": 346.6351947784424, "sec": 58.6}
+[cảnh báo] GPU đang có tiến trình khác:
+183537, 14150 MiB
+[chạy] SRGNN ref seed 1: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 950.1943111419678, "sec": 78.6}
+{"epoch": 2, "loss": 790.9830636978149, "sec": 78.6}
+{"epoch": 3, "loss": 633.9091644287109, "sec": 78.5}
+{"epoch": 4, "loss": 555.2540469169617, "sec": 78.3}
+{"epoch": 5, "loss": 522.0952670574188, "sec": 79.0}
+{"epoch": 6, "loss": 504.10407876968384, "sec": 80.4}
+{"epoch": 7, "loss": 491.66873812675476, "sec": 78.7}
+{"epoch": 8, "loss": 481.8074908256531, "sec": 79.9}
+{"epoch": 9, "loss": 473.4005844593048, "sec": 79.3}
+[cảnh báo] GPU đang có tiến trình khác:
+183537, 14150 MiB
+[chạy] SRGNN strip seed 2: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 706.4535579681396, "sec": 58.7}
+{"epoch": 2, "loss": 593.7342119216919, "sec": 58.3}
+{"epoch": 3, "loss": 471.7047071456909, "sec": 58.0}
+{"epoch": 4, "loss": 406.8413724899292, "sec": 58.7}
+{"epoch": 5, "loss": 379.9500072002411, "sec": 58.8}
+{"epoch": 6, "loss": 365.8503723144531, "sec": 58.4}
+{"epoch": 7, "loss": 356.26563119888306, "sec": 59.5}
+{"epoch": 8, "loss": 348.7312078475952, "sec": 58.5}
+{"epoch": 9, "loss": 342.20653557777405, "sec": 58.3}
+[cảnh báo] GPU đang có tiến trình khác:
+183537, 14150 MiB
+[chạy] SRGNN keep seed 2: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 713.0915842056274, "sec": 58.5}
+{"epoch": 2, "loss": 619.6743292808533, "sec": 58.1}
+{"epoch": 3, "loss": 501.46191024780273, "sec": 58.0}
+{"epoch": 4, "loss": 419.2381887435913, "sec": 58.9}
+{"epoch": 5, "loss": 385.31019020080566, "sec": 58.4}
+{"epoch": 6, "loss": 369.0356538295746, "sec": 58.5}
+{"epoch": 7, "loss": 358.7635462284088, "sec": 58.5}
+{"epoch": 8, "loss": 351.06449699401855, "sec": 58.1}
+{"epoch": 9, "loss": 344.59384965896606, "sec": 58.5}
+[cảnh báo] GPU đang có tiến trình khác:
+183537, 14150 MiB
+[chạy] SRGNN ref seed 2: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 950.2337899208069, "sec": 78.8}
+{"epoch": 2, "loss": 787.3810739517212, "sec": 72.9}
+{"epoch": 3, "loss": 622.7261075973511, "sec": 73.8}
+{"epoch": 4, "loss": 546.8190279006958, "sec": 73.8}
+{"epoch": 5, "loss": 516.3415958881378, "sec": 72.5}
+{"epoch": 6, "loss": 499.34267950057983, "sec": 72.5}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/p0b/main.py", line 74, in <module>
+    print(json.dumps(main(a.config, a.model, a.seeds, a.conds), indent=1, ensure_ascii=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/p0b/main.py", line 52, in main
+    path, rec = train_eval.run(cfg_path, model, cond, seed, c["E_star"], c["lr"], c["hidden"], c["reg"],
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/recbole_adapter/train_eval.py", line 118, in run
+    loss = trainer._train_epoch(train, ep, show_progress=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/.venv/lib/python3.11/site-packages/recbole/trainer/trainer.py", line 245, in _train_epoch
+    losses = loss_func(interaction)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/.venv/lib/python3.11/site-packages/recbole/model/sequential_recommender/srgnn.py", line 222, in calculate_loss
+    seq_output = self.forward(item_seq, item_seq_len)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/.venv/lib/python3.11/site-packages/recbole/model/sequential_recommender/srgnn.py", line 202, in forward
+    alias_inputs, A, items, mask = self._get_slice(item_seq)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sannguyen/projects/P0_Input/P0B_MaNguon/code_B/.venv/lib/python3.11/site-packages/recbole/model/sequential_recommender/srgnn.py", line 193, in _get_slice
+    alias_inputs = torch.LongTensor(alias_inputs).to(self.device)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: unspecified launch failure
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+=== 2026-12-06 15:35:12 chạy tiếp (tuần tự) ===
+[bỏ qua] SRGNN strip seed 1
+[bỏ qua] SRGNN keep seed 1
+[bỏ qua] SRGNN ref seed 1
+[bỏ qua] SRGNN strip seed 2
+[bỏ qua] SRGNN keep seed 2
+[chạy] SRGNN ref seed 2: E* 9, lr 0.001, hidden 128, reg 1e-05
+command line args [configs/yoochoose64.json --model SRGNN] will not be used in RecBole
+{"epoch": 1, "loss": 950.2337918281555, "sec": 57.6}
+{"epoch": 2, "loss": 787.3810729980469, "sec": 56.8}
+{"epoch": 3, "loss": 622.726104259491, "sec": 56.8}
+{"epoch": 4, "loss": 546.8190245628357, "sec": 56.8}
+{"epoch": 5, "loss": 516.3415927886963, "sec": 56.5}
+{"epoch": 6, "loss": 499.34268164634705, "sec": 56.7}
+{"epoch": 7, "loss": 487.54931831359863, "sec": 56.7}
+{"epoch": 8, "loss": 477.9275939464569, "sec": 56.7}
+{"epoch": 9, "loss": 469.70072770118713, "sec": 56.8}
+[chạy] SRGNN strip seed 3: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 708.6333389282227, "sec": 42.2}
+{"epoch": 2, "loss": 624.4440598487854, "sec": 42.1}
+{"epoch": 3, "loss": 513.5353827476501, "sec": 42.1}
+{"epoch": 4, "loss": 428.5128536224365, "sec": 42.1}
+{"epoch": 5, "loss": 389.67938804626465, "sec": 42.1}
+{"epoch": 6, "loss": 370.96013355255127, "sec": 42.0}
+{"epoch": 7, "loss": 359.81460642814636, "sec": 42.2}
+{"epoch": 8, "loss": 351.83155727386475, "sec": 42.2}
+{"epoch": 9, "loss": 345.4150199890137, "sec": 42.1}
+[chạy] SRGNN keep seed 3: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 713.992609500885, "sec": 42.2}
+{"epoch": 2, "loss": 639.6821904182434, "sec": 42.2}
+{"epoch": 3, "loss": 531.9127097129822, "sec": 42.0}
+{"epoch": 4, "loss": 435.6912064552307, "sec": 42.2}
+{"epoch": 5, "loss": 390.904972076416, "sec": 42.2}
+{"epoch": 6, "loss": 371.59223198890686, "sec": 42.2}
+{"epoch": 7, "loss": 360.3028213977814, "sec": 42.1}
+{"epoch": 8, "loss": 352.52237200737, "sec": 42.2}
+{"epoch": 9, "loss": 346.1292464733124, "sec": 42.2}
+[chạy] SRGNN ref seed 3: E* 9, lr 0.001, hidden 128, reg 1e-05
+{"epoch": 1, "loss": 955.265908241272, "sec": 56.6}
+{"epoch": 2, "loss": 834.387547492981, "sec": 56.6}
+{"epoch": 3, "loss": 653.684522151947, "sec": 56.6}
+{"epoch": 4, "loss": 556.345901966095, "sec": 56.6}
+{"epoch": 5, "loss": 519.7696828842163, "sec": 56.6}
+{"epoch": 6, "loss": 501.36732172966003, "sec": 56.6}
+{"epoch": 7, "loss": 489.1930751800537, "sec": 56.6}
+{"epoch": 8, "loss": 479.7437069416046, "sec": 56.7}
+{"epoch": 9, "loss": 471.4065501689911, "sec": 56.6}
+{
+ "model": "SRGNN",
+ "frozen": {
+  "cfg_id": 2,
+  "lr": 0.001,
+  "hidden": 128,
+  "reg": 1e-05,
+  "E_star": 9
+ },
+ "rule": "sd mẫu (n−1) của test HR@20 qua seed > 2% trung bình → 5 seed",
+ "cells": {
+  "keep": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.6747889316182646,
+   "sd": 0.0017988897853560366,
+   "sd_rel": 0.0026658555009815843,
+   "needs_5_seeds": false
+  },
+  "ref": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7431485656190602,
+   "sd": 0.00238172722955369,
+   "sd_rel": 0.0032049139832082637,
+   "needs_5_seeds": false
+  },
+  "strip": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7322548543127589,
+   "sd": 0.0029477776040280784,
+   "sd_rel": 0.004025617019356802,
+   "needs_5_seeds": false
+  }
+ }
+}
