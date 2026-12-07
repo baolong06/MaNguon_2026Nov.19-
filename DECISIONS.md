@@ -81,3 +81,4 @@ Quy tắc khi muốn đổi:
   - (3) **Runlog:** không nâng p0base. G5 ghi `runs/g5/inputs_sha256.txt` (tầng, `.inter`, bt test) và khóa băm tổng trong `run_*.json`.
   - (4) **Danh sách Deviations** của bài nằm ở RESULTS §6.
   - (5) **SASRec** (D17, khám phá): tinh chỉnh theo D19, rồi chạy 3 seed × 3 điều kiện theo D20; không vào họ khẳng định.
+- 07/12/2026: San trực tiếp đọc và xác nhận các quyết định (1)–(5) của Nhật ký 07/12. San xác nhận đã báo NCS Tiến về tín hiệu dừng của phép thử giả (3 cặp; hiệu warm − long-tail ở K0: 0,019 / 0,037 / 0,041). **Khóa kết quả lõi** (RESULTS §1, §6; `runs/g5/`) tại git tag `p0b-ketqua-loi`. Sau mốc này, mọi thay đổi kết quả lõi phải ghi vào RESULTS §6.

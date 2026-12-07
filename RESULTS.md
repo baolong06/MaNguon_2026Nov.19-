@@ -3,6 +3,8 @@
 Mọi số trong tệp này đều chép từ một tệp trong `P0B_MaNguon/code_B/runs/`, kèm đường dẫn. Ô chưa có số thì để `—`. Mục 1 chỉ điền sau khi đã ký đăng ký trước (D28).
 
 ## 1. Kết quả chính
+**Đã khóa ngày 07/12/2026** (git tag `p0b-ketqua-loi`). Mọi thay đổi sau mốc này ghi vào §6.
+
 HR@20 dưới Q-strip, giá trị kèm [CI 95%], p sau Holm.
 
 | Mô hình × tập | Δ_K1 | Δ_K2 | Δ_K2 − Δ_K1 (H2) | Kết luận H1/H2 | Nguồn |

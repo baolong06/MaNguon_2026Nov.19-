@@ -2,7 +2,7 @@
 
 Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
-**G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). Kết quả chính ở RESULTS §1, Deviations ở RESULTS §6. **Đang chạy:** tinh chỉnh SASRec (khám phá).
+**G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). **Kết quả lõi đã khóa** (tag `p0b-ketqua-loi`): RESULTS §1, Deviations ở RESULTS §6. **Đang chạy:** tinh chỉnh SASRec (khám phá).
 
 ## Đã xong
 - code_B chạy được trên server: 26/26 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
@@ -68,7 +68,7 @@ Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trư�
 - [x] 07/12: đã chốt mọi điểm còn treo (Nhật ký DECISIONS 07/12; NCS giao San, San ủy quyền).
   - Tín hiệu dừng: hạ mức diễn giải và báo Δ*_k kèm CI (`did.delta_standardized_ci`, 28/28 kiểm thử). Cả 5 phép được ủng hộ đều vững.
   - D22 đã làm rõ; sha256 đầu vào ghi trong G5; Deviations ở RESULTS §6.
-- [ ] Kiểm toán lại phần đã sửa, rồi khóa kết quả lõi (git tag).
+- [x] Kiểm toán lần 2: số liệu đạt (tính lại độc lập Δ*_k, Holm, sha256). Đã sửa câu chữ. San xác nhận Nhật ký 07/12 và đã báo NCS. **07/12: khóa kết quả lõi**, git tag `p0b-ketqua-loi`.
 - [ ] SASRec (D17, khám phá):
   - 07/12: bắt đầu tinh chỉnh D19, tmux `p0b_di_sasrec_tune` và `p0b_yo_sasrec_tune`. Ước tính Diginetica khoảng 5–6 giờ, Yoochoose khoảng 2 giờ.
   - Tiếp theo: `p0b.main --model SASRec` (3 seed × 3 điều kiện), rồi phân tích SASRec ra thư mục riêng `runs/g5_sasrec/` (không đè `runs/g5/` đã khóa; `confirmatory()` chỉ cho SR-GNN, BERT4Rec), báo `B_valid` của Δ*_k.
