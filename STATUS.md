@@ -71,7 +71,7 @@ Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trư�
 - [ ] Kiểm toán lại phần đã sửa, rồi khóa kết quả lõi (git tag).
 - [ ] SASRec (D17, khám phá):
   - 07/12: bắt đầu tinh chỉnh D19, tmux `p0b_di_sasrec_tune` và `p0b_yo_sasrec_tune`. Ước tính Diginetica khoảng 5–6 giờ, Yoochoose khoảng 2 giờ.
-  - Tiếp theo: `p0b.main --model SASRec` (3 seed × 3 điều kiện), rồi thêm SASRec vào G5 dưới nhãn khám phá.
+  - Tiếp theo: `p0b.main --model SASRec` (3 seed × 3 điều kiện), rồi phân tích SASRec ra thư mục riêng `runs/g5_sasrec/` (không đè `runs/g5/` đã khóa; `confirmatory()` chỉ cho SR-GNN, BERT4Rec), báo `B_valid` của Δ*_k.
 - [ ] Bảng khám phá còn thiếu: B5 (lặp B2, B3 với 5 seed và SASRec), A3 (CI theo tình huống so với theo phiên), A5 (Δ_k theo nhóm độ dài phiên).
 - [ ] Viết bài: Setup (D04, D31, D32, cách tính p), Results (§1), Deviations và hạn chế (§6).
 

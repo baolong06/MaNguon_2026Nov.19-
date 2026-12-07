@@ -167,7 +167,8 @@ def run(cfg_paths, B=None, od=None):
         inputs += [os.path.join(o, "instances_strata_test.csv")] + sorted(glob.glob(os.path.join(o, "atomic", "*", "*.inter")))
         inputs += sorted(glob.glob(os.path.join(o, "atomic", "*", "rows_test.txt")))
         for model in MODELS:
-            inputs += [os.path.join(o, f) for f in pd.read_csv(os.path.join(o, "main", f"{model}_runs.csv"))["bt_test"]]
+            rp = os.path.join(o, "main", f"{model}_runs.csv")         # bảng chọn seed và tệp bt
+            inputs += [rp] + [os.path.join(o, f) for f in pd.read_csv(rp)["bt_test"]]
     lines = [f"{hashlib.sha256(open(f, 'rb').read()).hexdigest()}  {f}" for f in inputs]
     open(os.path.join(od, "inputs_sha256.txt"), "w").write("\n".join(lines) + "\n")
     run_cfg = dict(step="G5", inputs_sha256=hashlib.sha256("\n".join(lines).encode()).hexdigest(), n_inputs=len(lines), B=B, boot_seed=seed, eps=eps, metric_primary=PRIMARY, seeds=seeds_used,

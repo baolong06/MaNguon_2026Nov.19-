@@ -1,19 +1,19 @@
-[xong] diginetica SRGNN HR@20 (103 s)
+[xong] diginetica SRGNN HR@20 (102 s)
 [xong] diginetica SRGNN MRR@20 (205 s)
-[xong] diginetica SRGNN HR@10 (240 s)
+[xong] diginetica SRGNN HR@10 (239 s)
 [xong] diginetica SRGNN MRR@10 (274 s)
-[xong] diginetica BERT4Rec HR@20 (411 s)
-[xong] diginetica BERT4Rec MRR@20 (517 s)
-[xong] diginetica BERT4Rec HR@10 (551 s)
-[xong] diginetica BERT4Rec MRR@10 (586 s)
-[xong] yoochoose64 SRGNN HR@20 (632 s)
-[xong] yoochoose64 SRGNN MRR@20 (679 s)
-[xong] yoochoose64 SRGNN HR@10 (695 s)
-[xong] yoochoose64 SRGNN MRR@10 (711 s)
-[xong] yoochoose64 BERT4Rec HR@20 (757 s)
-[xong] yoochoose64 BERT4Rec MRR@20 (804 s)
-[xong] yoochoose64 BERT4Rec HR@10 (820 s)
-[xong] yoochoose64 BERT4Rec MRR@10 (836 s)
+[xong] diginetica BERT4Rec HR@20 (410 s)
+[xong] diginetica BERT4Rec MRR@20 (513 s)
+[xong] diginetica BERT4Rec HR@10 (548 s)
+[xong] diginetica BERT4Rec MRR@10 (582 s)
+[xong] yoochoose64 SRGNN HR@20 (629 s)
+[xong] yoochoose64 SRGNN MRR@20 (676 s)
+[xong] yoochoose64 SRGNN HR@10 (691 s)
+[xong] yoochoose64 SRGNN MRR@10 (707 s)
+[xong] yoochoose64 BERT4Rec HR@20 (754 s)
+[xong] yoochoose64 BERT4Rec MRR@20 (800 s)
+[xong] yoochoose64 BERT4Rec HR@10 (816 s)
+[xong] yoochoose64 BERT4Rec MRR@10 (832 s)
 hyp     dataset    model          quantity  estimate      lo95      hi95        p   p_holm  supported
  H1  diginetica    SRGNN          Delta_K1 -0.003963 -0.008858  0.000921 0.107389 0.322168      False
  H1  diginetica    SRGNN          Delta_K2 -0.041171 -0.049308 -0.033106 0.000200 0.002000       True
@@ -34,5 +34,5 @@ yoochoose64    SRGNN  HR@20   0.269727  0.264789 0.264082      0.239385      0.3
 yoochoose64    SRGNN MRR@20   0.128350  0.132338 0.139605      0.106581      0.150457     0.111923     0.152777           True           True 0.025954  0.022897  0.029111 0.000100   0.023387   0.028617       False   11438 -0.157127   -0.167229   -0.146860         False
 yoochoose64 BERT4Rec  HR@20   0.371543  0.309288 0.341231      0.341323      0.401102     0.280969     0.337184           True           True 0.261992  0.252027  0.272131 0.000100   0.253560   0.270550       False   11438 -0.535579   -0.553179   -0.518136         False
 yoochoose64 BERT4Rec MRR@20   0.199709  0.178048 0.197933      0.182608      0.216510     0.162781     0.192883           True           True 0.107449  0.101674  0.113502 0.000100   0.102637   0.112499       False   11438 -0.214363   -0.227078   -0.201796         False
-runs/g5/run_31f0a73de6200917_3a3183e74f2b44aa.json
-runs/g5/run_2f6c3cca035e78a0_786fd9ce38582196.json
+runs/g5/run_5928f17d703353b1_3a3183e74f2b44aa.json
+runs/g5/run_474fd58d43af7c3a_786fd9ce38582196.json

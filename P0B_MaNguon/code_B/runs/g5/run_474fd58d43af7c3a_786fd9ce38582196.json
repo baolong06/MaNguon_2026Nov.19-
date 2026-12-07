@@ -1,13 +1,13 @@
 {
- "time_utc": "2026-12-07T02:28:15Z",
+ "time_utc": "2026-12-07T02:48:50Z",
  "python": "3.11.18",
  "numpy": "1.26.4",
  "pandas": "2.2.3",
  "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
  "config": {
   "step": "G5",
-  "inputs_sha256": "c2e48918cd57da5213e55f4f41788f41aacc946699a30b4537063a38c9f1f8a6",
-  "n_inputs": 66,
+  "inputs_sha256": "1b4915daf39f88f88d4785aee3308b769ab6c10f9e16a67e3be43ecab863e3e6",
+  "n_inputs": 70,
   "B": 10000,
   "boot_seed": 0,
   "eps": 0.01,
@@ -91,10 +91,10 @@
     2
    ]
   },
-  "sec": 856.5,
+  "sec": 852.9,
   "dataset": "yoochoose64"
  },
- "config_hash": "2f6c3cca035e78a0",
+ "config_hash": "474fd58d43af7c3a",
  "data": {
   "hash_manifest": "4bfa2f73570e6d5a",
   "hash_cold": "7da2e5455b0dcbbf",
