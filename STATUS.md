@@ -1,8 +1,8 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027. **Viết bài: khoảng 01–03/2027** (San, 07/12), không phải 08/2027 như tài liệu kế hoạch gốc.
 
-**G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). **Kết quả lõi đã khóa** (tag `p0b-ketqua-loi`): RESULTS §1, Deviations ở RESULTS §6. **Đang chạy:** tinh chỉnh SASRec (khám phá).
+**G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). **Kết quả lõi đã khóa** (tag `p0b-ketqua-loi`): RESULTS §1, Deviations ở RESULTS §6. **Đang chạy:** G4 của SASRec (khám phá).
 
 ## Bàn giao (07/12/2026)
 - **Đã xong:**
@@ -12,9 +12,9 @@ Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trư�
   - G5: `runs/g5/`.
   - Hai lần kiểm toán `p0b-auditor`; San xác nhận.
   - **Kết quả lõi đã khóa:** tag `p0b-ketqua-loi` (commit a4e08eb). Kết quả ở RESULTS §1, Deviations và hạn chế ở RESULTS §6.
-- **Đang chạy:** tinh chỉnh SASRec trong tmux `p0b_di_sasrec_tune` (Diginetica, khoảng 58 s/epoch; 08:57 đang ở cfg 2/8; dự kiến xong tối 07/12) và `p0b_yo_sasrec_tune` (Yoochoose, khoảng 24 s/epoch, cfg 4/8). Log ở `runs/logs/<ds>_SASRec_tune.log`. Bị ngắt thì chạy lại `python -m p0b.tune configs/<ds>.json --model SASRec`; lệnh sẽ tự chạy tiếp.
+- **Đang chạy (07/12 13:56):** G4 của SASRec, 3 seed × 3 điều kiện, chạy trong tmux `p0b_diginetica_SASRec_main` và `p0b_yoochoose64_SASRec_main`. Log ở `runs/logs/<ds>_SASRec_main.log`. Loss ở epoch 1–3 trùng với lần tinh chỉnh. Tinh chỉnh SASRec đã xong (RESULTS §4). Nếu bị ngắt, chạy lại đúng lệnh `python -m p0b.main configs/<ds>.json --model SASRec`.
 - **Việc tiếp theo, theo thứ tự:**
-  1. Khi tinh chỉnh SASRec xong (`runs/<ds>/tune/SASRec_selected.json` có `complete: true`): ghi RESULTS §4 và §5. Chạy `python -m p0b.main configs/<ds>.json --model SASRec` trong tmux (skill gpu-run); xem seedcheck (D20).
+  1. Khi G4 của SASRec xong: ghi RESULTS §5 và xem seedcheck (D20).
   2. Phân tích SASRec (khám phá):
      - Cần sửa `p0b/g5.py`: thêm tham số chọn mô hình và thư mục ra (`run` đã có `od`).
      - Ghi ra `runs/g5_sasrec/`, không đè `runs/g5/`.
@@ -91,7 +91,8 @@ Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trư�
   - D22 đã làm rõ; sha256 đầu vào ghi trong G5; Deviations ở RESULTS §6.
 - [x] Kiểm toán lần 2: số liệu đạt (tính lại độc lập Δ*_k, Holm, sha256). Đã sửa câu chữ. San xác nhận Nhật ký 07/12 và đã báo NCS. **07/12: khóa kết quả lõi**, git tag `p0b-ketqua-loi`.
 - [ ] SASRec (D17, khám phá):
-  - 07/12 08:57: bắt đầu tinh chỉnh D19, tmux `p0b_di_sasrec_tune` và `p0b_yo_sasrec_tune`. Ước tính Diginetica khoảng 7 giờ, Yoochoose khoảng 3 giờ.
+  - 07/12 08:57: bắt đầu tinh chỉnh D19. **Xong lúc khoảng 13:50.** Cả hai tập đều chọn cfg6; E* bằng 15 ở Diginetica và 29 ở Yoochoose (RESULTS §4).
+  - 07/12 13:56: bắt đầu G4 của SASRec.
   - Tiếp theo: `p0b.main --model SASRec` (3 seed × 3 điều kiện), rồi phân tích SASRec ra thư mục riêng `runs/g5_sasrec/` (không đè `runs/g5/` đã khóa; `confirmatory()` chỉ cho SR-GNN, BERT4Rec), báo `B_valid` của Δ*_k.
 - [ ] Bảng khám phá còn thiếu: B5 (lặp B2, B3 với 5 seed và SASRec), A3 (CI theo tình huống so với theo phiên), A5 (Δ_k theo nhóm độ dài phiên).
 - [ ] Viết bài: Setup (D04, D31, D32, cách tính p), Results (§1), Deviations và hạn chế (§6).

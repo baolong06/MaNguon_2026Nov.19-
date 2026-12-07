@@ -98,6 +98,8 @@ Q-strip, seed 1, 8 cấu hình × 50 epoch, chấm valid mỗi epoch; cả 4 c�
 | BERT4Rec × Diginetica | cfg6: lr 3e-4, h128, dropout 0,2 | 22 | 0,4800 | 0,1705 | `runs/diginetica/tune/BERT4Rec_selected.json` |
 | SR-GNN × Yoochoose 1/64 | cfg2: lr 1e-3, h128, l2 1e-5 | 9 | 0,7349 | 0,3283 | `runs/yoochoose64/tune/SRGNN_selected.json` |
 | BERT4Rec × Yoochoose 1/64 | cfg6: lr 3e-4, h128, dropout 0,2 | 48 | 0,7249 | 0,3194 | `runs/yoochoose64/tune/BERT4Rec_selected.json` |
+| SASRec × Diginetica (khám phá) | cfg6: lr 3e-4, h128, dropout 0,2 | 15 | 0,5490 | 0,2009 | `runs/diginetica/tune/SASRec_selected.json` |
+| SASRec × Yoochoose 1/64 (khám phá) | cfg6: lr 3e-4, h128, dropout 0,2 | 29 | 0,7543 | 0,3321 | `runs/yoochoose64/tune/SASRec_selected.json` |
 
 Nhận xét từ `*_curves.csv`:
 - SR-GNN: đạt đỉnh sớm (epoch 4–18 ở Diginetica) rồi tụt mạnh; ở epoch 50, HR@20 chỉ còn 0,31–0,41. Tám cấu hình chênh nhau rất ít (Diginetica 0,4954–0,5194; Yoochoose 0,7255–0,7349).
@@ -105,6 +107,7 @@ Nhận xét từ `*_curves.csv`:
   - Cấu hình được chọn ở Diginetica (cfg6) đạt đỉnh ở epoch 22 rồi giảm.
   - Cấu hình được chọn ở Yoochoose (cfg6) gần như đã bão hòa: 0,7202 ở epoch 30, cao nhất 0,7249 ở epoch 48.
   - Các cấu hình còn tăng có thể vượt cấu hình được chọn nếu chạy thêm: Diginetica cfg4 (0,4725, tăng +0,006 mỗi 10 epoch, kém cấu hình chọn 0,0075) và Yoochoose cfg7 (0,7082, +0,011, kém 0,017). Mức lợi ước tính khoảng 0,01 HR@20 hoặc thấp hơn.
+- SASRec: trên valid, SASRec cao nhất trong ba mô hình. Tám cấu hình chênh nhau ít (Diginetica 0,5366–0,5490; Yoochoose 0,7438–0,7543). Không vướng trần 50 epoch: trong 10 epoch cuối, không cấu hình nào tăng quá +0,004.
 
 ## 5. Nhật ký lần chạy
 | Ngày | Tệp `runs/` | Mô hình | Tập | Điều kiện | Seed | HR@20 test | Thời gian GPU | Ghi chú |
@@ -124,6 +127,8 @@ Nhận xét từ `*_curves.csv`:
 | 06/12/2026 | diginetica/main/BERT4Rec_runs.csv (run_2759986240b3f54e_075fc75d966136a7.json, run_c8633873deaa14f0_9e77118356890930.json) | BERT4Rec (P0B) | Diginetica | keep | 4, 5 | 0,3687 / 0,3792 | 3.362 s huấn luyện | D20. Trung bình 5 seed 0,3739, sd 2,16% tương đối (`BERT4Rec_seedcheck.json`) |
 | 06/12/2026 | diginetica_diag/run_c45a13a7483d762e_5f452cf1949b56c5.json | SR-GNN | Diginetica | strip | 2 | 0,2786 | 1.165 s huấn luyện | Chỉ để chẩn đoán, không dùng trong phân tích. Chạy lại seed 2 của G4: HR@20 test trùng tới mọi chữ số (0,2785915639…), nên kết quả thấp là thật, không do lỗi phần cứng. Không trùng bit: loss lệch khoảng 1e-4, vì GPU chưa tất định hoàn toàn |
 | 07/12/2026 | g5/run_5928f17d703353b1_3a3183e74f2b44aa.json, g5/run_474fd58d43af7c3a_786fd9ce38582196.json | SR-GNN, BERT4Rec | cả hai | strip/keep/ref | tất cả | — | CPU, khoảng 20 phút | G5 (`p0b/g5.py`), B = 10.000, seed 0. Chạy lại sau kiểm toán để thêm Δ*_k kèm CI và sha256 đầu vào (`g5/inputs_sha256.txt`, 70 tệp gồm cả `main/*_runs.csv`; khóa băm tổng ghi trong `run_*.json`). Bảng Δ_k không đổi (cùng result_hash với lần 06/12) |
+| 07/12/2026 | diginetica/tune/SASRec_curves.csv | SASRec | Diginetica | strip | 1 | — (chỉ valid) | 15.671 s huấn luyện | Tinh chỉnh D19 (khám phá); xong 07/12 khoảng 13:50 |
+| 07/12/2026 | yoochoose64/tune/SASRec_curves.csv | SASRec | Yoochoose 1/64 | strip | 1 | — (chỉ valid) | 8.993 s huấn luyện | Tinh chỉnh D19 (khám phá) |
 
 Ghi chú G4: trung bình HR@20 ở cột "HR@20 test" chỉ để tham khảo. Strip chấm trên số tình huống không gồm K3 (Diginetica 57.823, Yoochoose 28.806), còn keep và ref chấm trên đủ 61.471 và 30.164 tình huống, nên không so trực tiếp được. Δ_k tính ở G5 (D21). Kiểm tra sau chạy cho cả 36 lần: khóa băm dữ liệu, số dòng (b, τ), và khớp bộ chấm RecBole với strip (trong 1e-4); không có lỗi nào.
 
