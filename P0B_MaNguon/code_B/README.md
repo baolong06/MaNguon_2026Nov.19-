@@ -9,7 +9,7 @@ python -m p0b.prepare configs/toy20.json          # tạo data/toy20/unified (ρ
 python -m p0b.run_toy configs/toy20.json          # chạy trọn dây chuyền với M-last, M-all; ghi runs/*.csv, runs/run_*.json
 python -m recbole_adapter.make_atomic data/toy20 runs/atomic   # tệp nguyên tử RecBole cho strip / keep / ref
 python -m p0b.integrity configs/toy20.json        # 8 kiểm tra toàn vẹn (dừng nếu có mục KHÔNG ĐẠT)
-python -m pytest -q tests/test_toy20_b.py         # 27 kiểm thử: tay ↔ máy, quy tắc tầng, thống kê, toàn vẹn, ràng buộc từ vựng, adapter RecBole
+python -m pytest -q tests/test_toy20_b.py         # 28 kiểm thử: tay ↔ máy, quy tắc tầng, thống kê, toàn vẹn, ràng buộc từ vựng, adapter RecBole
 ```
 
 | Mô-đun | Giai đoạn (file 05) | Việc |

@@ -1,4 +1,3 @@
-# D27/R7: sha256 các tệp đầu vào của G4/G5 (tầng, tệp nguyên tử, bt test), ghi 06/12/2026 sau kiểm toán
 3576db934673f532577438cece7aef818bab0d8b60a8e067cc49d31380c50e20  runs/diginetica/instances_strata_test.csv
 b20d0b0a36d6ffc1dd5834eb8e869e6cdcd55703fde0f41569c083998aea7865  runs/diginetica/atomic/diginetica_keep/diginetica_keep.test.inter
 43c557d3d7ff324ffc5d6736e219ccc0967a5227d83cc2bf584394449c93ca0f  runs/diginetica/atomic/diginetica_keep/diginetica_keep.train.inter

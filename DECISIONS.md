@@ -72,3 +72,12 @@ Quy tắc khi muốn đổi:
 - 06/12/2026: tinh chỉnh D19 xong cho 4 cặp. San giữ trần 50 epoch (không nâng dù BERT4Rec chưa bão hòa hẳn; lợi ước tính ≤ 0,01 HR@20). Đóng băng cấu hình và E* theo `runs/<ds>/tune/<model>_selected.json` (RESULTS §4). Phần hạn chế của bài phải nêu điều này.
 - 06/12/2026: San chọn đăng ký trước dạng ngắn, lưu nội bộ (D28): `PREREG.md`, ký 06/12/2026 trước G4, mốc là commit chứa tệp. Làm rõ D20: ô = (mô hình, tập, điều kiện); độ lệch chuẩn mẫu (n − 1) của HR@20 test qua seed.
 - 06/12/2026: San chốt hai điểm sau G4, cả hai ghi vào mục Deviations của bài. (1) BERT4Rec: giữ nguyên các lần chạy chính. Khi tinh chỉnh, việc chấm valid sau mỗi epoch làm `MaskItemSequence` tiêu thêm số ngẫu nhiên, nên E* được chọn trên một quỹ đạo ngẫu nhiên khác với lần chạy chính. Không chạy lại. (2) SR-GNN strip ở Diginetica, seed 2 (HR@20 test 0,2786; đã chạy lại và cho đúng số này): phân tích chính giữ cả 5 seed theo D20. Báo thêm một phân tích độ nhạy bỏ seed 2, gắn nhãn khám phá, không đưa vào họ khẳng định.
+- 07/12/2026: NCS Tiến giao San quyền quyết định; San ủy quyền cho Claude chốt các điểm còn treo sau kiểm toán G5. Đã chốt:
+  - (1) **Tín hiệu dừng của phép thử giả** (file 06 mục 8: hiệu warm − long-tail ở K0 lớn hơn |Δ_k| ở 3 cặp). Giữ nguyên họ khẳng định và quy tắc quyết định của PREREG, không đổi sau khi đã thấy kết quả. Hạ mức diễn giải như sau:
+    - (a) Không dùng lời nhân quả cho Δ_k.
+    - (b) Báo Δ*_k (chuẩn hóa theo nhóm đích, CI bootstrap theo phiên: `did.delta_standardized_ci`) cạnh mọi phép khẳng định.
+    - (c) Một phép được ủng hộ chỉ gọi là "vững" khi Δ*_k cùng dấu và CI 95% của Δ*_k không chứa 0. Nếu không, ghi "ủng hộ theo đăng ký, nhạy với thành phần nhóm đích".
+  - (2) **Làm rõ D22**, khớp với PREREG mục 7 và file 06 mục 6: p của Δ_k và của Δ_K2 − Δ_K1 là p bootstrap hai phía theo phiên; p đổi dấu chỉ dùng cho hiệu ghép cặp trên cùng tình huống (D_k, strip − keep).
+  - (3) **Runlog:** không nâng p0base. G5 ghi `runs/g5/inputs_sha256.txt` (tầng, `.inter`, bt test) và khóa băm tổng trong `run_*.json`.
+  - (4) **Danh sách Deviations** của bài nằm ở RESULTS §6.
+  - (5) **SASRec** (D17, khám phá): tinh chỉnh theo D19, rồi chạy 3 seed × 3 điều kiện theo D20; không vào họ khẳng định.

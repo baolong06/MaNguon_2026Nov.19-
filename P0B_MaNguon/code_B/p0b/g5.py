@@ -7,9 +7,9 @@
 - Khám phá (D25): Q-keep, MRR@20, @10, H3, phép thử giả trên K0, RQ-B4 (khoảng cách), ablation, và độ nhạy bỏ seed
   (Nhật ký 06/12: SR-GNN strip Diginetica bỏ seed 2).
 Dùng:  python -m p0b.g5 configs/diginetica.json configs/yoochoose64.json [--B 10000]
-Đầu ra trong runs/g5/: did.csv, confirmatory.csv, h4.csv, h3.csv, placebo.csv, distance.csv, sensitivity.csv,
-ablation.json, run_*.json (mỗi tập một bản, D27)."""
-import argparse, json, os, time
+Đầu ra trong runs/g5/: did.csv, confirmatory.csv, h4.csv, h3.csv, placebo.csv, distance.csv, standardized.csv (Δ*_k kèm CI),
+sensitivity.csv, ablation.json, inputs_sha256.txt, run_*.json (mỗi tập một bản, D27)."""
+import argparse, glob, hashlib, json, os, time
 import numpy as np
 import pandas as pd
 from p0base import runlog
@@ -63,6 +63,8 @@ def analyze(W, B, seed, eps, full=True):
                                      ignore_index=True),
                    placebo_contrast=did.placebo_contrast(W, "strip", "target_group", "warm", "long-tail", B=B, seed=seed),
                    distance=did.by_distance(W, "strip", B=B, seed=seed),
+                   standardized_ci=pd.concat([did.delta_standardized_ci(W, c, B=B, seed=seed) for c in ("strip", "keep")],
+                                             ignore_index=True),
                    ablation=dict(single=did.single_numbers(W), raw=did.raw_strata_diff(W, "strip"),
                                  standardized={c: did.delta_standardized(W, c) for c in ("strip", "keep")}))
     return out
@@ -136,6 +138,8 @@ def run(cfg_paths, B=None, od=None):
                          for (ds, mo), a in res.items() for m in ("HR@20", "MRR@20")]),
         placebo=pd.concat([a[PRIMARY]["placebo"].assign(dataset=ds, model=mo) for (ds, mo), a in res.items()], ignore_index=True),
         distance=pd.concat([a[PRIMARY]["distance"].assign(dataset=ds, model=mo) for (ds, mo), a in res.items()], ignore_index=True),
+        standardized=pd.concat([a[m]["standardized_ci"].assign(dataset=ds, model=mo, metric=m) for (ds, mo), a in res.items()
+                                for m in ("HR@20", "MRR@20")], ignore_index=True),
         sensitivity=pd.DataFrame(sens))
     tabs["h4"]["H4_supported"] = tabs["h4"]["gap_same_sign"] & tabs["h4"]["gap_ci_excl_0"] & tabs["h4"]["equivalent"].astype(bool)
     h3 = []
@@ -157,7 +161,16 @@ def run(cfg_paths, B=None, od=None):
     abl = {f"{ds}/{mo}": dict(ablation=a[PRIMARY]["ablation"], placebo_contrast_warm_minus_longtail=a[PRIMARY]["placebo_contrast"])
            for (ds, mo), a in res.items()}
     json.dump(abl, open(os.path.join(od, "ablation.json"), "w"), indent=1, default=float)
-    run_cfg = dict(step="G5", B=B, boot_seed=seed, eps=eps, metric_primary=PRIMARY, seeds=seeds_used,
+    inputs = []                                              # D27/R7: khóa băm tầng, tệp nguyên tử, bt test
+    for cfg in cfgs:
+        o = cfg["out_dir"]
+        inputs += [os.path.join(o, "instances_strata_test.csv")] + sorted(glob.glob(os.path.join(o, "atomic", "*", "*.inter")))
+        inputs += sorted(glob.glob(os.path.join(o, "atomic", "*", "rows_test.txt")))
+        for model in MODELS:
+            inputs += [os.path.join(o, f) for f in pd.read_csv(os.path.join(o, "main", f"{model}_runs.csv"))["bt_test"]]
+    lines = [f"{hashlib.sha256(open(f, 'rb').read()).hexdigest()}  {f}" for f in inputs]
+    open(os.path.join(od, "inputs_sha256.txt"), "w").write("\n".join(lines) + "\n")
+    run_cfg = dict(step="G5", inputs_sha256=hashlib.sha256("\n".join(lines).encode()).hexdigest(), n_inputs=len(lines), B=B, boot_seed=seed, eps=eps, metric_primary=PRIMARY, seeds=seeds_used,
                    sensitivity={"/".join(k): v for k, v in SENSITIVITY.items()}, sec=round(time.time() - t0, 1))
     paths = []
     for cfg in cfgs:

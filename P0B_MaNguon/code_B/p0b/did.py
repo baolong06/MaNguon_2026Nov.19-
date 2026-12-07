@@ -124,3 +124,40 @@ def delta_standardized(W, cond, by="target_group"):
             res[k] = float("nan"); continue
         res[k] = float(d[ik].mean() - sum(c / ik.sum() * D0[g] for g, c in zip(gs, cnt)))
     return res
+
+
+def delta_standardized_ci(W, cond, by="target_group", strata=("K1", "K2"), B=10000, seed=0, alpha=0.05):
+    """Δ*_k kèm CI bootstrap phân vị theo phiên (cùng cách lấy mẫu lại như boot_diff); trọng số w_{k,g} tính lại trên
+    mỗi mẫu. Thêm dòng "K2-K1" (Δ*_K2 − Δ*_K1, ghép cặp trên cùng mẫu bootstrap) cho H2. Dùng khi phép thử giả trên K0
+    kích hoạt tín hiệu dừng (file 06 mục 4.4, 8)."""
+    d = _d(W, cond); K = W["K"].to_numpy(); G = W[by].to_numpy(); ok = ~np.isnan(d)
+    dz = np.where(ok, d, 0.0)
+    u, inv = np.unique(W["session_idx"].to_numpy(), return_inverse=True)
+    m = len(u)
+    agg = lambda mask, w: np.bincount(inv, weights=np.where(mask, w, 0.0), minlength=m)
+    idx = np.random.default_rng(seed).integers(0, m, size=(B, m))
+    point = delta_standardized(W, cond, by)
+    out, boots = [], {}
+    for k in strata:
+        ik = (K == k) & ok
+        if not ik.any() or np.isnan(point[k]):
+            boots[k] = None
+            out.append(dict(cond=cond, K=k, n=int(ik.sum()), Delta_std=float("nan"), lo=float("nan"), hi=float("nan"))); continue
+        sk, nk = agg(ik, dz), agg(ik, 1.0)
+        nkb = nk[idx].sum(1)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            boot = sk[idx].sum(1) / nkb
+            for g in np.unique(G[ik]):
+                i0g = (K == "K0") & (G == g) & ok
+                boot = boot - agg(ik & (G == g), 1.0)[idx].sum(1) / nkb * (agg(i0g, dz)[idx].sum(1) / agg(i0g, 1.0)[idx].sum(1))
+        boots[k] = boot
+        f = boot[np.isfinite(boot)]
+        lo, hi = np.quantile(f, [alpha / 2, 1 - alpha / 2])
+        out.append(dict(cond=cond, K=k, n=int(ik.sum()), Delta_std=point[k], lo=float(lo), hi=float(hi), B_valid=len(f)))
+    if boots.get("K1") is not None and boots.get("K2") is not None:
+        diff = boots["K2"] - boots["K1"]
+        f = diff[np.isfinite(diff)]
+        lo, hi = np.quantile(f, [alpha / 2, 1 - alpha / 2])
+        out.append(dict(cond=cond, K="K2-K1", n=int(((K == "K1") | (K == "K2")).sum()), Delta_std=point["K2"] - point["K1"],
+                        lo=float(lo), hi=float(hi), B_valid=len(f)))
+    return pd.DataFrame(out)

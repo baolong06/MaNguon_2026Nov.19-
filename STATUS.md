@@ -1,8 +1,8 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 06/12/2026 (23:00). Hạn cứng: khóa kết quả lõi trước 31/03/2027.
+Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027.
 
-**G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). Kết quả chính ở RESULTS §1. **Tiếp theo:** kiểm toán độc lập rồi khóa kết quả.
+**G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). Kết quả chính ở RESULTS §1, Deviations ở RESULTS §6. **Đang chạy:** tinh chỉnh SASRec (khám phá).
 
 ## Đã xong
 - code_B chạy được trên server: 26/26 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
@@ -65,10 +65,15 @@ Cập nhật lần cuối 06/12/2026 (23:00). Hạn cứng: khóa kết quả l�
   - H2 được ủng hộ trên cả hai tập.
   - H4 không được ủng hộ: dấu gap giữ nguyên, nhưng không chứng minh được tương đương ở cặp nào.
 - [x] Kiểm toán `p0b-auditor` (06/12): số liệu đúng và không có rò rỉ, nhưng **chưa đạt**. Đã sửa câu chữ trong RESULTS §1 và ghi sha256 đầu vào (`runs/g5/inputs_sha256.txt`).
-- [ ] **Chặn khóa kết quả:** tín hiệu dừng của phép thử giả (file 06 mục 8) đã bị kích hoạt ở 3 cặp. San báo NCS Tiến, rồi ghi quyết định vào Nhật ký DECISIONS.
-- [ ] San chốt: (a) thêm dòng Nhật ký làm rõ D22: p bootstrap cho Δ_k và H2, p đổi dấu cho hiệu ghép cặp, như PREREG mục 7; (b) ghi vào Deviations rằng hai lần chạy thử 05/12 có chấm test (strip, 1 epoch, không dùng để chọn gì), trái câu "chưa chấm test" trong PREREG; (c) có thêm khóa băm vào runlog (cần nâng p0base, D30) hay chỉ giữ `inputs_sha256.txt`.
-- [ ] Mục Deviations cho bài có 4 dòng: BERT4Rec RNG (Nhật ký 06/12), seed 2 với phân tích độ nhạy, trần 50 epoch, hidden 128 nằm ở biên lưới.
-- [ ] Mở rộng nếu còn thời gian (G5): SASRec, các bảng B5 và A1–A6 đầy đủ.
+- [x] 07/12: đã chốt mọi điểm còn treo (Nhật ký DECISIONS 07/12; NCS giao San, San ủy quyền).
+  - Tín hiệu dừng: hạ mức diễn giải và báo Δ*_k kèm CI (`did.delta_standardized_ci`, 28/28 kiểm thử). Cả 5 phép được ủng hộ đều vững.
+  - D22 đã làm rõ; sha256 đầu vào ghi trong G5; Deviations ở RESULTS §6.
+- [ ] Kiểm toán lại phần đã sửa, rồi khóa kết quả lõi (git tag).
+- [ ] SASRec (D17, khám phá):
+  - 07/12: bắt đầu tinh chỉnh D19, tmux `p0b_di_sasrec_tune` và `p0b_yo_sasrec_tune`. Ước tính Diginetica khoảng 5–6 giờ, Yoochoose khoảng 2 giờ.
+  - Tiếp theo: `p0b.main --model SASRec` (3 seed × 3 điều kiện), rồi thêm SASRec vào G5 dưới nhãn khám phá.
+- [ ] Bảng khám phá còn thiếu: B5 (lặp B2, B3 với 5 seed và SASRec), A3 (CI theo tình huống so với theo phiên), A5 (Δ_k theo nhóm độ dài phiên).
+- [ ] Viết bài: Setup (D04, D31, D32, cách tính p), Results (§1), Deviations và hạn chế (§6).
 
 ## Lịch nén
 | Giai đoạn | Thời gian | Kết quả đầu ra |

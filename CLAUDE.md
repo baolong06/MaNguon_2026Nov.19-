@@ -23,7 +23,7 @@ Trước khi làm, đọc ba tệp sau; mọi quyết định đã chốt nằm 
 ## Lệnh
 Chạy trong `P0B_MaNguon/code_B`, với `PY=.venv/bin/python`.
 ```
-$PY -m pytest -q tests/test_toy20_b.py              # 27 kiểm thử tay ↔ máy; phải đạt trước mọi commit
+$PY -m pytest -q tests/test_toy20_b.py              # 28 kiểm thử tay ↔ máy; phải đạt trước mọi commit
 $PY -m p0b.prepare configs/<ds>.json                 # tạo unified/ (ρ = 0,2) và unified_rho0/
 $PY -m p0b.integrity configs/<ds>.json               # 8 kiểm tra toàn vẹn
 $PY -m recbole_adapter.make_atomic data/<ds> runs/<ds>/atomic   # tệp .inter cho strip, keep, ref (integrity cũng tạo)

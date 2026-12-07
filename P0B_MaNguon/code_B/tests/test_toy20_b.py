@@ -367,3 +367,26 @@ def test_g5_toy20(pair, tmp_path):
     c = tabs["confirmatory"]
     assert len(c) == 5 and (c["p_holm"] >= c["p"]).all() and len(paths) == 1
     assert set(tabs["h4"]["model"]) == set(g5.MODELS) and len(tabs["h3"]) == 4
+    assert len(tabs["standardized"]) == 16 and (tmp_path / "g5" / "inputs_sha256.txt").exists()
+
+
+def test_delta_standardized_ci():
+    """Δ*_k có CI: ước lượng điểm trùng delta_standardized; CI chứa ước lượng; nhóm đều giữa tầng thì Δ* = Δ."""
+    rng = np.random.default_rng(1)
+    n = 3000
+    W = pd.DataFrame(dict(session_idx=rng.integers(0, 600, n), K=rng.choice(["K0", "K1", "K2"], n, p=[.5, .3, .2]),
+                          target_group=rng.choice(["warm", "long-tail", "near-cold"], n, p=[.6, .3, .1])))
+    W["ref"] = rng.random(n)
+    W["strip"] = W["ref"] - 0.1 * (W["K"] == "K2") - 0.05 * (W["target_group"] == "long-tail") + rng.normal(0, .1, n)
+    t = did.delta_standardized_ci(W, "strip", B=500, seed=0)
+    pt = did.delta_standardized(W, "strip")
+    for r in t.itertuples():
+        assert r.Delta_std == pytest.approx(pt[r.K] if r.K in pt else pt["K2"] - pt["K1"]) and r.lo <= r.Delta_std <= r.hi
+    ti = t.set_index("K")
+    assert ti.loc["K2-K1", "Delta_std"] == pytest.approx(pt["K2"] - pt["K1"])
+    k2 = ti.loc["K2"]
+    assert k2["lo"] < -0.1 + 0.03 and k2["hi"] > -0.1 - 0.03                    # Δ*_K2 quanh −0,1
+    W2 = W.assign(target_group="warm")                                         # một nhóm: Δ* = Δ
+    dd = did.did(W2, "strip", B=200, seed=0).set_index("K")
+    t2 = did.delta_standardized_ci(W2, "strip", B=200, seed=0).set_index("K")
+    assert t2.loc["K2", "Delta_std"] == pytest.approx(dd.loc["K2", "Delta"])
