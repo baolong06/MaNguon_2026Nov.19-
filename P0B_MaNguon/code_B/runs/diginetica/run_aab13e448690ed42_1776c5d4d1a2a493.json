@@ -1,0 +1,151 @@
+{
+ "time_utc": "2026-12-07T08:09:57Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "model": "SASRec",
+  "cond": "strip",
+  "seed": 2,
+  "epochs": 15,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.2,
+  "dataset": "diginetica",
+  "max_len": 50,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "recbole": "1.2.1",
+  "torch": "2.5.1+cu124",
+  "p0base": "1.2.1",
+  "device": "cuda",
+  "folds": [
+   "valid",
+   "test"
+  ],
+  "bert4rec_class": null
+ },
+ "config_hash": "aab13e448690ed42",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "1776c5d4d1a2a493",
+ "summary": {
+  "valid": {
+   "HR@10": 0.415121653440307,
+   "MRR@10": 0.19112493961277427,
+   "HR@20": 0.5474492020580797,
+   "MRR@20": 0.2002445908279231
+  },
+  "test": {
+   "HR@10": 0.4129325700845684,
+   "MRR@10": 0.1892032788073291,
+   "HR@20": 0.5419469761167701,
+   "MRR@20": 0.19812616599116664
+  }
+ },
+ "recbole_eval_strip": {
+  "valid": {
+   "hit@10": 0.4151,
+   "hit@20": 0.5474,
+   "mrr@10": 0.1911,
+   "mrr@20": 0.2002
+  },
+  "test": {
+   "hit@10": 0.4129,
+   "hit@20": 0.5419,
+   "mrr@10": 0.1892,
+   "mrr@20": 0.1981
+  }
+ },
+ "n_rows": {
+  "valid": 57335,
+  "test": 57823
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "loss": 2268.038028717041,
+   "sec": 64.6
+  },
+  {
+   "epoch": 2,
+   "loss": 1982.501519203186,
+   "sec": 69.5
+  },
+  {
+   "epoch": 3,
+   "loss": 1660.0496315956116,
+   "sec": 69.6
+  },
+  {
+   "epoch": 4,
+   "loss": 1428.9491786956787,
+   "sec": 69.5
+  },
+  {
+   "epoch": 5,
+   "loss": 1278.2991833686829,
+   "sec": 69.5
+  },
+  {
+   "epoch": 6,
+   "loss": 1178.8884053230286,
+   "sec": 69.4
+  },
+  {
+   "epoch": 7,
+   "loss": 1112.3365597724915,
+   "sec": 69.1
+  },
+  {
+   "epoch": 8,
+   "loss": 1066.7387170791626,
+   "sec": 68.9
+  },
+  {
+   "epoch": 9,
+   "loss": 1035.0657711029053,
+   "sec": 68.9
+  },
+  {
+   "epoch": 10,
+   "loss": 1011.8497405052185,
+   "sec": 68.9
+  },
+  {
+   "epoch": 11,
+   "loss": 994.4473848342896,
+   "sec": 68.9
+  },
+  {
+   "epoch": 12,
+   "loss": 980.7680730819702,
+   "sec": 68.9
+  },
+  {
+   "epoch": 13,
+   "loss": 969.5374486446381,
+   "sec": 61.7
+  },
+  {
+   "epoch": 14,
+   "loss": 960.0412032604218,
+   "sec": 68.2
+  },
+  {
+   "epoch": 15,
+   "loss": 951.7607848644257,
+   "sec": 68.3
+  }
+ ],
+ "sec_train": 1023.8,
+ "sec_eval": 3.5,
+ "bt_files": [
+  "bt/SASRec_strip_s2_e15_lr0.0003_h128_r0.2.valid.csv",
+  "bt/SASRec_strip_s2_e15_lr0.0003_h128_r0.2.test.csv"
+ ]
+}

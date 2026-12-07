@@ -1,0 +1,46 @@
+{
+ "model": "SASRec",
+ "frozen": {
+  "cfg_id": 6,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.2,
+  "E_star": 29
+ },
+ "rule": "sd mẫu (n−1) của test HR@20 qua seed > 2% trung bình → 5 seed",
+ "cells": {
+  "keep": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.6887570171948901,
+   "sd": 0.0022969247409864234,
+   "sd_rel": 0.003334883977431024,
+   "needs_5_seeds": false
+  },
+  "ref": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7621447199752464,
+   "sd": 0.002013927656322613,
+   "sd_rel": 0.0026424478232795778,
+   "needs_5_seeds": false
+  },
+  "strip": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean": 0.7505612256705779,
+   "sd": 0.0007049223268540284,
+   "sd_rel": 0.0009391936363675406,
+   "needs_5_seeds": false
+  }
+ }
+}

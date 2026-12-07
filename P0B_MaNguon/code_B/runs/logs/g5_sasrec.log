@@ -1,0 +1,16 @@
+[xong] diginetica SASRec HR@20 (110 s)
+[xong] diginetica SASRec MRR@20 (227 s)
+[xong] diginetica SASRec HR@10 (261 s)
+[xong] diginetica SASRec MRR@10 (296 s)
+[xong] yoochoose64 SASRec HR@20 (350 s)
+[xong] yoochoose64 SASRec MRR@20 (414 s)
+[xong] yoochoose64 SASRec HR@10 (436 s)
+[xong] yoochoose64 SASRec MRR@10 (458 s)
+(khám phá: không có họ khẳng định)
+    dataset  model metric  gap_strip  gap_keep  gap_ref  gap_strip_lo  gap_strip_hi  gap_keep_lo  gap_keep_hi  gap_same_sign  gap_ci_excl_0      smk  smk_lo95  smk_hi95  smk_p  tost_lo90  tost_hi90  equivalent  n_K1K2   h2_keep  h2_keep_lo  h2_keep_hi  H4_supported
+ diginetica SASRec  HR@20   0.258715  0.234999 0.245713      0.248316      0.268944     0.224991     0.244755           True           True 0.132554  0.127555  0.137532 0.0001   0.128332   0.136758       False   23784 -0.344650   -0.356857   -0.331934         False
+ diginetica SASRec MRR@20   0.100890  0.086346 0.091224      0.094594      0.107239     0.080302     0.092530           True           True 0.050343  0.047629  0.053169 0.0001   0.048045   0.052695       False   23784 -0.109561   -0.115630   -0.103493         False
+yoochoose64 SASRec  HR@20   0.228258  0.222763 0.211818      0.197101      0.259737     0.193264     0.252477           True           True 0.077694  0.072183  0.083290 0.0001   0.073031   0.082348       False   11438 -0.229487   -0.247412   -0.211273         False
+yoochoose64 SASRec MRR@20   0.115038  0.111693 0.109388      0.091398      0.137970     0.088691     0.134235           True           True 0.029360  0.026100  0.032588 0.0001   0.026612   0.032079       False   11438 -0.140992   -0.153643   -0.128061         False
+runs/g5_sasrec/run_46eab9096ec09fb1_ffd6d346d4d175a0.json
+runs/g5_sasrec/run_f60e9ed04060613a_28b07874c3c7d8cb.json

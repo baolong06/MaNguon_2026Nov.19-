@@ -1,0 +1,72 @@
+{
+ "model": "SASRec",
+ "dataset": "yoochoose64",
+ "complete": true,
+ "rule": "max valid HR@20; h\u00f2a: MRR@20, epoch nh\u1ecf, cfg_id nh\u1ecf",
+ "cond": "strip",
+ "seed": 1,
+ "max_epochs": 50,
+ "grid": [
+  {
+   "cfg_id": 0,
+   "lr": 0.001,
+   "hidden": 64,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 1,
+   "lr": 0.001,
+   "hidden": 64,
+   "reg": 0.5
+  },
+  {
+   "cfg_id": 2,
+   "lr": 0.001,
+   "hidden": 128,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 3,
+   "lr": 0.001,
+   "hidden": 128,
+   "reg": 0.5
+  },
+  {
+   "cfg_id": 4,
+   "lr": 0.0003,
+   "hidden": 64,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 5,
+   "lr": 0.0003,
+   "hidden": 64,
+   "reg": 0.5
+  },
+  {
+   "cfg_id": 6,
+   "lr": 0.0003,
+   "hidden": 128,
+   "reg": 0.2
+  },
+  {
+   "cfg_id": 7,
+   "lr": 0.0003,
+   "hidden": 128,
+   "reg": 0.5
+  }
+ ],
+ "selected": {
+  "cfg_id": 6,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.2,
+  "E_star": 29
+ },
+ "valid": {
+  "HR@20": 0.7543443366599204,
+  "MRR@20": 0.3321431444323095
+ },
+ "run": "run_c390eb43d35a3798_62d83bfa8c6c322a.json",
+ "sec_train_total": 8993.0
+}

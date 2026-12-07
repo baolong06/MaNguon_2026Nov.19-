@@ -1,0 +1,138 @@
+{
+ "time_utc": "2026-12-07T09:28:03Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "model": "SASRec",
+  "cond": "ref",
+  "seed": 3,
+  "epochs": 15,
+  "lr": 0.0003,
+  "hidden": 128,
+  "reg": 0.2,
+  "dataset": "diginetica",
+  "max_len": 50,
+  "train_batch_size": 2048,
+  "eval_batch_size": 4096,
+  "recbole": "1.2.1",
+  "torch": "2.5.1+cu124",
+  "p0base": "1.2.1",
+  "device": "cuda",
+  "folds": [
+   "valid",
+   "test"
+  ],
+  "bert4rec_class": null
+ },
+ "config_hash": "178d46b704309cbe",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "ba7eb4ad235a5deb",
+ "summary": {
+  "valid": {
+   "HR@10": 0.4251870324189526,
+   "MRR@10": 0.19335394283714272,
+   "HR@20": 0.5580292689329308,
+   "MRR@20": 0.20255814286530535
+  },
+  "test": {
+   "HR@10": 0.41866896585381724,
+   "MRR@10": 0.1877221624443892,
+   "HR@20": 0.5513331489645524,
+   "MRR@20": 0.19688886753415358
+  }
+ },
+ "recbole_eval_strip": null,
+ "n_rows": {
+  "valid": 60952,
+  "test": 61471
+ },
+ "curve": [
+  {
+   "epoch": 1,
+   "loss": 3046.591940879822,
+   "sec": 43.5
+  },
+  {
+   "epoch": 2,
+   "loss": 2581.170265197754,
+   "sec": 43.4
+  },
+  {
+   "epoch": 3,
+   "loss": 2103.2289814949036,
+   "sec": 43.4
+  },
+  {
+   "epoch": 4,
+   "loss": 1806.6737961769104,
+   "sec": 43.4
+  },
+  {
+   "epoch": 5,
+   "loss": 1629.4086904525757,
+   "sec": 43.5
+  },
+  {
+   "epoch": 6,
+   "loss": 1520.5151977539062,
+   "sec": 43.5
+  },
+  {
+   "epoch": 7,
+   "loss": 1451.8481607437134,
+   "sec": 43.5
+  },
+  {
+   "epoch": 8,
+   "loss": 1406.2191638946533,
+   "sec": 43.5
+  },
+  {
+   "epoch": 9,
+   "loss": 1374.9725375175476,
+   "sec": 43.4
+  },
+  {
+   "epoch": 10,
+   "loss": 1351.8863005638123,
+   "sec": 43.5
+  },
+  {
+   "epoch": 11,
+   "loss": 1333.7756509780884,
+   "sec": 43.5
+  },
+  {
+   "epoch": 12,
+   "loss": 1319.1416282653809,
+   "sec": 43.5
+  },
+  {
+   "epoch": 13,
+   "loss": 1307.1004986763,
+   "sec": 43.5
+  },
+  {
+   "epoch": 14,
+   "loss": 1296.017805814743,
+   "sec": 43.5
+  },
+  {
+   "epoch": 15,
+   "loss": 1286.092260837555,
+   "sec": 43.5
+  }
+ ],
+ "sec_train": 652.1,
+ "sec_eval": 2.6,
+ "bt_files": [
+  "bt/SASRec_ref_s3_e15_lr0.0003_h128_r0.2.valid.csv",
+  "bt/SASRec_ref_s3_e15_lr0.0003_h128_r0.2.test.csv"
+ ]
+}

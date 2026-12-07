@@ -368,6 +368,11 @@ def test_g5_toy20(pair, tmp_path):
     assert len(c) == 5 and (c["p_holm"] >= c["p"]).all() and len(paths) == 1
     assert set(tabs["h4"]["model"]) == set(g5.MODELS) and len(tabs["h3"]) == 4
     assert len(tabs["standardized"]) == 16 and (tmp_path / "g5" / "inputs_sha256.txt").exists()
+    ext, _ = g5.run([str(cfg)], B=50, od=str(tmp_path / "g5_ext"), models=("BERT4Rec",))   # cách chạy SASRec (khám phá)
+    assert "confirmatory" not in ext and set(ext["h4"]["model"]) == {"BERT4Rec"} and len(ext["h2"]) == 4
+    assert not (tmp_path / "g5_ext" / "sensitivity.csv").exists()
+    assert list(ext["h3"]["quantity"].unique()) == ["Delta_K1(BERT4Rec)-Delta_K1(SRGNN)", "Delta_K2(BERT4Rec)-Delta_K2(SRGNN)"]
+    assert ext["did"].equals(tabs["did"][tabs["did"]["model"] == "BERT4Rec"].reset_index(drop=True))
 
 
 def test_delta_standardized_ci():

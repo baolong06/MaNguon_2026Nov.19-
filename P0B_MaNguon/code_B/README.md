@@ -27,7 +27,7 @@ python -m pytest -q tests/test_toy20_b.py         # 28 kiểm thử: tay ↔ má
 | recbole_adapter/train_eval.py | G2, D15, D20 | Huấn luyện RecBole số epoch cố định; (b, τ) trên I \ I_cold; đối chiếu bộ đánh giá RecBole ở strip |
 | p0b/tune.py | G3, D19 | Lưới 8 cấu hình × 50 epoch trên valid strip; chọn và đóng băng cấu hình, E* |
 | p0b/main.py | G4, D20 | Chạy chính seed × strip/keep/ref với cấu hình đóng băng; kiểm độ lệch chuẩn qua seed |
-| p0b/g5.py | G5, D21–D25 | φ trung bình qua seed từ (b, τ); họ khẳng định với Holm; H4, H3, phép thử giả, khoảng cách, độ nhạy bỏ seed |
+| p0b/g5.py | G5, D21–D25 | φ trung bình qua seed từ (b, τ); họ khẳng định với Holm; H4, H3, phép thử giả, khoảng cách, độ nhạy bỏ seed; `--models SASRec --out runs/g5_sasrec` cho mô hình mở rộng (không có họ khẳng định) |
 
 Ghi chú: trên toy20 mỗi tầng chỉ có MỘT tình huống, nên khoảng tin cậy và p chỉ minh họa cơ chế, không mang ý nghĩa thống kê.
 Cấu hình RecBole bắt buộc: `benchmark_filename: [train, valid, test]`, `alias_of_item_id: [item_id_list]`, `MAX_ITEM_LIST_LENGTH: 50`; BERT4Rec dùng `BERT4RecP0B`. (b, τ) tự tính từ `full_sort_predict` trên I \ I_cold.

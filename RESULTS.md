@@ -129,6 +129,8 @@ Nhận xét từ `*_curves.csv`:
 | 07/12/2026 | g5/run_5928f17d703353b1_3a3183e74f2b44aa.json, g5/run_474fd58d43af7c3a_786fd9ce38582196.json | SR-GNN, BERT4Rec | cả hai | strip/keep/ref | tất cả | — | CPU, khoảng 20 phút | G5 (`p0b/g5.py`), B = 10.000, seed 0. Chạy lại sau kiểm toán để thêm Δ*_k kèm CI và sha256 đầu vào (`g5/inputs_sha256.txt`, 70 tệp gồm cả `main/*_runs.csv`; khóa băm tổng ghi trong `run_*.json`). Bảng Δ_k không đổi (cùng result_hash với lần 06/12) |
 | 07/12/2026 | diginetica/tune/SASRec_curves.csv | SASRec | Diginetica | strip | 1 | — (chỉ valid) | 15.671 s huấn luyện | Tinh chỉnh D19 (khám phá); xong 07/12 khoảng 13:50 |
 | 07/12/2026 | yoochoose64/tune/SASRec_curves.csv | SASRec | Yoochoose 1/64 | strip | 1 | — (chỉ valid) | 8.993 s huấn luyện | Tinh chỉnh D19 (khám phá) |
+| 07/12/2026 | diginetica/main/SASRec_runs.csv | SASRec | Diginetica | strip/keep/ref | 1–3 | TB 0,5427 / 0,4603 / 0,5505 | 9.052 s huấn luyện | G4 khám phá, E* 15. Mọi ô có sd ≤ 0,7% (`SASRec_seedcheck.json`). Loss và HR@20 valid của seed 1 trùng với lần tinh chỉnh |
+| 07/12/2026 | yoochoose64/main/SASRec_runs.csv | SASRec | Yoochoose 1/64 | strip/keep/ref | 1–3 | TB 0,7506 / 0,6888 / 0,7621 | 8.010 s huấn luyện | G4 khám phá, E* 29. Mọi ô có sd ≤ 0,4%. Kiểm tra sau chạy của cả 18 lần đều đạt |
 
 Ghi chú G4: trung bình HR@20 ở cột "HR@20 test" chỉ để tham khảo. Strip chấm trên số tình huống không gồm K3 (Diginetica 57.823, Yoochoose 28.806), còn keep và ref chấm trên đủ 61.471 và 30.164 tình huống, nên không so trực tiếp được. Δ_k tính ở G5 (D21). Kiểm tra sau chạy cho cả 36 lần: khóa băm dữ liệu, số dòng (b, τ), và khớp bộ chấm RecBole với strip (trong 1e-4); không có lỗi nào.
 
@@ -154,3 +156,32 @@ Nguồn: Nhật ký DECISIONS ngày 06/12 và 07/12.
 - GPU chưa tất định hoàn toàn: chạy lại cho cùng HR@20 nhưng loss lệch khoảng 1e-4.
 - Δ_k không phải hiệu ứng nhân quả nếu không có giả định "phần mất dữ liệu huấn luyện như nhau giữa các tầng". Phép thử giả cho thấy giả định này chỉ đúng một phần.
 
+
+## 7. Khám phá sau khi khóa (07/12/2026)
+Phần này không thuộc họ khẳng định và không đổi §1 (PREREG mục 9, D25).
+
+**SASRec** (D17; Nhật ký 07/12 (5); `runs/g5_sasrec/`, chạy bằng `p0b.g5 --models SASRec`). HR@20 dưới Q-strip, kèm [CI 95%]. Δ*_k có B_valid = 10.000.
+
+| Tập | Δ_K1 | Δ_K2 | Δ_K2 − Δ_K1 | Δ*_K2 |
+|---|---|---|---|---|
+| Diginetica | −0,0009 [−0,0054; 0,0036] | −0,0275 [−0,0378; −0,0175] | −0,0266 [−0,0373; −0,0162] | −0,0270 [−0,0372; −0,0170] |
+| Yoochoose 1/64 | −0,0018 [−0,0060; 0,0024] | −0,0973 [−0,1100; −0,0842] | −0,0955 [−0,1088; −0,0820] | −0,0971 [−0,1098; −0,0841] |
+
+- SASRec lặp lại mẫu hình của SR-GNN và BERT4Rec: Δ_K2 âm rõ, còn Δ_K1 ≈ 0 (`did.csv`, `h2.csv`, `standardized.csv`).
+- Mức suy giảm thêm chỉ xuất hiện ở d = 1 (sản phẩm cuối). Từ d ≥ 2, |Δ| ≤ 0,006 (`distance.csv`).
+- **Q-keep:** Δ_K2 là −0,374 (Diginetica) và −0,271 (Yoochoose); Δ_K3 là −0,480 và −0,677.
+- **H4** (`h4.csv`): (a) đạt. (b) không đạt: strip − keep trên K1 ∪ K2 là +0,133 (CI 90% [0,128; 0,137]) và +0,078 ([0,073; 0,082]).
+- **So với mô hình lõi** (`h3.csv`; Q-strip; Δ_K2 của SASRec trừ Δ_K2 của mô hình kia):
+  - So với SR-GNN: +0,014 [0,005; 0,023] (Diginetica); −0,007 [−0,017; 0,004] (Yoochoose).
+  - So với BERT4Rec: −0,017 [−0,027; −0,008] (Diginetica); −0,020 [−0,030; −0,009] (Yoochoose).
+- **Phép thử giả trên K0** (`ablation.json`): warm − long-tail = +0,012 [0,007; 0,017] ở Diginetica. Mức này lớn hơn |Δ_K1| nhưng nhỏ hơn |Δ_K2|. Ở Yoochoose là +0,011 [−0,000; 0,023]; CI chứa 0.
+
+**MRR@20, chỉ số phụ (D16)** (`runs/g5/did.csv`, `runs/g5_sasrec/did.csv`). Δ_K2 dưới Q-strip:
+
+| Tập | SR-GNN | BERT4Rec | SASRec |
+|---|---|---|---|
+| Diginetica | +0,0024 [−0,0023; 0,0070] | +0,0233 [0,0175; 0,0290] | +0,0254 [0,0188; 0,0319] |
+| Yoochoose 1/64 | −0,0742 [−0,0843; −0,0643] | −0,0718 [−0,0831; −0,0607] | −0,0912 [−0,1023; −0,0803] |
+
+- Ở Diginetica, **Δ_K2 tính theo MRR@20 ngược dấu với HR@20** ở BERT4Rec và SASRec. Bài phải nêu điều này.
+- Phân tích sơ bộ, chưa ghi thành tệp trong `runs/`, gợi ý nguyên nhân: đích lặp lại một sản phẩm đã có trong tiền tố. Khi xóa sản phẩm mới ở cuối, sản phẩm cũ đó lộ ra ở vị trí cuối. Cần kiểm bằng bảng khám phá riêng trước khi đưa số vào đây.

@@ -30,6 +30,7 @@ $PY -m recbole_adapter.make_atomic data/<ds> runs/<ds>/atomic   # tệp .inter c
 $PY -m p0b.tune configs/<ds>.json --model SRGNN     # D19 (trong tmux, skill gpu-run)
 $PY -m p0b.main configs/<ds>.json --model SRGNN     # G4: seed × strip/keep/ref với E* đóng băng (sau D28)
 $PY -m p0b.g5 configs/diginetica.json configs/yoochoose64.json   # G5: Δ_k, Holm, H4, khám phá → runs/g5/
+$PY -m p0b.g5 configs/diginetica.json configs/yoochoose64.json --models SASRec --out runs/g5_sasrec   # mô hình mở rộng, khám phá
 $PY -m p0b.run_toy configs/toy20.json                # chạy trọn dây chuyền với mô hình đồ chơi
 ```
 Job GPU dài: chạy trong `tmux`, dùng skill `gpu-run`. Chuẩn bị một tập dữ liệu thật: dùng skill `prep-data`.

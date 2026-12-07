@@ -1,0 +1,69 @@
+{
+ "time_utc": "2026-12-07T14:53:14Z",
+ "python": "3.11.18",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+ "config": {
+  "step": "G5",
+  "inputs_sha256": "cee6abfaf4bae77b556a9824070f4e0a5c95271718f4584d1b9bfe25b77dd438",
+  "n_inputs": 90,
+  "B": 10000,
+  "boot_seed": 0,
+  "eps": 0.01,
+  "metric_primary": "HR@20",
+  "models": [
+   "SASRec"
+  ],
+  "seeds": {
+   "diginetica/SASRec": {
+    "strip": [
+     1,
+     2,
+     3
+    ],
+    "keep": [
+     1,
+     2,
+     3
+    ],
+    "ref": [
+     1,
+     2,
+     3
+    ]
+   },
+   "yoochoose64/SASRec": {
+    "strip": [
+     1,
+     2,
+     3
+    ],
+    "keep": [
+     1,
+     2,
+     3
+    ],
+    "ref": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "sensitivity": {
+   "diginetica/SRGNN/strip": [
+    2
+   ]
+  },
+  "sec": 505.7,
+  "dataset": "diginetica"
+ },
+ "config_hash": "46eab9096ec09fb1",
+ "data": {
+  "hash_manifest": "d765a453aaea648c",
+  "hash_cold": "731d1a9a52d45e39",
+  "seed_cold": 4
+ },
+ "result_hash": "ffd6d346d4d175a0"
+}
