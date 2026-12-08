@@ -1,0 +1,14 @@
+﻿case,origin,item_raw,alias
+T1_2,natural,214500105,N1
+T1_2,lost,214500007,X
+T1_3,lost,214500007,X
+T1_3,lost,214500008,A4
+T1_3,natural_raw_removed,214500105,N1
+T2_2,natural,214500105,N1
+T2_2,cascade,214500008,A4
+T2_2,lost,214500007,X
+T2_3,natural,214500105,N1
+T2_3,cascade,214500004,A1
+T2_3,cascade,214500008,A4
+T2_3,cascade,214500302,L2
+T2_3,lost,214500007,X

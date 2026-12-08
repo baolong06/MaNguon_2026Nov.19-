@@ -1,0 +1,334 @@
+{
+  "task": "P0C weekly task 2",
+  "analysis_date_local": "2026-12-07",
+  "generated_utc": "2026-12-07T06:41:33.754009+00:00",
+  "scope": {
+    "dataset": "RetailRocket",
+    "order": "T1 filter_then_split",
+    "min_len": 2,
+    "min_count": 5,
+    "rho": 0,
+    "cutoff_ms": 1439835841871,
+    "clean_items": 46739,
+    "clean_events": 1074426,
+    "data_hash": "310e2345efd00fe4",
+    "category_validity": "Nonmissing categoryid as original P0C; category_tree membership reported separately without changing the source policy",
+    "group_definition": "Natural and Cascade item IDs on validation union test, same frozen split for both policies"
+  },
+  "policies": [
+    {
+      "policy": "a_past_only",
+      "group": "all_clean",
+      "n_items": 46739,
+      "n_known": 43542,
+      "n_unknown": 3197,
+      "n_categories": 904,
+      "coverage_pct": 93.15988788805922
+    },
+    {
+      "policy": "a_past_only",
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 197,
+      "n_unknown": 446,
+      "n_categories": 110,
+      "coverage_pct": 30.637636080870916
+    },
+    {
+      "policy": "a_past_only",
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 304,
+      "n_unknown": 46,
+      "n_categories": 172,
+      "coverage_pct": 86.85714285714286
+    },
+    {
+      "policy": "b_future_fallback",
+      "group": "all_clean",
+      "n_items": 46739,
+      "n_known": 44295,
+      "n_unknown": 2444,
+      "n_categories": 916,
+      "coverage_pct": 94.77096215152228
+    },
+    {
+      "policy": "b_future_fallback",
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 587,
+      "n_unknown": 56,
+      "n_categories": 213,
+      "coverage_pct": 91.29082426127528
+    },
+    {
+      "policy": "b_future_fallback",
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 313,
+      "n_unknown": 37,
+      "n_categories": 175,
+      "coverage_pct": 89.42857142857143
+    }
+  ],
+  "tree_validity_sensitivity": [
+    {
+      "policy": "a_past_only",
+      "group": "all_clean",
+      "n_items": 46739,
+      "n_valid": 43542,
+      "n_unknown_or_outside_tree": 3197,
+      "n_nonmissing_outside_tree": 0,
+      "n_valid_categories": 904,
+      "coverage_pct": 93.15988788805922
+    },
+    {
+      "policy": "a_past_only",
+      "group": "natural",
+      "n_items": 643,
+      "n_valid": 197,
+      "n_unknown_or_outside_tree": 446,
+      "n_nonmissing_outside_tree": 0,
+      "n_valid_categories": 110,
+      "coverage_pct": 30.637636080870916
+    },
+    {
+      "policy": "a_past_only",
+      "group": "cascade",
+      "n_items": 350,
+      "n_valid": 304,
+      "n_unknown_or_outside_tree": 46,
+      "n_nonmissing_outside_tree": 0,
+      "n_valid_categories": 172,
+      "coverage_pct": 86.85714285714286
+    },
+    {
+      "policy": "b_future_fallback",
+      "group": "all_clean",
+      "n_items": 46739,
+      "n_valid": 44295,
+      "n_unknown_or_outside_tree": 2444,
+      "n_nonmissing_outside_tree": 0,
+      "n_valid_categories": 916,
+      "coverage_pct": 94.77096215152228
+    },
+    {
+      "policy": "b_future_fallback",
+      "group": "natural",
+      "n_items": 643,
+      "n_valid": 587,
+      "n_unknown_or_outside_tree": 56,
+      "n_nonmissing_outside_tree": 0,
+      "n_valid_categories": 213,
+      "coverage_pct": 91.29082426127528
+    },
+    {
+      "policy": "b_future_fallback",
+      "group": "cascade",
+      "n_items": 350,
+      "n_valid": 313,
+      "n_unknown_or_outside_tree": 37,
+      "n_nonmissing_outside_tree": 0,
+      "n_valid_categories": 175,
+      "coverage_pct": 89.42857142857143
+    }
+  ],
+  "outside_tree_codes_in_full_metadata": [
+    "1046",
+    "1062",
+    "1123",
+    "1158",
+    "1319",
+    "1428",
+    "1446",
+    "1538",
+    "1571",
+    "1594",
+    "1597",
+    "1602",
+    "168",
+    "171",
+    "181",
+    "280",
+    "300",
+    "306",
+    "307",
+    "345",
+    "347",
+    "462",
+    "554",
+    "566",
+    "721",
+    "80",
+    "899",
+    "919",
+    "930",
+    "974"
+  ],
+  "multi_category": {
+    "full_metadata_multi_category_items": 23352,
+    "clean_multi_category_items": 3035,
+    "clean_items": 46739,
+    "multi_share_pct": 6.4935064935064934,
+    "code_count_distribution": {
+      "2": 2741,
+      "3": 274,
+      "4": 20
+    },
+    "group_counts": {
+      "other_clean": 2989,
+      "natural": 23,
+      "cascade": 23
+    },
+    "policy_a_known": 3033,
+    "policy_b_known": 3035,
+    "future_fallback_items": 2,
+    "known_but_only_one_past_code": 659,
+    "multiple_past_codes": 2374,
+    "conflicting_item_timestamp_groups": 0,
+    "snapshot_conflicting_items": 0,
+    "historical_alternative_comparisons": [
+      {
+        "alternative": "earliest_history_code",
+        "common_known_items": 3033,
+        "changed_category_items": 2336,
+        "all_different_items": 2338
+      },
+      {
+        "alternative": "latest_history_code",
+        "common_known_items": 3033,
+        "changed_category_items": 767,
+        "all_different_items": 769
+      },
+      {
+        "alternative": "mode_history_code",
+        "common_known_items": 3033,
+        "changed_category_items": 1464,
+        "all_different_items": 1466
+      },
+      {
+        "alternative": "mode_past_code",
+        "common_known_items": 3033,
+        "changed_category_items": 1879,
+        "all_different_items": 1879
+      }
+    ],
+    "multi_items_reproduced_when_history_codes_must_exist_in_tree": true
+  },
+  "reconciliation_904_916": {
+    "draft_cutoff_ms": 1439835832060,
+    "p0c_cutoff_ms": 1439835841871,
+    "cutoff_difference_ms": 9811,
+    "property_rows_between_cutoffs": 0,
+    "cleaned_item_sets_equal": true,
+    "natural_and_cascade_sets_equal": true,
+    "current_past_policy_vs_draft_item_mapping_differences": 0,
+    "draft_past_policy_reproduced_for_all_items": true,
+    "draft_category_count": 904,
+    "policy_a_category_count": 904,
+    "policy_b_category_count": 916,
+    "category_codes_added": [
+      "112",
+      "1150",
+      "129",
+      "1292",
+      "134",
+      "1354",
+      "1367",
+      "1411",
+      "266",
+      "486",
+      "563",
+      "662"
+    ],
+    "category_codes_removed": [],
+    "affected_fallback_items": 753,
+    "fallback_items_in_previously_present_categories": 729,
+    "fallback_items_in_new_categories": 24
+  },
+  "inputs": [
+    {
+      "role": "raw_properties",
+      "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\data\\raw\\retailrocket\\item_properties_part1.csv",
+      "bytes": 484315749,
+      "sha256": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81"
+    },
+    {
+      "role": "raw_properties",
+      "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\data\\raw\\retailrocket\\item_properties_part2.csv",
+      "bytes": 408929907,
+      "sha256": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5"
+    },
+    {
+      "role": "frozen_clean",
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\clean_rr_T1_5.csv",
+      "bytes": 42189750,
+      "sha256": "7bcb24e83fbebc49a31bdb3c482a9d7ae72e8badc9b021930a95340febc176dd"
+    },
+    {
+      "role": "cold_groups",
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\cold_rr_T1_5.csv",
+      "bytes": 2134272,
+      "sha256": "9acb6ebcb0121239ecbfdbab71cf45c2fa0be779511afedad04a9b9afc88071e"
+    },
+    {
+      "role": "reference_stats",
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\stats_rr.json",
+      "bytes": 19462,
+      "sha256": "1d2f739e13b5fdce6450bcfc43bb28d2295bdece3dfcb647d70d9a76a30b697d"
+    },
+    {
+      "role": "draft_archive",
+      "path": "C:\\Users\\LuongBaoLong\\Desktop\\P0_Bai_C_Ket_qua.zip",
+      "bytes": 2580627,
+      "sha256": "d94de0ef00bb60a0e7aa45bee899c7e9d22fccc0c1d1b3672639dcd63980cfa9"
+    },
+    {
+      "role": "draft_document",
+      "path": "C:\\Users\\LuongBaoLong\\Desktop\\baiC_draft.docx",
+      "bytes": 387405,
+      "sha256": "1b565fb845af9fc1ebe054fb356e6e3c255bee7f71d1957ea22a925c4021bbe5"
+    }
+  ],
+  "property_rows": [
+    {
+      "file": "item_properties_part1.csv",
+      "all_property_rows": 10999999,
+      "category_rows": 426305
+    },
+    {
+      "file": "item_properties_part2.csv",
+      "all_property_rows": 9275903,
+      "category_rows": 361909
+    }
+  ],
+  "source": {
+    "commit": "b2c42fd0eb479ed1a906bdbf2b20bd09945aa42c",
+    "modules": [
+      {
+        "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\p0c\\readers.py",
+        "sha256": "9de3514ea64f60211bd59c702630d45f456fdf383000b5faf8e2c233cba413de"
+      },
+      {
+        "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\p0base\\prep.py",
+        "sha256": "93af292c5e5d7e9de4aa17bec6dc139e95ff05d685d3039787abffdfba4f3948"
+      }
+    ],
+    "original_modules_modified": false,
+    "source_functions_monkey_patched": false
+  },
+  "independent_verification": {
+    "full_category_rows_from_raw_equal_independent_sql_rows": true,
+    "sql_mapping_equals_pandas_for_all_46739_items_both_policies": true,
+    "original_policy_b_equals_saved_item_map": true,
+    "original_data_hash_matches": true,
+    "draft_policy_a_all_item_mappings_reproduced": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "duckdb": "1.4.2"
+  },
+  "elapsed_seconds": 47.866
+}

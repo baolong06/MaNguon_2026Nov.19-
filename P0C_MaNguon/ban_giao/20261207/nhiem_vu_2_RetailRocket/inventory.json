@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "analysis_results.json",
+      "bytes": 9609,
+      "sha256": "220ac84e5a2b939a2fbfba931960ff1433148b76c11efb6702a4cb9476172d38"
+    },
+    {
+      "path": "analyze_retailrocket_policies.py",
+      "bytes": 18423,
+      "sha256": "d59be216aabae4aa5de2815f13310fe3160a60ac8839e98a66ef87bd264b58b5"
+    },
+    {
+      "path": "Bao_cao_Nhiem_vu_2_RetailRocket.pdf",
+      "bytes": 97670,
+      "sha256": "41e827476832f33818b317f4bb0e624115beb7fe7bb8f171ea6cdf85889bbbe8"
+    },
+    {
+      "path": "categories_added_by_fallback.csv",
+      "bytes": 391,
+      "sha256": "2507175ad492fef9eda6acd0a14115ce5fa9036e65e7bb9e83a9ce70fdf63c54"
+    },
+    {
+      "path": "draft_C4_category_stats.csv",
+      "bytes": 317,
+      "sha256": "7d768899df12d9a4f86da5e71d7552585e2556b6ffa170ad47913e9df7729d4f"
+    },
+    {
+      "path": "draft_retailrocket_category_snapshot.json",
+      "bytes": 255,
+      "sha256": "ce68721fb2e78c774cafa5f5dfb2c07874484e13d375800051813afafa487f7c"
+    },
+    {
+      "path": "item_policy_audit.csv",
+      "bytes": 2348631,
+      "sha256": "56c79f3b869bcd49a26006cac47cf4fcead3ac12f5a8785495e4ab47adddfd33"
+    },
+    {
+      "path": "multi_category_3035_items.csv",
+      "bytes": 313241,
+      "sha256": "e5a012ef61baadcb14e12d951ee8cf285a99769177dbf104cea17ec2c5e6af74"
+    },
+    {
+      "path": "multi_category_history_rows.csv",
+      "bytes": 1953719,
+      "sha256": "1e04a413031fae2138d58eda547037cacf489bcd9752a86739e6f538e572b569"
+    },
+    {
+      "path": "policy_comparison.csv",
+      "bytes": 429,
+      "sha256": "e66a0bfff471fd812ed67685387522ba4e47c52314e03dfe0a6c1539ee7d2bd8"
+    },
+    {
+      "path": "README_Nhiem_vu_2.md",
+      "bytes": 11803,
+      "sha256": "ec01a65864fd99dafa1a6205b9b227d23e93a1e729812640c93447d50634e1b8"
+    },
+    {
+      "path": "tree_validity_sensitivity.csv",
+      "bytes": 489,
+      "sha256": "09d70e1ecced9b228eea55e6b3a66bfaaa1e110c616506c5c7a447d4b540cde8"
+    },
+    {
+      "path": "verification_receipt.json",
+      "bytes": 938,
+      "sha256": "3fc8c05d6aa9aa19309dc00feffc4e0f8dafc8e70cc681ce2c59b482d72dad03"
+    }
+  ]
+}

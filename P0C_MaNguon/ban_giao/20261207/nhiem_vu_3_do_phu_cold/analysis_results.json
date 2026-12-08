@@ -1,0 +1,823 @@
+{
+  "task": 3,
+  "date_local": "2026-12-07",
+  "source_commit": "b2c42fd0eb479ed1a906bdbf2b20bd09945aa42c",
+  "definition": "Coverage of unique Natural/Cascade item IDs in validation union test; empty group is N/A",
+  "min_len": 2,
+  "min_count": 5,
+  "rho": 0,
+  "frozen_rr_source_metadata_cutoff": 1439835841871,
+  "cases": [
+    {
+      "dataset": "yc164",
+      "order": "T1_5",
+      "cutoff_ms": 1411921399613,
+      "n_events": 430565,
+      "n_items": 8163,
+      "natural": 11,
+      "cascade": 0
+    },
+    {
+      "dataset": "yc164",
+      "order": "T2_5",
+      "cutoff_ms": 1411919063162,
+      "n_events": 430581,
+      "n_items": 10218,
+      "natural": 662,
+      "cascade": 2125
+    },
+    {
+      "dataset": "dg",
+      "order": "T1_5",
+      "cutoff_ms": 1463011318165,
+      "n_events": 989204,
+      "n_items": 42171,
+      "natural": 238,
+      "cascade": 13
+    },
+    {
+      "dataset": "dg",
+      "order": "T2_5",
+      "cutoff_ms": 1463011335912,
+      "n_events": 999159,
+      "n_items": 63636,
+      "natural": 10036,
+      "cascade": 17331
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "cutoff_ms": 1439835841871,
+      "n_events": 1074426,
+      "n_items": 46739,
+      "natural": 643,
+      "cascade": 350
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "cutoff_ms": 1439856764850,
+      "n_events": 1094443,
+      "n_items": 71018,
+      "natural": 8194,
+      "cascade": 23068
+    }
+  ],
+  "coverage": [
+    {
+      "dataset": "yc164",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "valid_1_to_12_mode",
+      "branch_cutoff_ms": 1411921399613,
+      "metadata_cutoff_ms": null,
+      "group": "natural",
+      "n_items": 11,
+      "n_known": 7,
+      "n_unknown": 4,
+      "n_categories": 4,
+      "coverage_pct": 63.63636363636363,
+      "status": "defined"
+    },
+    {
+      "dataset": "yc164",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "valid_1_to_12_mode",
+      "branch_cutoff_ms": 1411921399613,
+      "metadata_cutoff_ms": null,
+      "group": "cascade",
+      "n_items": 0,
+      "n_known": 0,
+      "n_unknown": 0,
+      "n_categories": 0,
+      "coverage_pct": null,
+      "status": "N/A_empty_group"
+    },
+    {
+      "dataset": "yc164",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "valid_1_to_12_mode",
+      "branch_cutoff_ms": 1411919063162,
+      "metadata_cutoff_ms": null,
+      "group": "natural",
+      "n_items": 662,
+      "n_known": 615,
+      "n_unknown": 47,
+      "n_categories": 11,
+      "coverage_pct": 92.90030211480362,
+      "status": "defined"
+    },
+    {
+      "dataset": "yc164",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "valid_1_to_12_mode",
+      "branch_cutoff_ms": 1411919063162,
+      "metadata_cutoff_ms": null,
+      "group": "cascade",
+      "n_items": 2125,
+      "n_known": 2015,
+      "n_unknown": 110,
+      "n_categories": 12,
+      "coverage_pct": 94.82352941176471,
+      "status": "defined"
+    },
+    {
+      "dataset": "dg",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "nonmissing_mode",
+      "branch_cutoff_ms": 1463011318165,
+      "metadata_cutoff_ms": null,
+      "group": "natural",
+      "n_items": 238,
+      "n_known": 238,
+      "n_unknown": 0,
+      "n_categories": 117,
+      "coverage_pct": 100.0,
+      "status": "defined"
+    },
+    {
+      "dataset": "dg",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "nonmissing_mode",
+      "branch_cutoff_ms": 1463011318165,
+      "metadata_cutoff_ms": null,
+      "group": "cascade",
+      "n_items": 13,
+      "n_known": 13,
+      "n_unknown": 0,
+      "n_categories": 13,
+      "coverage_pct": 100.0,
+      "status": "defined"
+    },
+    {
+      "dataset": "dg",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "nonmissing_mode",
+      "branch_cutoff_ms": 1463011335912,
+      "metadata_cutoff_ms": null,
+      "group": "natural",
+      "n_items": 10036,
+      "n_known": 10036,
+      "n_unknown": 0,
+      "n_categories": 833,
+      "coverage_pct": 100.0,
+      "status": "defined"
+    },
+    {
+      "dataset": "dg",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "nonmissing_mode",
+      "branch_cutoff_ms": 1463011335912,
+      "metadata_cutoff_ms": null,
+      "group": "cascade",
+      "n_items": 17331,
+      "n_known": 17331,
+      "n_unknown": 0,
+      "n_categories": 938,
+      "coverage_pct": 100.0,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "b_fixed_T1_snapshot",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 587,
+      "n_unknown": 56,
+      "n_categories": 213,
+      "coverage_pct": 91.29082426127528,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "b_fixed_T1_snapshot",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 313,
+      "n_unknown": 37,
+      "n_categories": 175,
+      "coverage_pct": 89.42857142857143,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 197,
+      "n_unknown": 446,
+      "n_categories": 110,
+      "coverage_pct": 30.637636080870916,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 304,
+      "n_unknown": 46,
+      "n_categories": 172,
+      "coverage_pct": 86.85714285714286,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 587,
+      "n_unknown": 56,
+      "n_categories": 213,
+      "coverage_pct": 91.29082426127528,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 313,
+      "n_unknown": 37,
+      "n_categories": 175,
+      "coverage_pct": 89.42857142857143,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 197,
+      "n_unknown": 446,
+      "n_categories": 110,
+      "coverage_pct": 30.637636080870916,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 304,
+      "n_unknown": 46,
+      "n_categories": 172,
+      "coverage_pct": 86.85714285714286,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 643,
+      "n_known": 587,
+      "n_unknown": 56,
+      "n_categories": 213,
+      "coverage_pct": 91.29082426127528,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439835841871,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 350,
+      "n_known": 313,
+      "n_unknown": 37,
+      "n_categories": 175,
+      "coverage_pct": 89.42857142857143,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "b_fixed_T1_snapshot",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 8194,
+      "n_known": 6620,
+      "n_unknown": 1574,
+      "n_categories": 677,
+      "coverage_pct": 80.79082255308762,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "source_compatible",
+      "policy": "b_fixed_T1_snapshot",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 23068,
+      "n_known": 20245,
+      "n_unknown": 2823,
+      "n_categories": 862,
+      "coverage_pct": 87.76226807698977,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 8194,
+      "n_known": 5004,
+      "n_unknown": 3190,
+      "n_categories": 588,
+      "coverage_pct": 61.06907493287772,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 23068,
+      "n_known": 19780,
+      "n_unknown": 3288,
+      "n_categories": 855,
+      "coverage_pct": 85.74648864227501,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "natural",
+      "n_items": 8194,
+      "n_known": 6620,
+      "n_unknown": 1574,
+      "n_categories": 677,
+      "coverage_pct": 80.79082255308762,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "fixed_T1_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439835841871,
+      "group": "cascade",
+      "n_items": 23068,
+      "n_known": 20245,
+      "n_unknown": 2823,
+      "n_categories": 862,
+      "coverage_pct": 87.76226807698977,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439856764850,
+      "group": "natural",
+      "n_items": 8194,
+      "n_known": 5004,
+      "n_unknown": 3190,
+      "n_categories": 588,
+      "coverage_pct": 61.06907493287772,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "a_past_only",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439856764850,
+      "group": "cascade",
+      "n_items": 23068,
+      "n_known": 19780,
+      "n_unknown": 3288,
+      "n_categories": 855,
+      "coverage_pct": 85.74648864227501,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439856764850,
+      "group": "natural",
+      "n_items": 8194,
+      "n_known": 6620,
+      "n_unknown": 1574,
+      "n_categories": 677,
+      "coverage_pct": 80.79082255308762,
+      "status": "defined"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "min_count": 5,
+      "panel": "branch_cutoff",
+      "policy": "b_future_fallback",
+      "branch_cutoff_ms": 1439856764850,
+      "metadata_cutoff_ms": 1439856764850,
+      "group": "cascade",
+      "n_items": 23068,
+      "n_known": 20245,
+      "n_unknown": 2823,
+      "n_categories": 862,
+      "coverage_pct": 87.76226807698977,
+      "status": "defined"
+    }
+  ],
+  "rr_mapping_summaries": [
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "metadata_scope": "fixed_T1_cutoff",
+      "policy": "a_past_only",
+      "cutoff_ms": 1439835841871,
+      "n_items": 46739,
+      "n_known": 43542,
+      "n_unknown": 3197,
+      "n_categories": 904,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "metadata_scope": "fixed_T1_cutoff",
+      "policy": "b_future_fallback",
+      "cutoff_ms": 1439835841871,
+      "n_items": 46739,
+      "n_known": 44295,
+      "n_unknown": 2444,
+      "n_categories": 916,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "metadata_scope": "branch_cutoff",
+      "policy": "a_past_only",
+      "cutoff_ms": 1439835841871,
+      "n_items": 46739,
+      "n_known": 43542,
+      "n_unknown": 3197,
+      "n_categories": 904,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "metadata_scope": "branch_cutoff",
+      "policy": "b_future_fallback",
+      "cutoff_ms": 1439835841871,
+      "n_items": 46739,
+      "n_known": 44295,
+      "n_unknown": 2444,
+      "n_categories": 916,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "metadata_scope": "fixed_T1_cutoff",
+      "policy": "a_past_only",
+      "cutoff_ms": 1439835841871,
+      "n_items": 71018,
+      "n_known": 62430,
+      "n_unknown": 8588,
+      "n_categories": 974,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "metadata_scope": "fixed_T1_cutoff",
+      "policy": "b_future_fallback",
+      "cutoff_ms": 1439835841871,
+      "n_items": 71018,
+      "n_known": 64662,
+      "n_unknown": 6356,
+      "n_categories": 994,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "metadata_scope": "branch_cutoff",
+      "policy": "a_past_only",
+      "cutoff_ms": 1439856764850,
+      "n_items": 71018,
+      "n_known": 62430,
+      "n_unknown": 8588,
+      "n_categories": 974,
+      "known_outside_tree": 0
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "metadata_scope": "branch_cutoff",
+      "policy": "b_future_fallback",
+      "cutoff_ms": 1439856764850,
+      "n_items": 71018,
+      "n_known": 64662,
+      "n_unknown": 6356,
+      "n_categories": 994,
+      "known_outside_tree": 0
+    }
+  ],
+  "rr_snapshot_cutoff_checks": [
+    {
+      "order": "T1_5",
+      "policy": "a_past_only",
+      "n_cold_items": 993,
+      "mapping_differences": 0
+    },
+    {
+      "order": "T1_5",
+      "policy": "b_future_fallback",
+      "n_cold_items": 993,
+      "mapping_differences": 0
+    },
+    {
+      "order": "T2_5",
+      "policy": "a_past_only",
+      "n_cold_items": 31262,
+      "mapping_differences": 0
+    },
+    {
+      "order": "T2_5",
+      "policy": "b_future_fallback",
+      "n_cold_items": 31262,
+      "mapping_differences": 0
+    }
+  ],
+  "verification": [
+    {
+      "dataset": "yc164",
+      "order": "T1_5",
+      "cold_lists_recomputed_from_raw": true,
+      "all_item_category_mapping_matches_independent_counter": true,
+      "data_hash": "4682cf31f2d9d885"
+    },
+    {
+      "dataset": "yc164",
+      "order": "T2_5",
+      "cold_lists_recomputed_from_raw": true,
+      "all_item_category_mapping_matches_independent_counter": true,
+      "data_hash": "3e97d0a2620c8082"
+    },
+    {
+      "dataset": "dg",
+      "order": "T1_5",
+      "cold_lists_recomputed_from_raw": true,
+      "all_item_category_mapping_matches_independent_counter": true,
+      "data_hash": "eafa42187df10f95"
+    },
+    {
+      "dataset": "dg",
+      "order": "T2_5",
+      "cold_lists_recomputed_from_raw": true,
+      "all_item_category_mapping_matches_independent_counter": true,
+      "data_hash": "b19c86f1282db49e"
+    },
+    {
+      "dataset": "rr",
+      "order": "T1_5",
+      "cold_lists_recomputed_from_raw": true,
+      "all_item_category_mapping_matches_independent_counter": true,
+      "data_hash": "310e2345efd00fe4"
+    },
+    {
+      "dataset": "rr",
+      "order": "T2_5",
+      "cold_lists_recomputed_from_raw": true,
+      "all_item_category_mapping_matches_independent_counter": true,
+      "data_hash": "2a57987d6cf6436b"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\stats_rr.json",
+      "sha256": "1d2f739e13b5fdce6450bcfc43bb28d2295bdece3dfcb647d70d9a76a30b697d",
+      "bytes": 19462
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\data\\raw\\retailrocket\\category_tree.csv",
+      "sha256": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b",
+      "bytes": 14454
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\data\\raw\\_provenance\\full-dataset-verification.json",
+      "sha256": "41b17a2fb0537c587712625de37f8c0f7b79635faaaae16bccbb7002c18e7955",
+      "bytes": 7793
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\data\\raw\\retailrocket\\item_properties_part1.csv",
+      "sha256": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+      "bytes": 484315749
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\P0C_MaNguon\\code_C\\data\\raw\\retailrocket\\item_properties_part2.csv",
+      "sha256": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5",
+      "bytes": 408929907
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\raw_yc164.csv",
+      "sha256": "51e8c74015bb8ca183d6c4d33aee6d1af1c87181d136e6f48dba8c0cd5a96726",
+      "bytes": 17730523
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\clean_yc164_T1_5.csv",
+      "sha256": "42a5db72595e996a3090771e7603eb626e3a0001af00ed48713b3230919f0e86",
+      "bytes": 18039174
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\manifest_yc164_T1_5.csv",
+      "sha256": "5f00df112ffa221d54030bd9b77c73044f10bbfb98877fdb8ee6b36e76a47d32",
+      "bytes": 2991103
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\cold_yc164_T1_5.csv",
+      "sha256": "efad45e505946ff5943cc36ac4216554980c95fe30dc920d7e465e53dba2cf66",
+      "bytes": 148546
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\clean_yc164_T2_5.csv",
+      "sha256": "6b0c91ff0df332433e183ad744bb195cc5ff72e982f49f69138d961bc9cd3c71",
+      "bytes": 18037489
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\manifest_yc164_T2_5.csv",
+      "sha256": "2cc2dcd42515563280bd660be97128a5bdd6d709b561927e5887ed1268f71801",
+      "bytes": 3162402
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\yc164\\cold_yc164_T2_5.csv",
+      "sha256": "754717653c982f14fca56db67baf4ad942bbca818fa60e9ebff4d8bc719836f4",
+      "bytes": 178378
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\raw_dg.csv",
+      "sha256": "b726eae7c70d62abb7fd82cb35125ef27d279e5e935b57bf72499dcf4be52285",
+      "bytes": 39326242
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\clean_dg_T1_5.csv",
+      "sha256": "f293af063585ea7a87fe469a404231ced624d273a2ad3383b6a7f45d3d6c3720",
+      "bytes": 37229345
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\manifest_dg_T1_5.csv",
+      "sha256": "b4e031ac9994572855c5c10e64dae633e2eea929611da85015359c96f54bf7aa",
+      "bytes": 5642058
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\cold_dg_T1_5.csv",
+      "sha256": "6a83636514ede5e18fccb0d3497d5da2527fa5879ecd8a09f5f7bce51ddea0e3",
+      "bytes": 899027
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\clean_dg_T2_5.csv",
+      "sha256": "eb79d709c342dd1519391000d317ce93421d6e6d63274331e7b294721f522c43",
+      "bytes": 37603328
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\manifest_dg_T2_5.csv",
+      "sha256": "6a5b3c888f5b9f68d9814ebe47ea215e2b39a10c430762bcb8144ec374a98c25",
+      "bytes": 6190259
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\dg\\cold_dg_T2_5.csv",
+      "sha256": "e063be1013d591981a33ae5fe8609ac8c133ea0a15d9ae97e7069c52687afce9",
+      "bytes": 1176848
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\raw_rr.csv",
+      "sha256": "4040cd8b70523f8fea321d801e8c7cc58a7ee311bf167d13945b7401864a88d2",
+      "bytes": 88348097
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\clean_rr_T1_5.csv",
+      "sha256": "7bcb24e83fbebc49a31bdb3c482a9d7ae72e8badc9b021930a95340febc176dd",
+      "bytes": 42189750
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\manifest_rr_T1_5.csv",
+      "sha256": "ad432f3ca436a49325bbe76ab0c15034857edb48d3b650753d365019d52c60a7",
+      "bytes": 8582719
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\cold_rr_T1_5.csv",
+      "sha256": "9acb6ebcb0121239ecbfdbab71cf45c2fa0be779511afedad04a9b9afc88071e",
+      "bytes": 2134272
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\clean_rr_T2_5.csv",
+      "sha256": "cc444ed6bb677bee4e78e0fac34c61024e5f74005cde1be1a1043359484063c4",
+      "bytes": 42942927
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\manifest_rr_T2_5.csv",
+      "sha256": "dbffb6af3a3c773bf22e23d39bf24a7f477a9d136e68cb2b94daf8fc121838e8",
+      "bytes": 10845894
+    },
+    {
+      "path": "D:\\MaNguon_2026Nov.19-\\execution_runs\\20261129\\P0C\\rr\\cold_rr_T2_5.csv",
+      "sha256": "2a877ee6cc1614503a4aa7a1bc77d7726bfdd6248f7ed728ff1e64588c5fb66a",
+      "bytes": 2403151
+    }
+  ],
+  "source_modified": false,
+  "environment": {
+    "python": "3.11.9",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "duckdb": "1.4.2"
+  }
+}

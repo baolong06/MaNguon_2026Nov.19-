@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "case": "T1_2",
+  "n_sessions": 19,
+  "n_instances_valid_test": 10,
+  "differences": [],
+  "scope": "ID/sequence/fold/instance round trip; not a neural-model evaluation"
+}

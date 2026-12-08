@@ -1,0 +1,150 @@
+{
+  "date_local": "2026-12-07",
+  "files": [
+    {
+      "path": "adapter_example/instances.csv",
+      "bytes": 230,
+      "sha256": "9db03826cd80f6dbd8b369ce76f2b5d0fb72e626007922f816af4e147635189a"
+    },
+    {
+      "path": "adapter_example/item_map.csv",
+      "bytes": 181,
+      "sha256": "dca1e2f690d4f731fca525e449525a5b56bd83b3f76a9159dd562624e7f12fdd"
+    },
+    {
+      "path": "adapter_example/sessions.csv",
+      "bytes": 457,
+      "sha256": "5386e18fddcddc100508a3ac890ee6dd7dfa06f5a0c35b26c71c6ac21b4eb1e5"
+    },
+    {
+      "path": "Bao_cao_Nhiem_vu_1_Toy20.pdf",
+      "bytes": 91558,
+      "sha256": "d3698cb3b66fac4bd1869e8b0b3bb706c7b69c1382e9409198f60d0ff0d127fc"
+    },
+    {
+      "path": "check_acceptance.py",
+      "bytes": 2508,
+      "sha256": "4a5a49a1c71f86edcc45d0d6a49326654a806ab040337d5aabea0fc08704a404"
+    },
+    {
+      "path": "check_adapter_roundtrip.py",
+      "bytes": 3698,
+      "sha256": "8b048fb84d4af95eafe23f20a3b4b48173908c759937d68c2d0eb43cdaf4cf8a"
+    },
+    {
+      "path": "CONTRACT.md",
+      "bytes": 2097,
+      "sha256": "145fcfa8d0004a001d8174dc0d8f911f3e2263e548b91a2863b245a2395c9eb5"
+    },
+    {
+      "path": "expected/cold_lists.csv",
+      "bytes": 375,
+      "sha256": "0982d298a00a2215cd91287a86bbc89964a4a961f18c2e545b0fe677704f0ffe"
+    },
+    {
+      "path": "expected/event_snapshots.csv",
+      "bytes": 113243,
+      "sha256": "1b54d98bb59431f5e1444b9cdf647254ff75f6f5d50fbaaff2e9811a9a849234"
+    },
+    {
+      "path": "expected/instances.csv",
+      "bytes": 8075,
+      "sha256": "ab8adf5347ef92895c0f1d36b1a675a8d227f877b35b0e12145a6e1c77f3c106"
+    },
+    {
+      "path": "expected/manifests.csv",
+      "bytes": 2467,
+      "sha256": "98ba6425b6570757f7f946edda4c4cba32e9d3ca127b4ec3a71ef7d585978e90"
+    },
+    {
+      "path": "expected/observations.json",
+      "bytes": 328120,
+      "sha256": "e04776bdf264d63108ac2571610dad10b0ef1415ba29f84f0945fb715f06b205"
+    },
+    {
+      "path": "expected/session_sequences.csv",
+      "bytes": 2110,
+      "sha256": "be55ea1ddfc56bd212cb7e680ca6c2d391e308dce3e3257f96ee0662bb2d612b"
+    },
+    {
+      "path": "expected/step_counts.csv",
+      "bytes": 1969,
+      "sha256": "7806c0ceba87ba4965abf93f09f626eca54ac46a3168db0d430fef395a7288a7"
+    },
+    {
+      "path": "export_p0c_observations.py",
+      "bytes": 4895,
+      "sha256": "ddb2aa97fc7a0450573b775ea7e1737e6c4ccbcc442cdc55117417a7af94ef76"
+    },
+    {
+      "path": "golden_provenance.json",
+      "bytes": 557,
+      "sha256": "5d5e5fda34816783cf9e05dcdb60173b49e2a412c31b43390b7c9ce8920c4cf0"
+    },
+    {
+      "path": "item_aliases.csv",
+      "bytes": 200,
+      "sha256": "8fea22e4e59cddc7661f81e31035c9da93cc8a5c11331f6d23e89566495b7b2f"
+    },
+    {
+      "path": "README_Toy20.md",
+      "bytes": 8982,
+      "sha256": "f8a31bde88870e7d4d1f147dcc38626d62c19a28d830c63ddae8d0b4012d9eec"
+    },
+    {
+      "path": "reference/build_golden_reference.py",
+      "bytes": 10846,
+      "sha256": "37cfff96aaed40f7f69226cf69aaaaafa552f3e6554ca0e4d16a8211da9f82ef"
+    },
+    {
+      "path": "requirements_exporter.txt",
+      "bytes": 30,
+      "sha256": "32fc22b09080bfb5d54ec1d22284dea3fa85e0742a7cb51eecd8448f66ed2cda"
+    },
+    {
+      "path": "test_acceptance_checker.py",
+      "bytes": 2146,
+      "sha256": "a165194f6d5ed13144b1dd54556d45f8fece42aaae5d40f2486d2b43bed49535"
+    },
+    {
+      "path": "verification/adapter_control_result.json",
+      "bytes": 200,
+      "sha256": "1a856e756af323e8e5a8d2d4d4ed69c566038e77c17746222c765003986750d3"
+    },
+    {
+      "path": "verification/adapter_negative_controls.json",
+      "bytes": 1340,
+      "sha256": "3de57bb2c649baf5163185b5288b8132de188b8093245e4440258c40000401aa"
+    },
+    {
+      "path": "verification/checker_negative_controls.log",
+      "bytes": 1367,
+      "sha256": "449c32a9d8d54fb458027cc853c0b4396542bd60bc137e89b297e67647db9226"
+    },
+    {
+      "path": "verification/final_receipt.json",
+      "bytes": 539,
+      "sha256": "29d6684975b7d607a0a72173b6111799c03935a4cc1ee85b0c9362a8877f7ca9"
+    },
+    {
+      "path": "verification/original_P0C_18_tests.log",
+      "bytes": 101,
+      "sha256": "d61f15f316c98d0f46063e31efdaf801787336d6953d65a3facb182b1d4e2e3e"
+    },
+    {
+      "path": "verification/p0c_acceptance_result.json",
+      "bytes": 240,
+      "sha256": "b8681d0e8c2c7b8ecc785a9c039534cc7e9172a7d1913094668c802cc204f067"
+    },
+    {
+      "path": "verification/p0c_actual.json",
+      "bytes": 328120,
+      "sha256": "e04776bdf264d63108ac2571610dad10b0ef1415ba29f84f0945fb715f06b205"
+    },
+    {
+      "path": "yoochoose-clicks-toy20.dat",
+      "bytes": 2476,
+      "sha256": "6c5f50ee892762657a079c6342ce788def70c4178374c00a942b4c67ce4b4050"
+    }
+  ]
+}

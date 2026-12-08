@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "cases": [
+    "T1_2",
+    "T1_3",
+    "T2_2",
+    "T2_3"
+  ],
+  "reader_rows": 61,
+  "compared": "all reader events, filter substages, final events, manifests, cold IDs and instances",
+  "differences": []
+}

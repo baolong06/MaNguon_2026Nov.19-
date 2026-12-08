@@ -1,0 +1,281 @@
+{
+  "T1_2": {
+    "summary": {
+      "n_events": 59,
+      "n_sessions": 19,
+      "n_items": 12,
+      "n_train_sessions": 15,
+      "n_valid_sessions": 2,
+      "n_test_sessions": 2,
+      "n_train_dropped_sessions": 0,
+      "n_train_instances": 30,
+      "n_valid_instances": 4,
+      "n_test_instances": 6
+    },
+    "cold": {
+      "natural": [
+        "N1"
+      ],
+      "cascade": [],
+      "lost": [
+        "X"
+      ],
+      "natural_raw_removed": []
+    },
+    "stages": [
+      {
+        "stage": "round_1_after_short_sessions",
+        "n_events": 60,
+        "n_sessions": 19,
+        "n_items": 13
+      },
+      {
+        "stage": "round_1_after_rare_items",
+        "n_events": 59,
+        "n_sessions": 19,
+        "n_items": 12
+      },
+      {
+        "stage": "round_1_after_short_sessions_again",
+        "n_events": 59,
+        "n_sessions": 19,
+        "n_items": 12
+      },
+      {
+        "stage": "round_2_after_short_sessions",
+        "n_events": 59,
+        "n_sessions": 19,
+        "n_items": 12
+      },
+      {
+        "stage": "round_2_after_rare_items",
+        "n_events": 59,
+        "n_sessions": 19,
+        "n_items": 12
+      },
+      {
+        "stage": "round_2_after_short_sessions_again",
+        "n_events": 59,
+        "n_sessions": 19,
+        "n_items": 12
+      }
+    ]
+  },
+  "T1_3": {
+    "summary": {
+      "n_events": 53,
+      "n_sessions": 17,
+      "n_items": 10,
+      "n_train_sessions": 13,
+      "n_valid_sessions": 2,
+      "n_test_sessions": 2,
+      "n_train_dropped_sessions": 0,
+      "n_train_instances": 28,
+      "n_valid_instances": 3,
+      "n_test_instances": 5
+    },
+    "cold": {
+      "natural": [],
+      "cascade": [],
+      "lost": [
+        "X",
+        "A4"
+      ],
+      "natural_raw_removed": [
+        "N1"
+      ]
+    },
+    "stages": [
+      {
+        "stage": "round_1_after_short_sessions",
+        "n_events": 60,
+        "n_sessions": 19,
+        "n_items": 13
+      },
+      {
+        "stage": "round_1_after_rare_items",
+        "n_events": 55,
+        "n_sessions": 19,
+        "n_items": 10
+      },
+      {
+        "stage": "round_1_after_short_sessions_again",
+        "n_events": 53,
+        "n_sessions": 17,
+        "n_items": 10
+      },
+      {
+        "stage": "round_2_after_short_sessions",
+        "n_events": 53,
+        "n_sessions": 17,
+        "n_items": 10
+      },
+      {
+        "stage": "round_2_after_rare_items",
+        "n_events": 53,
+        "n_sessions": 17,
+        "n_items": 10
+      },
+      {
+        "stage": "round_2_after_short_sessions_again",
+        "n_events": 53,
+        "n_sessions": 17,
+        "n_items": 10
+      }
+    ]
+  },
+  "T2_2": {
+    "summary": {
+      "n_events": 57,
+      "n_sessions": 18,
+      "n_items": 12,
+      "n_train_sessions": 14,
+      "n_valid_sessions": 2,
+      "n_test_sessions": 2,
+      "n_train_dropped_sessions": 1,
+      "n_train_instances": 29,
+      "n_valid_instances": 4,
+      "n_test_instances": 6
+    },
+    "cold": {
+      "natural": [
+        "N1"
+      ],
+      "cascade": [
+        "A4"
+      ],
+      "lost": [
+        "X"
+      ],
+      "natural_raw_removed": []
+    },
+    "stages": [
+      {
+        "stage": "before_split_after_short_sessions",
+        "n_events": 60,
+        "n_sessions": 19,
+        "n_items": 13
+      },
+      {
+        "stage": "train_before_iterative_filter",
+        "n_events": 46,
+        "n_sessions": 15,
+        "n_items": 12
+      },
+      {
+        "stage": "round_1_after_short_sessions",
+        "n_events": 46,
+        "n_sessions": 15,
+        "n_items": 12
+      },
+      {
+        "stage": "round_1_after_rare_items",
+        "n_events": 44,
+        "n_sessions": 15,
+        "n_items": 10
+      },
+      {
+        "stage": "round_1_after_short_sessions_again",
+        "n_events": 43,
+        "n_sessions": 14,
+        "n_items": 10
+      },
+      {
+        "stage": "round_2_after_short_sessions",
+        "n_events": 43,
+        "n_sessions": 14,
+        "n_items": 10
+      },
+      {
+        "stage": "round_2_after_rare_items",
+        "n_events": 43,
+        "n_sessions": 14,
+        "n_items": 10
+      },
+      {
+        "stage": "round_2_after_short_sessions_again",
+        "n_events": 43,
+        "n_sessions": 14,
+        "n_items": 10
+      }
+    ]
+  },
+  "T2_3": {
+    "summary": {
+      "n_events": 53,
+      "n_sessions": 18,
+      "n_items": 12,
+      "n_train_sessions": 14,
+      "n_valid_sessions": 2,
+      "n_test_sessions": 2,
+      "n_train_dropped_sessions": 1,
+      "n_train_instances": 25,
+      "n_valid_instances": 4,
+      "n_test_instances": 6
+    },
+    "cold": {
+      "natural": [
+        "N1"
+      ],
+      "cascade": [
+        "A1",
+        "A4",
+        "L2"
+      ],
+      "lost": [
+        "X"
+      ],
+      "natural_raw_removed": []
+    },
+    "stages": [
+      {
+        "stage": "before_split_after_short_sessions",
+        "n_events": 60,
+        "n_sessions": 19,
+        "n_items": 13
+      },
+      {
+        "stage": "train_before_iterative_filter",
+        "n_events": 46,
+        "n_sessions": 15,
+        "n_items": 12
+      },
+      {
+        "stage": "round_1_after_short_sessions",
+        "n_events": 46,
+        "n_sessions": 15,
+        "n_items": 12
+      },
+      {
+        "stage": "round_1_after_rare_items",
+        "n_events": 40,
+        "n_sessions": 15,
+        "n_items": 8
+      },
+      {
+        "stage": "round_1_after_short_sessions_again",
+        "n_events": 39,
+        "n_sessions": 14,
+        "n_items": 8
+      },
+      {
+        "stage": "round_2_after_short_sessions",
+        "n_events": 39,
+        "n_sessions": 14,
+        "n_items": 8
+      },
+      {
+        "stage": "round_2_after_rare_items",
+        "n_events": 39,
+        "n_sessions": 14,
+        "n_items": 8
+      },
+      {
+        "stage": "round_2_after_short_sessions_again",
+        "n_events": 39,
+        "n_sessions": 14,
+        "n_items": 8
+      }
+    ]
+  }
+}

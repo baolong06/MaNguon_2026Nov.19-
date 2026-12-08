@@ -1,0 +1,38 @@
+[
+  {
+    "control": "missing_natural_target",
+    "rejected": true,
+    "result": {
+      "passed": false,
+      "case": "T1_2",
+      "n_sessions": 19,
+      "n_instances_valid_test": 8,
+      "differences": [
+        "$.instances: expected 10 rows, got 8",
+        "$.instances[5].fold: expected 'test', got 'valid'",
+        "$.instances[5].prefix: expected 3 rows, got 1",
+        "$.instances[5].prefix[0]: expected 214500104, got 214500302",
+        "$.instances[5].session_raw: expected 20, got 17",
+        "$.instances[5].target: expected 214500105, got 214500303",
+        "$.instances[6].prefix: expected 1 rows, got 2",
+        "$.instances[6].target: expected 214500303, got 214500301",
+        "$.instances[7].prefix[0]: expected 214500302, got 214500008",
+        "$.instances[7].prefix[1]: expected 214500303, got 214500105",
+        "$.instances[7].session_raw: expected 17, got 18",
+        "$.instances[7].target: expected 214500301, got 214500004"
+      ],
+      "scope": "ID/sequence/fold/instance round trip; not a neural-model evaluation"
+    }
+  },
+  {
+    "control": "padding_exported_as_item",
+    "rejected": true,
+    "result": {
+      "passed": false,
+      "case": "T1_2",
+      "differences": [
+        "remove padding 0 before exporting observations"
+      ]
+    }
+  }
+]

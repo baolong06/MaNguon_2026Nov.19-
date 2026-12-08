@@ -1,0 +1,13 @@
+{
+  "date_local": "2026-12-07",
+  "six_dataset_order_cases": true,
+  "source_compatible_rows": 12,
+  "rr_branch_policy_rows": 8,
+  "total_policy_rows": 28,
+  "all_28_rows_recomputed_from_item_audit": true,
+  "empty_group_is_NA": true,
+  "delivered_script_replay_matches_all_JSON_fields_and_5_CSVs": true,
+  "pdf_pages": 3,
+  "pdf_visual_inspection": "passed",
+  "source_checkout_clean": true
+}

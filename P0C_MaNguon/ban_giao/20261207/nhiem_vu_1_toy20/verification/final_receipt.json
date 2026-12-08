@@ -1,0 +1,16 @@
+{
+  "date_local": "2026-12-07",
+  "source_commit": "b2c42fd0eb479ed1a906bdbf2b20bd09945aa42c",
+  "cases_matched": 4,
+  "source_tests_passed": 18,
+  "checker_tests_passed": 11,
+  "adapter_positive_control_passed": true,
+  "adapter_negative_controls_rejected": 2,
+  "portable_oracle_rebuild_matches_all_7_golden_files": true,
+  "pdf_pages": 4,
+  "pdf_visual_inspection": "passed",
+  "source_checkout_clean": true,
+  "actual_Thong_San_converter_tested": false,
+  "sent_to_San": false,
+  "delivery": "Deferred at user request"
+}
