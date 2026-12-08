@@ -1,0 +1,9 @@
+﻿dataset,order,metadata_scope,policy,cutoff_ms,n_items,n_known,n_unknown,n_categories,known_outside_tree
+rr,T1_5,fixed_T1_cutoff,a_past_only,1439835841871,46739,43542,3197,904,0
+rr,T1_5,fixed_T1_cutoff,b_future_fallback,1439835841871,46739,44295,2444,916,0
+rr,T1_5,branch_cutoff,a_past_only,1439835841871,46739,43542,3197,904,0
+rr,T1_5,branch_cutoff,b_future_fallback,1439835841871,46739,44295,2444,916,0
+rr,T2_5,fixed_T1_cutoff,a_past_only,1439835841871,71018,62430,8588,974,0
+rr,T2_5,fixed_T1_cutoff,b_future_fallback,1439835841871,71018,64662,6356,994,0
+rr,T2_5,branch_cutoff,a_past_only,1439856764850,71018,62430,8588,974,0
+rr,T2_5,branch_cutoff,b_future_fallback,1439856764850,71018,64662,6356,994,0

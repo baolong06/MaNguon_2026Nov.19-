@@ -1,0 +1,7 @@
+{
+  "cutoff_ms": 1439835832060,
+  "items_with_conflicting_values_at_snapshot_timestamp": 0,
+  "items_with_multiple_valid_categories_in_history": 3035,
+  "policy": "latest_categoryid_at_or_before_train_cutoff",
+  "status": "provisional_pending_approval"
+}

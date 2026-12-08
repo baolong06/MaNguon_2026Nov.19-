@@ -1,0 +1,60 @@
+{
+  "date_local": "2026-12-07",
+  "files": [
+    {
+      "path": "analysis_results.json",
+      "bytes": 24175,
+      "sha256": "8aed4a0459340065138f04aef09b19b5c0a56ca813463d1352c451076900d0b4"
+    },
+    {
+      "path": "analyze_task3_coverage.py",
+      "bytes": 11717,
+      "sha256": "bb6f59634fe9909a72edb3eb39b545a7c91c63a8e14c4ea9d128e0954eec9dfd"
+    },
+    {
+      "path": "Bao_cao_Nhiem_vu_3_Do_phu_cold.pdf",
+      "bytes": 89596,
+      "sha256": "2c1ff3052a1746edd6ca4b5de2b9079bfc32e79bb0d0351f3911a1f43babcf92"
+    },
+    {
+      "path": "cold_item_category_audit.csv",
+      "bytes": 17592499,
+      "sha256": "0270ff1761a0c0cbe1704aff12b5144f5a4ef883a81e0a8fffea03df740a0030"
+    },
+    {
+      "path": "coverage_all_policies.csv",
+      "bytes": 3416,
+      "sha256": "b442c64a1ae59215355bc7ce785b075eb61b060a2b4e46f332a323c4c126af51"
+    },
+    {
+      "path": "coverage_RR_per_branch_cutoff.csv",
+      "bytes": 1100,
+      "sha256": "f845a5a12a5219d935c72206030dd8595198c97bba4c0587f375c524b3dd0ed5"
+    },
+    {
+      "path": "coverage_source_compatible.csv",
+      "bytes": 1484,
+      "sha256": "9f00818c7b73e1c3529fb0607c60133cea519baef0874e320776e54f45a83061"
+    },
+    {
+      "path": "README_Do_phu_cold.md",
+      "bytes": 5364,
+      "sha256": "4f5adafa85f1ff32d4ed708c514217d8f78266d651173e19c66c19c06652452c"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 45,
+      "sha256": "6e6aafe1be8f68e6856514965bf368a3a8a5a65a4f7f0c87df3b87b02546b5e9"
+    },
+    {
+      "path": "RR_mapping_summaries.csv",
+      "bytes": 716,
+      "sha256": "58e2f427231d38c22d2f078083b28220f9dad1eed14288f7eeef399a64530530"
+    },
+    {
+      "path": "verification_receipt.json",
+      "bytes": 405,
+      "sha256": "fe0c39984177b00cd130f4114df723e67ad366cf87c3263c55d94fdeefa9dbcb"
+    }
+  ]
+}

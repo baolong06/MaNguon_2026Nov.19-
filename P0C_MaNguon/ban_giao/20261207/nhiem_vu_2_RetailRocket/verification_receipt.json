@@ -1,0 +1,26 @@
+{
+  "analysis_summary_recomputed_from_item_csv": true,
+  "six_policy_group_rows_checked": true,
+  "multi_category_items": 3035,
+  "new_categories": 12,
+  "new_category_items": 24,
+  "fallback_items": 753,
+  "original_draft_archive_payload_hashes_verified": [
+    "cat_rr.json",
+    "stats_rr.json",
+    "retailrocket_category_snapshot.json",
+    "C4_category_stats.csv"
+  ],
+  "analysis_script_syntax": "valid",
+  "pdf_pages": 6,
+  "pdf_layout": "Rendered all 6 pages; contact sheet visually inspected; no overflow",
+  "source_modules_modified": false,
+  "git_branch_task_4_executed": false,
+  "independent_checks": {
+    "full_category_rows_from_raw_equal_independent_sql_rows": true,
+    "sql_mapping_equals_pandas_for_all_46739_items_both_policies": true,
+    "original_policy_b_equals_saved_item_map": true,
+    "original_data_hash_matches": true,
+    "draft_policy_a_all_item_mappings_reproduced": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "date_local": "2026-12-07",
+  "source_commit": "b2c42fd0eb479ed1a906bdbf2b20bd09945aa42c",
+  "raw_sha256": "6c5f50ee892762657a079c6342ce788def70c4178374c00a942b4c67ce4b4050",
+  "golden_sha256": "e04776bdf264d63108ac2571610dad10b0ef1415ba29f84f0945fb715f06b205",
+  "oracle": "Independent stdlib csv/datetime/Counter implementation with fixed expected anchors",
+  "source_comparison": "P0C final outputs and separately instrumented pandas steps; no source monkey patch",
+  "recipient_delivery": "Deferred at user request; no message sent to San"
+}

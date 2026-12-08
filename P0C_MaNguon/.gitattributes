@@ -1,0 +1,3 @@
+# Preserve the exact bytes covered by the delivered SHA-256 inventories.
+/ban_giao/20261207/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
+/ban_giao/20261209/checks/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol

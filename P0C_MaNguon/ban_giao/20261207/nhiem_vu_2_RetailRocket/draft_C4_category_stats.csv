@@ -1,0 +1,4 @@
+dataset,item_count,category_code_count,valid_category_count,covered_item_count,coverage_pct,median_items_per_category,max_items_per_category,tree_levels
+yoochoose,8163,29,12,7041,86.2550532892319,403.5,2353,
+diginetica,42171,974,974,42171,100.0,11.0,939,
+retailrocket,46739,904,904,43542,93.15988788805922,16.0,919,6

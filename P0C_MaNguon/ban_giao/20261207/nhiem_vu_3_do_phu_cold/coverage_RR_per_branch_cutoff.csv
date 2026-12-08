@@ -1,0 +1,9 @@
+﻿dataset,order,min_count,panel,policy,branch_cutoff_ms,metadata_cutoff_ms,group,n_items,n_known,n_unknown,n_categories,coverage_pct,status
+rr,T1_5,5,branch_cutoff,a_past_only,1439835841871,1439835841871,natural,643,197,446,110,30.637636080870916,defined
+rr,T1_5,5,branch_cutoff,a_past_only,1439835841871,1439835841871,cascade,350,304,46,172,86.85714285714286,defined
+rr,T1_5,5,branch_cutoff,b_future_fallback,1439835841871,1439835841871,natural,643,587,56,213,91.29082426127528,defined
+rr,T1_5,5,branch_cutoff,b_future_fallback,1439835841871,1439835841871,cascade,350,313,37,175,89.42857142857143,defined
+rr,T2_5,5,branch_cutoff,a_past_only,1439856764850,1439856764850,natural,8194,5004,3190,588,61.06907493287772,defined
+rr,T2_5,5,branch_cutoff,a_past_only,1439856764850,1439856764850,cascade,23068,19780,3288,855,85.74648864227501,defined
+rr,T2_5,5,branch_cutoff,b_future_fallback,1439856764850,1439856764850,natural,8194,6620,1574,677,80.79082255308762,defined
+rr,T2_5,5,branch_cutoff,b_future_fallback,1439856764850,1439856764850,cascade,23068,20245,2823,862,87.76226807698977,defined

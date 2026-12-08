@@ -1,0 +1,17 @@
+
+test_cascade_misclassified (test_acceptance_checker.AcceptanceCheckerTests.test_cascade_misclassified) ... ok
+test_control_exact_match (test_acceptance_checker.AcceptanceCheckerTests.test_control_exact_match) ... ok
+test_duplicate_test_instance (test_acceptance_checker.AcceptanceCheckerTests.test_duplicate_test_instance) ... ok
+test_filter_stops_before_stability_pass (test_acceptance_checker.AcceptanceCheckerTests.test_filter_stops_before_stability_pass) ... ok
+test_intermediate_wrong_count (test_acceptance_checker.AcceptanceCheckerTests.test_intermediate_wrong_count) ... ok
+test_lost_item_missing (test_acceptance_checker.AcceptanceCheckerTests.test_lost_item_missing) ... ok
+test_manifest_wrong_fold (test_acceptance_checker.AcceptanceCheckerTests.test_manifest_wrong_fold) ... ok
+test_natural_item_lost_by_converter (test_acceptance_checker.AcceptanceCheckerTests.test_natural_item_lost_by_converter) ... ok
+test_reader_drops_promo_code (test_acceptance_checker.AcceptanceCheckerTests.test_reader_drops_promo_code) ... ok
+test_target_leaked_into_prefix (test_acceptance_checker.AcceptanceCheckerTests.test_target_leaked_into_prefix) ... ok
+test_timestamp_seconds (test_acceptance_checker.AcceptanceCheckerTests.test_timestamp_seconds) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.215s
+
+OK
