@@ -1,28 +1,42 @@
 # STATUS — P0B
 
-Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027. **Viết bài: khoảng 01–03/2027** (San, 07/12), không phải 08/2027 như tài liệu kế hoạch gốc.
+Cập nhật lần cuối 09/12/2026. Hạn cứng: khóa kết quả lõi trước 31/03/2027. **Viết bài: khoảng 01–03/2027** (San, 07/12), không phải 08/2027 như tài liệu kế hoạch gốc.
 
 **G1–G5 xong phần lõi** (trừ 2 việc San cần gửi nhóm). **Kết quả lõi đã khóa** (tag `p0b-ketqua-loi`): RESULTS §1, Deviations ở RESULTS §6. **SASRec (khám phá) xong**: RESULTS §7.
 
-## Bàn giao (07/12/2026)
+## Bàn giao (09/12/2026)
 - **Đã xong:**
   - G1–G5 lõi.
-  - Đăng ký trước: `PREREG.md`, commit 0243b64.
-  - G4: 40 lần chạy (36 lõi + seed 4, 5 theo D20).
-  - G5: `runs/g5/`.
-  - Hai lần kiểm toán `p0b-auditor`; San xác nhận.
-  - **Kết quả lõi đã khóa:** tag `p0b-ketqua-loi` (commit a4e08eb). Kết quả ở RESULTS §1, Deviations và hạn chế ở RESULTS §6.
-  - SASRec (khám phá, 07/12):
-    - Đã chạy tinh chỉnh và G4: 18 lần chạy, sd ≤ 0,7%.
-    - Đã phân tích, kết quả ở `runs/g5_sasrec/` (`p0b.g5 --models SASRec --out ...`); ghi trong RESULTS §7.
-    - Chạy lại phần lõi bằng mã mới cho kết quả trùng từng byte với `runs/g5/`.
-- **Không có tiến trình nào đang chạy; GPU rảnh.**
+    - Đăng ký trước: `PREREG.md`, commit 0243b64.
+    - G4: 40 lần chạy (36 lõi + seed 4, 5 theo D20).
+    - G5: `runs/g5/`.
+  - Hai lần kiểm toán `p0b-auditor`. **Kết quả lõi đã khóa:** tag `p0b-ketqua-loi` (commit a4e08eb); kết quả ở RESULTS §1, Deviations và hạn chế ở §6.
+    - H2 đạt trên cả hai tập.
+    - H1 chỉ đạt một nửa: Δ_K2 < 0 ở 3/4 cặp, Δ_K1 ≈ 0.
+    - H4 không đạt.
+  - SASRec (khám phá): tinh chỉnh, G4 (18 lần chạy, sd ≤ 0,7%), phân tích (`runs/g5_sasrec/`, `p0b.g5 --models SASRec --out ...`). Kết quả ở RESULTS §7; cùng mẫu hình với mô hình lõi.
+  - `g5.py` đã thêm `--models` và `--out`. Chạy lại phần lõi bằng mã mới cho kết quả trùng từng byte với `runs/g5/`. 28/28 kiểm thử đạt.
+  - RESULTS §7 đã có MRR@20 (chỉ số phụ, D16).
+  - Commit mới nhất: 469f6bc. Nhánh P0B đi trước origin 20 commit, chưa push.
+- **Đang chạy:** không có job thực nghiệm nào; GPU rảnh.
+  - Chỉ còn tmux `p0b_gpumon` (từ 07/12 11:04). Nó chỉ ghi `nvidia-smi` mỗi 30 s vào `runs/logs/gpu_monitor.log`, tệp này cố ý không commit. Có thể tắt bằng `tmux kill-session -t p0b_gpumon`.
+- **Đã chốt với San (08/12):** không chạy lại các kết quả chưa đạt (H1 ở Δ_K1, Δ_K2 của BERT4Rec × Diginetica, H4, seed 2, trần 50 epoch). Không có lỗi kỹ thuật nào; chạy lại để đạt giả thuyết sẽ phá đăng ký trước. Chỉ giải thích bằng các bảng khám phá.
 - **Việc tiếp theo, theo thứ tự:**
-  1. **Đích lặp lại (khám phá, mới):** ở Diginetica, Δ_K2 tính theo MRR@20 dương với BERT4Rec và SASRec (RESULTS §7). Cần tách Δ_k theo hai loại đích: đích có trong tiền tố và đích không có, kèm CI theo phiên. Ghi ra `runs/`, đặt cùng chỗ với A3, A5, B5.
-  2. **Cần thầy và NCS quyết:** có thêm GRU4Rec không; có thêm tập dữ liệu thứ 3 không (trái D01); chọn tạp chí.
-  3. Bảng khám phá B5 (5 seed), A3 (CI theo tình huống so với theo phiên), A5 (Δ_k theo độ dài phiên).
-  4. Viết bài: Setup (D04, D31, D32, cách tính p theo Nhật ký 07/12), Results (§1, câu theo mẫu "assuming…" của file 06 mục 6), Deviations (§6).
-  5. San: cấp token GitHub, rồi `git push origin P0B --tags` (đi trước khoảng 16 commit); gửi nhóm p0base v1.2.1 và fingerprint; đối chiếu sha256 `train-item-views.csv` với ĐT1.
+  1. **Bảng đích lặp lại (khám phá, mới).**
+    - Ở Diginetica, Δ_K2 tính theo MRR@20 dương với BERT4Rec (+0,023) và SASRec (+0,025), ngược dấu với HR@20 (RESULTS §7).
+    - Kiểm nhanh cho thấy nguyên nhân có thể là ở K2: khi đích ∈ `prefix_strip`, xóa sản phẩm mới ở cuối làm sản phẩm cũ đó lộ ra ở vị trí cuối, nên strip − ref dương. Kiểm nhanh này chưa có tệp, nên chưa được đưa số vào RESULTS.
+    - Việc cần làm: tách Δ_k (HR@20, MRR@20; 3 mô hình × 2 tập) theo đích ∈ tiền tố và đích ∉ tiền tố, kèm CI bootstrap theo phiên.
+    - Viết mô-đun khám phá mới (ví dụ `p0b/explore.py`), dùng chung cho cả việc 3, kèm kiểm thử. Ghi ra `runs/explore/`. Không đụng `runs/g5/`.
+  2. **Thầy và NCS cần quyết:** có thêm GRU4Rec không (khoảng nửa ngày GPU); có thêm tập dữ liệu thứ 3 không (trái D01, khoảng 3–4 ngày GPU); chọn tạp chí (TORS, UMUAI, IRJ hoặc IPM).
+  3. **Bảng khám phá còn thiếu:**
+    - B5: lặp B2, B3 với 5 seed, gồm cả SASRec. Cần GPU cho seed 4, 5.
+    - A3: CI theo tình huống so với theo phiên.
+    - A5: Δ_k theo độ dài phiên.
+  4. **Viết bài (01–03/2027):** Setup (D04, D31, D32, cách tính p theo Nhật ký 07/12), Results (§1, §7; câu theo mẫu "assuming…" của file 06 mục 6), Deviations (§6). Nêu rõ MRR ngược dấu.
+  5. **Việc của San:**
+    - Cấp token GitHub, rồi `git push origin P0B --tags`.
+    - Gửi nhóm p0base v1.2.1 và fingerprint.
+    - Đối chiếu sha256 `train-item-views.csv` với ĐT1.
 
 ## Đã xong
 - code_B chạy được trên server: 28/28 kiểm thử toy20 đạt; khóa băm toy20 khớp với bản chạy trên Windows.
@@ -73,11 +87,11 @@ Cập nhật lần cuối 07/12/2026. Hạn cứng: khóa kết quả lõi trư�
 - [x] Đăng ký trước (D28): bản ngắn lưu nội bộ `PREREG.md`, ký 06/12, mốc là commit 0243b64.
 - [x] G4: 36 lần chạy chính (`p0b/main.py`): 2 mô hình × 2 tập × seed {1, 2, 3} × strip/keep/ref, với E* đã đóng băng.
   - 06/12 09:23: chạy song song hai tmux `p0b_g4_srgnn` và `p0b_g4_bert4rec`, mỗi hàng đợi chạy Diginetica rồi Yoochoose. Log ở `runs/logs/<ds>_<model>_main.log`. Dự kiến xong khoảng 16–17 giờ cùng ngày.
-  - Tái lập: SR-GNN khớp loss của lần tinh chỉnh đến từng chữ số. BERT4Rec khớp ở epoch 1 nhưng lệch từ epoch 2, vì `MaskItemSequence` của RecBole gọi `random.random()` cả trên loader chấm. Việc chấm valid sau mỗi epoch khi tinh chỉnh đã làm lệch chuỗi mask huấn luyện. Điểm chấm không bị ảnh hưởng, các điều kiện trong G4 vẫn chạy cùng một đường mã. **Cần San xác nhận** giữ nguyên cách chạy và ghi điều này vào Deviations (hệ quả: E* của BERT4Rec được chọn trên một quỹ đạo ngẫu nhiên khác).
+  - Tái lập: SR-GNN khớp loss của lần tinh chỉnh đến từng chữ số. BERT4Rec khớp ở epoch 1 nhưng lệch từ epoch 2, vì `MaskItemSequence` của RecBole gọi `random.random()` cả trên loader chấm. Việc chấm valid sau mỗi epoch khi tinh chỉnh đã làm lệch chuỗi mask huấn luyện. Điểm chấm không bị ảnh hưởng, các điều kiện trong G4 vẫn chạy cùng một đường mã. Đã chốt 06/12: giữ nguyên, ghi vào Deviations (RESULTS §6 mục 2).
   - Khi xong: xem `runs/<ds>/main/<model>_seedcheck.json` (D20: ô nào có độ lệch chuẩn > 2% thì chạy thêm seed 4, 5), ghi RESULTS §5, rồi sang G5.
   - **06/12 18:49: đủ 36/36 lần chạy lõi** (RESULTS §5); kiểm tra sau chạy đạt hết. Yoochoose: mọi ô có sd ≤ 2%.
   - Diginetica, theo D20: thêm seed 4, 5 cho SR-GNN strip và BERT4Rec keep (tmux `p0b_g4_d20`, `runs/logs/chain_g4_d20.sh`).
-    - SR-GNN strip seed 2 chỉ đạt HR@20 test 0,2786 (seed 1, 3: 0,51–0,52). Loss giảm đều, không có NaN; mô hình thoát vùng phẳng chậm nên đến E* = 11 vẫn chưa hội tụ. Chạy lại (`runs/diginetica_diag/`) cho đúng 0,2786, nên đây là kết quả thật. **Cần San quyết định** có ghi điều này vào Deviations hoặc phần hạn chế hay không; D20 không cho loại seed.
+    - SR-GNN strip seed 2 chỉ đạt HR@20 test 0,2786 (seed 1, 3: 0,51–0,52). Loss giảm đều, không có NaN; mô hình thoát vùng phẳng chậm nên đến E* = 11 vẫn chưa hội tụ. Chạy lại (`runs/diginetica_diag/`) cho đúng 0,2786, nên đây là kết quả thật. Đã chốt 06/12: giữ cả 5 seed, báo độ nhạy bỏ seed 2 (RESULTS §6, Hạn chế).
   - **06/12 20:29: seed 4, 5 xong** (RESULTS §5). SR-GNN strip: seed 4, 5 cho 0,5149 và 0,5147, nên seed 2 là ngoại lệ duy nhất (trung bình 5 seed 0,4678, sd 22,6%). BERT4Rec keep: 5 seed, sd 2,16%. D20 dừng ở 5 seed.
 - [x] San chốt 2 điểm, ghi vào Nhật ký DECISIONS 06/12 và Deviations: (1) giữ nguyên các lần chạy BERT4Rec; (2) giữ cả 5 seed, thêm phân tích độ nhạy bỏ seed 2.
 - [x] G5 (`p0b/g5.py`, 27/27 kiểm thử): `runs/g5/`, kết quả ở RESULTS §1.
