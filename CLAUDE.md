@@ -18,6 +18,7 @@ Trước khi làm, đọc ba tệp sau; mọi quyết định đã chốt nằm 
 | `doc/` | Tài liệu gốc 19/11/2026: kế hoạch, roadmap, đề cương A/B/C, P0B_01–07. Chỉ đọc. Các hạn ghi trong đó đã cũ, dùng lịch trong STATUS. |
 | `data_raw/` | Dữ liệu thô kèm sha256. Không sửa. |
 | `P0B_MaNguon/code_B/` | Mã nguồn. Gồm `p0base/` (gói chung, xem D30), `p0b/` (phía đầu vào), `recbole_adapter/`, `configs/`, `runs/` (đầu ra và runlog), `tests/` |
+| `DOICHIEU.md` | Bảng đối chiếu với nhóm A, C theo TS1–TS6; điền cột "Kết quả" khi nhận bàn giao |
 | `SERVER_CHECK.md` | Cấu hình vantien-server |
 
 ## Lệnh

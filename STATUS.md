@@ -27,7 +27,7 @@ Cập nhật 09/12/2026. Khóa kết quả lõi trước 31/03/2027 (đã khóa 
    - A3: CI theo tình huống so với theo phiên.
    - A5: Δ_k theo độ dài phiên.
 4. **Viết bài:** Setup (D04, D31, D32, cách tính p), Results (§1, §7, câu "assuming…" theo file 06 mục 6), Deviations (§6).
-5. **Đối chiếu với nhóm A, C:** theo RESULTS §8 khi họ bàn giao.
+5. **Đối chiếu với nhóm A, C:** theo `DOICHIEU.md` khi họ bàn giao.
 6. **Việc của San:**
    - Cấp token GitHub, rồi `git push origin P0B --tags`.
    - Gửi nhóm p0base v1.2.1 và fingerprint.
