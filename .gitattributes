@@ -1,5 +1,0 @@
-# Store raw datasets with Git LFS; never normalize CSV/DAT bytes.
-/P0C_MaNguon/code_C/data/raw/yoochoose/*.dat filter=lfs diff=lfs merge=lfs -text
-/P0C_MaNguon/code_C/data/raw/diginetica/*.csv filter=lfs diff=lfs merge=lfs -text
-/P0C_MaNguon/code_C/data/raw/retailrocket/*.csv filter=lfs diff=lfs merge=lfs -text
-/P0C_MaNguon/code_C/data/raw/yoochoose/dataset-README.txt -text -whitespace
